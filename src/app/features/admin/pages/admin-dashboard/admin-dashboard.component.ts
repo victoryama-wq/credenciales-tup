@@ -60,6 +60,11 @@ import {
 import { AuditLogService } from '../../../../core/services/audit-log.service';
 import { AdminUserService } from '../../../../core/services/admin-user.service';
 import { InstitutionalProfileService } from '../../../../core/services/institutional-profile.service';
+import {
+  ImportSpreadsheet,
+  legacyExportRows,
+  profileExportRows,
+} from '../../../../core/services/import-spreadsheet';
 
 type AdminModule =
   | 'dashboard'
@@ -125,6 +130,7 @@ export class AdminDashboardComponent implements OnInit {
   private auditLogService = inject(AuditLogService);
   private adminUserService = inject(AdminUserService);
   private institutionalProfileService = inject(InstitutionalProfileService);
+  private importSpreadsheet = inject(ImportSpreadsheet);
   private destroyRef = inject(DestroyRef);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private router = inject(Router);
@@ -331,6 +337,10 @@ export class AdminDashboardComponent implements OnInit {
   batchErrorMessage = '';
   notes: Record<string, string> = {};
   importTab: ImportTab = 'saeko';
+  importDownloadBusy = false;
+  importDownloadMessage = '';
+  importDownloadError = '';
+  readingImportFile = false;
   saekoRows: SaekoPreviewRow[] = [];
   selectedSaekoFileName = '';
   importingProfiles = false;
@@ -852,6 +862,8 @@ export class AdminDashboardComponent implements OnInit {
 
   setImportTab(tab: ImportTab): void {
     this.importTab = tab;
+    this.importDownloadMessage = '';
+    this.importDownloadError = '';
     this.importErrorMessage = '';
     this.importSuccessMessage = '';
     this.legacyImportErrorMessage = '';
@@ -2278,7 +2290,54 @@ export class AdminDashboardComponent implements OnInit {
     window.setTimeout(cleanup, 0);
   }
 
+  async downloadImportFile(kind: ImportTab, template: boolean): Promise<void> {
+    if (this.importDownloadBusy) return;
+    this.importDownloadBusy = true;
+    this.importDownloadMessage = '';
+    this.importDownloadError = '';
+    try {
+      const rows = template
+        ? undefined
+        : kind === 'saeko'
+          ? profileExportRows(await this.institutionalProfileService.listProfilesForExport())
+          : legacyExportRows(await this.requestService.listLegacyCredentialsForExport());
+      if (rows && !rows.length) {
+        this.importDownloadMessage = 'No hay registros disponibles para esta descarga.';
+        return;
+      }
+      await this.importSpreadsheet.download(kind, rows);
+      this.importDownloadMessage = rows
+        ? `Descarga preparada: ${rows.length} registros de ${kind === 'saeko' ? 'perfiles institucionales' : 'credenciales históricas'}.`
+        : 'Plantilla descargada. Llena la hoja Datos y consulta Instrucciones.';
+    } catch (error) {
+      this.importDownloadError =
+        error instanceof Error
+          ? error.message
+          : 'No fue posible preparar la descarga. Intenta de nuevo.';
+    } finally {
+      this.importDownloadBusy = false;
+      this.changeDetectorRef.markForCheck();
+    }
+  }
+
+  private async readImportFile(file: File): Promise<string[][]> {
+    if (!/\.(csv|xlsx)$/i.test(file.name)) {
+      throw new Error('Selecciona un archivo Excel (.xlsx) o CSV.');
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error('El archivo supera 5 MB. Divide los registros en archivos más pequeños.');
+    }
+    const rows = (
+      /\.xlsx$/i.test(file.name)
+        ? await this.importSpreadsheet.readExcel(file)
+        : this.parseCsv(await file.text())
+    ).filter((row) => row.some((cell) => cell.trim()));
+    if (rows.length > 3001) throw new Error('Importa un máximo de 3000 registros por archivo.');
+    return rows;
+  }
+
   async loadSaekoFile(event: Event): Promise<void> {
+    if (this.readingImportFile || this.importingProfiles || this.importingLegacyCredentials) return;
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
@@ -2291,24 +2350,20 @@ export class AdminDashboardComponent implements OnInit {
       return;
     }
 
-    if (!file.name.toLowerCase().endsWith('.csv')) {
-      this.importErrorMessage = 'Por ahora el importador acepta archivos CSV.';
-      input.value = '';
-      return;
-    }
-
+    this.readingImportFile = true;
     try {
-      const text = await file.text();
-      this.saekoRows = this.parseSaekoCsv(text);
+      this.saekoRows = this.parseSaekoRows(await this.readImportFile(file));
 
       if (!this.saekoRows.length) {
-        this.importErrorMessage = 'El CSV no contiene registros para importar.';
+        this.importErrorMessage = 'El archivo no contiene registros para importar.';
       }
     } catch (error) {
       this.importErrorMessage =
         error instanceof Error ? error.message : 'No fue posible leer el archivo.';
     } finally {
       input.value = '';
+      this.readingImportFile = false;
+      this.changeDetectorRef.markForCheck();
     }
   }
 
@@ -2336,6 +2391,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   async loadLegacyFile(event: Event): Promise<void> {
+    if (this.readingImportFile || this.importingProfiles || this.importingLegacyCredentials) return;
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
@@ -2348,24 +2404,21 @@ export class AdminDashboardComponent implements OnInit {
       return;
     }
 
-    if (!file.name.toLowerCase().endsWith('.csv')) {
-      this.legacyImportErrorMessage = 'Por ahora el importador historico acepta archivos CSV.';
-      input.value = '';
-      return;
-    }
-
+    this.readingImportFile = true;
     try {
-      const text = await file.text();
-      this.legacyRows = this.parseLegacyCsv(text);
+      this.legacyRows = this.parseLegacyRows(await this.readImportFile(file));
 
       if (!this.legacyRows.length) {
-        this.legacyImportErrorMessage = 'El CSV no contiene registros historicos para importar.';
+        this.legacyImportErrorMessage =
+          'El archivo no contiene registros históricos para importar.';
       }
     } catch (error) {
       this.legacyImportErrorMessage =
         error instanceof Error ? error.message : 'No fue posible leer el archivo historico.';
     } finally {
       input.value = '';
+      this.readingImportFile = false;
+      this.changeDetectorRef.markForCheck();
     }
   }
 
@@ -2406,9 +2459,7 @@ export class AdminDashboardComponent implements OnInit {
     await this.router.navigate(['/my-credential']);
   }
 
-  private parseSaekoCsv(text: string): SaekoPreviewRow[] {
-    const rows = this.parseCsv(text).filter((row) => row.some((cell) => cell.trim()));
-
+  private parseSaekoRows(rows: string[][]): SaekoPreviewRow[] {
     if (rows.length < 2) {
       return [];
     }
@@ -2445,9 +2496,7 @@ export class AdminDashboardComponent implements OnInit {
     });
   }
 
-  private parseLegacyCsv(text: string): LegacyCredentialPreviewRow[] {
-    const rows = this.parseCsv(text).filter((row) => row.some((cell) => cell.trim()));
-
+  private parseLegacyRows(rows: string[][]): LegacyCredentialPreviewRow[] {
     if (rows.length < 2) {
       return [];
     }
@@ -2641,6 +2690,8 @@ export class AdminDashboardComponent implements OnInit {
 
   private normalizeApplicantType(value: string, email: string): CredentialApplicantType {
     const normalized = this.normalizeHeader(value);
+
+    if (['estudiante', 'alumno', 'student'].includes(normalized)) return 'STUDENT';
 
     if (['docente', 'teacher', 'profesor'].includes(normalized)) {
       return 'TEACHER';

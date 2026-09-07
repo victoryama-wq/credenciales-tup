@@ -4,6 +4,11 @@ import {
   Query,
   QueryDocumentSnapshot,
   collection,
+  documentId,
+  getDocsFromServer,
+  limit,
+  orderBy,
+  startAfter,
   onSnapshot,
   query,
   where,
@@ -12,6 +17,7 @@ import { httpsCallable } from 'firebase/functions';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { Observable } from 'rxjs';
 import { db, functions, storage } from '../firebase/firebase.client';
+import { exportPageSize, readExportPages } from '../utils/export-pages';
 import {
   CreateCredentialRequestInput,
   CredentialApplicantType,
@@ -83,6 +89,16 @@ export class CredentialRequestService {
 
   watchAllRequests(): Observable<CredentialRequest[]> {
     return this.watchQuery(query(this.collectionRef));
+  }
+
+  async listLegacyCredentialsForExport(): Promise<CredentialRequest[]> {
+    const snapshots = await readExportPages<QueryDocumentSnapshot<DocumentData>>(async (cursor) => {
+      const page = await getDocsFromServer(query(this.collectionRef,
+        where('source', '==', 'LEGACY_IMPORT'), orderBy(documentId()),
+        ...(cursor ? [startAfter(cursor)] : []), limit(exportPageSize)));
+      return page.docs;
+    });
+    return snapshots.map((snapshot) => ({ ...snapshot.data(), id: snapshot.id }) as CredentialRequest);
   }
 
   async createRequest(input: CreateCredentialRequestInput): Promise<string> {

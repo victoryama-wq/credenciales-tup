@@ -3,11 +3,19 @@ import {
   DocumentData,
   DocumentSnapshot,
   doc,
+  collection,
+  documentId,
+  getDocsFromServer,
+  limit,
+  orderBy,
+  query,
+  startAfter,
   onSnapshot,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { Observable } from 'rxjs';
 import { db, functions } from '../firebase/firebase.client';
+import { exportPageSize, readExportPages } from '../utils/export-pages';
 import {
   InstitutionalProfile,
   SaekoImportResult,
@@ -23,6 +31,15 @@ interface ImportInstitutionalProfilesPayload {
 })
 export class InstitutionalProfileService {
   private readonly zone = inject(NgZone);
+
+  async listProfilesForExport(): Promise<InstitutionalProfile[]> {
+    const snapshots = await readExportPages<DocumentSnapshot<DocumentData>>(async (cursor) => {
+      const page = await getDocsFromServer(query(collection(db, 'institutional_profiles'),
+        orderBy(documentId()), ...(cursor ? [startAfter(cursor)] : []), limit(exportPageSize)));
+      return page.docs;
+    });
+    return snapshots.map((snapshot) => this.fromSnapshot(snapshot)!);
+  }
 
   watchProfileByEmail(email: string): Observable<InstitutionalProfile | null> {
     const normalizedEmail = email.trim().toLowerCase();

@@ -166,6 +166,37 @@ Coleccion consumida por Trigger Email.
 - `message.html`
 - `message.text`
 
+### Descargas y carga de Excel en Importación
+
+`ImportSpreadsheet` genera archivos XLSX en el navegador bajo demanda y lee la
+primera hoja de los archivos recibidos. Los adaptadores XLSX se cargan mediante
+imports dinámicos; CSV conserva su parser y ambas entradas comparten las mismas
+normalizaciones y validaciones de filas. No cambia el contrato de las Functions.
+
+Plantilla Saeko: `matricula, correo, nombre, programa, cuatrimestre, estatus,
+puesto, tipo`. Plantilla histórica: `matricula, correo, nombre, programa,
+cuatrimestre, folio, estatus, fecha_entrega, telefono`.
+Las fechas de Excel se convierten a ISO para el importador. Matrículas, folios,
+teléfonos y texto con prefijos de fórmula se exportan como texto literal.
+
+`listProfilesForExport` y `listLegacyCredentialsForExport` realizan lecturas de
+servidor paginadas de 500 documentos, ordenados por ID. La segunda filtra por
+`source == LEGACY_IMPORT`. No usan filtros visuales ni datos parciales del
+listener; un fallo en cualquier página impide descargar un resultado parcial.
+Las reglas existentes requieren administración para estas consultas, sin cambios
+de permisos. Es una consulta paginada del estado disponible durante la lectura,
+no un snapshot transaccional para recuperación.
+
+El archivo descargado agrega una hoja `Instrucciones` y columnas informativas.
+Los estados históricos no se convierten artificialmente a entregados: estados
+actuales distintos de `PRINTED`/`DELIVERED` son de consulta y el importador los
+marca inválidos. La descarga nunca escribe en Firestore ni dispara correos.
+
+Dependencias de interfaz: [write-excel-file](https://github.com/catamphetamine/write-excel-file)
+y [read-excel-file](https://github.com/catamphetamine/read-excel-file), entradas
+`universal` compatibles con navegador. No se integran herramientas de autoría
+de documentos del entorno de desarrollo en la aplicación.
+
 ## 5. Storage
 
 Rutas:

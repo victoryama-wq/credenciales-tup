@@ -201,6 +201,23 @@ Efectos:
   comprobante de pago.
 - No se deben enviar correos masivos por importaciones historicas.
 
+### Archivos de importación y consulta
+
+- Las pestañas Saeko e Histórica ofrecen una plantilla Excel `.xlsx` con las
+  columnas de su importador. La hoja `Datos` inicia vacía; `Instrucciones`
+  describe los campos, obligatoriedad y valores aceptados.
+- Ambas aceptan `.xlsx` (primera hoja) y CSV. Se mantiene la vista previa y
+  confirmación antes de escribir, con máximo de 3000 registros y 5 MB por carga.
+- Descargar datos de Saeko consulta todos los perfiles institucionales actuales,
+  no solo los perfiles de estudiantes ni los de origen Saeko.
+- Descargar datos históricos consulta únicamente solicitudes con origen
+  `LEGACY_IMPORT`, conservando su estado actual. No equivale al reporte general
+  de solicitudes ni a un respaldo integral.
+- Las exportaciones son solo para administración, incluyen columnas informativas
+  de origen/actualización y no incluyen fotos, documentos, tokens QR ni auditoría.
+- La descarga no cambia registros ni envía notificaciones. Reimportar conserva
+  las reglas actuales: perfiles por correo e históricos existentes omitidos.
+
 ## 8. Lotes de impresion
 
 El administrador puede seleccionar solicitudes aprobadas para impresion y crear
