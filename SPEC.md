@@ -67,6 +67,9 @@ Reglas:
 - Si captura solo numeros, se antepone `TUP`.
 - Solo puede realizar una solicitud de primera vez.
 - Si existe credencial historica entregada, solo puede solicitar reposicion.
+- La carrera se puede seleccionar en cada solicitud, incluida la reposición.
+  Saeko precarga el programa, pero la elección del estudiante queda en la
+  solicitud y requiere la revisión administrativa habitual.
 
 ### Solicitante docente
 
@@ -174,6 +177,10 @@ Cuando una solicitud se rechaza:
 - El administrador debe registrar motivo.
 - El solicitante ve el motivo en su portal.
 - El solicitante puede cargar foto corregida, comprobante corregido o nota.
+- El estudiante también puede corregir la carrera en la solicitud rechazada,
+  con o sin una nueva foto. El cambio conserva el estado rechazado hasta que
+  administración retome la revisión, y registra carrera anterior y nueva.
+- Corregir una solicitud no modifica credenciales anteriores ni el perfil Saeko.
 - Las fotos corregidas muestran preview inmediato y el mismo indicador de
   optimizacion antes de subirse a Storage.
 - El boton administrativo para retomar revision debe habilitarse solo cuando

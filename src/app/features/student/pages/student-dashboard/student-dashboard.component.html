@@ -244,13 +244,14 @@
                   }
                 </mat-form-field>
 
-                <mat-form-field appearance="outline" class="w-full">
+                <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
                   <mat-label>Programa academico</mat-label>
                   <mat-select formControlName="career">
-                    @for (career of careers; track career) {
+                    @for (career of careerOptions(form.controls.career.value); track career) {
                       <mat-option [value]="career">{{ career }}</mat-option>
                     }
                   </mat-select>
+                  <mat-hint>Revisa tu carrera actual; puedes cambiarla para este trámite.</mat-hint>
                   @if (form.controls.career.hasError('required')) {
                     <mat-error>Selecciona un programa.</mat-error>
                   }
@@ -717,8 +718,8 @@
                         Seguimiento de correccion
                       </p>
                       <p class="mt-1 text-xs leading-5 text-[var(--tup-muted)]">
-                        Adjunta los archivos corregidos para que administracion pueda reabrir la
-                        revision.
+                        Corrige los datos o adjunta los archivos solicitados para que administración
+                        pueda reabrir la revisión.
                       </p>
 
                       @if (request.studentFollowUpPending) {
@@ -728,6 +729,28 @@
                           Seguimiento enviado. El area administrativa ya puede tomar nuevamente la
                           revision.
                         </p>
+                      }
+
+                      @if ((request.applicantType || 'STUDENT') === 'STUDENT') {
+                        <mat-form-field
+                          appearance="outline"
+                          class="mt-3 w-full"
+                          subscriptSizing="dynamic"
+                        >
+                          <mat-label>Programa académico de esta solicitud</mat-label>
+                          <mat-select
+                            [value]="correctionCareers[request.id] ?? request.career"
+                            (selectionChange)="correctionCareers[request.id] = $event.value"
+                            [disabled]="correctionSubmittingId === request.id"
+                          >
+                            @for (career of careerOptions(request.career); track career) {
+                              <mat-option [value]="career">{{ career }}</mat-option>
+                            }
+                          </mat-select>
+                          <mat-hint
+                            >El cambio se enviará a revisión junto con tu corrección.</mat-hint
+                          >
+                        </mat-form-field>
                       }
 
                       <div class="mt-3 grid gap-3 sm:grid-cols-2">

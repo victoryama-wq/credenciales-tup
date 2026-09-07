@@ -49,6 +49,7 @@ interface UpdateCredentialRequestStatusPayload {
 
 interface SubmitCredentialCorrectionPayload {
   requestId: string;
+  career?: string;
   note?: string;
   photo?: CredentialDocument;
   evidence?: CredentialDocument;
@@ -158,6 +159,7 @@ export class CredentialRequestService {
 
     await submitCredentialCorrection({
       requestId: input.requestId,
+      ...(input.career !== undefined ? { career: input.career } : {}),
       note: input.note,
       photo,
       evidence,

@@ -111,6 +111,21 @@ Estados del lote: `CREATED`, `PRINTED`, `READY_FOR_PICKUP`.
 
 Fuente operativa equivalente a Saeko/importacion manual.
 
+La importación actualiza perfiles, no solicitudes existentes. Para estudiantes,
+el programa importado es una precarga editable; la carrera enviada por el
+solicitante es la que valida y persiste `createCredentialRequest`.
+Nombre, matrícula, cuatrimestre, tipo de solicitante y bloqueo por estatus
+institucional conservan su precedencia y validación actuales.
+Una actualización del perfil en tiempo real no sobrescribe una carrera que el
+estudiante ya editó en el formulario. Los programas importados que no coincidan
+con el catálogo se mantienen como opción visible.
+
+`submitCredentialCorrection` acepta `career?: string` solo para solicitudes
+de estudiantes rechazadas y del mismo UID. Valida texto no vacío de hasta 160
+caracteres, permite corregir únicamente la carrera y conserva el flujo
+`REJECTED` con `studentFollowUpPending=true`. Timeline y auditoría registran
+el cambio. No se modifica el perfil Saeko ni otras credenciales del usuario.
+
 Campos esperados:
 
 - `email`

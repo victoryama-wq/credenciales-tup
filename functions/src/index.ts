@@ -65,6 +65,7 @@ interface UpdateStatusData {
 interface SubmitCorrectionData {
   requestId?: string;
   note?: string;
+  career?: string;
   photo?: CredentialDocument;
   evidence?: CredentialDocument;
 }
@@ -789,7 +790,16 @@ export const submitCredentialCorrection = onCall(callableOptions, async (request
       validateDocument(data.evidence, "evidence", auth.uid) :
       null;
 
-    if (!photo && !evidence && !note) {
+    let correctedCareer: string | undefined;
+    if (data.career !== undefined) {
+      if ((before.applicantType || "STUDENT") !== "STUDENT") {
+        throw new HttpsError("invalid-argument", "Solo estudiantes pueden corregir la carrera.");
+      }
+      correctedCareer = requireBoundedString(data.career, "career", maxCareerLength);
+    }
+    const careerChanged = correctedCareer !== undefined && correctedCareer !== before.career;
+
+    if (!photo && !evidence && !note && !careerChanged) {
       throw new HttpsError(
         "invalid-argument",
         "Adjunta una correccion o escribe una nota de seguimiento."
@@ -806,13 +816,18 @@ export const submitCredentialCorrection = onCall(callableOptions, async (request
       timeline: FieldValue.arrayUnion({
         status: "REJECTED",
         actorUid: auth.uid,
-        note: note || "Alumno envio seguimiento de correccion.",
+        note: careerChanged ?
+          `Cambio de carrera: ${before.career} → ${correctedCareer}.${note ? " " + note : ""}` :
+          note || "Alumno envio seguimiento de correccion.",
         timestamp: now,
       }),
     };
 
     if (photo) {
       changes.photoUrl = photo.url;
+    }
+    if (careerChanged) {
+      changes.career = correctedCareer;
     }
 
     transaction.update(requestRef, changes);
@@ -1436,7 +1451,7 @@ function validateCreateData(
   const isStaff = profileApplicantType === "STAFF";
   const rawStudentId = profile?.studentId || data.studentId;
   const rawCareer = isStudent ?
-    profile?.career || data.career :
+    data.career :
     isStaff ?
       profile?.position || profile?.career || data.career :
       "Docente";

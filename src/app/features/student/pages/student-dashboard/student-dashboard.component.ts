@@ -459,8 +459,26 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
     this.correctionNotes[requestId] = input.value;
   }
 
+  readonly correctionCareers: Partial<Record<string, string>> = {};
+
+  careerOptions(current?: string): string[] {
+    return current && !this.careers.includes(current) ? [current, ...this.careers] : this.careers;
+  }
+
+  changedCorrectionCareer(requestId: string): string | undefined {
+    const request = this.requests.find((item) => item.id === requestId);
+    const career = this.correctionCareers[requestId]?.trim();
+    return request &&
+      (request.applicantType || 'STUDENT') === 'STUDENT' &&
+      career &&
+      career !== request.career
+      ? career
+      : undefined;
+  }
+
   hasCorrectionData(requestId: string): boolean {
     return !!(
+      this.changedCorrectionCareer(requestId) ||
       this.correctionPhotoFiles[requestId] ||
       this.correctionEvidenceFiles[requestId] ||
       this.correctionNotes[requestId]?.trim()
@@ -488,6 +506,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
       await this.requestService.submitCorrection({
         uid: user.uid,
         requestId: request.id,
+        career: this.changedCorrectionCareer(request.id),
         note: this.correctionNotes[request.id]?.trim(),
         photo: this.correctionPhotoFiles[request.id],
         evidence: this.correctionEvidenceFiles[request.id],
@@ -497,6 +516,7 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
       this.revokeCorrectionPhotoPreview(request.id);
       this.revokeCorrectionEvidencePreview(request.id);
       this.correctionNotes[request.id] = '';
+      delete this.correctionCareers[request.id];
       this.successMessage =
         'Seguimiento enviado correctamente. El área administrativa podrá reabrir la revisión.';
     } catch (error) {
@@ -584,6 +604,12 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
         cycle: applicantType === 'STUDENT' ? 'Primer cuatrimestre' : 'No aplica',
         phone: '',
       });
+      if (this.institutionalProfile) {
+        this.applyInstitutionalProfile(this.institutionalProfile);
+      }
+      if (isStudent) {
+        this.form.controls.career.setValue(formValue.career);
+      }
       this.photoFile = null;
       this.evidenceFile = null;
       this.revokePhotoPreview();
@@ -657,6 +683,11 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
   }
 
   private applyInstitutionalProfile(profile: InstitutionalProfile): void {
+    const selectedCareer = this.form.controls.career.value;
+    const preserveCareer =
+      this.detectedApplicantType === 'STUDENT' &&
+      profile.applicantType === 'STUDENT' &&
+      this.form.controls.career.dirty;
     this.detectedApplicantType = profile.applicantType;
     this.form.controls.applicantType.setValue(profile.applicantType, { emitEvent: false });
     this.applyApplicantValidators(profile.applicantType);
@@ -670,7 +701,9 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
             ? profile.position || profile.career || ''
             : profile.applicantType === 'TEACHER'
               ? 'Docente'
-              : profile.career || '',
+              : preserveCareer
+                ? selectedCareer
+                : profile.career || '',
         cycle: profile.applicantType === 'STUDENT' ? profile.currentTerm || '' : 'No aplica',
       },
       { emitEvent: false },
@@ -678,7 +711,11 @@ export class StudentDashboardComponent implements OnInit, OnDestroy {
 
     this.form.controls.name.disable({ emitEvent: false });
     this.form.controls.studentId.disable({ emitEvent: false });
-    this.form.controls.career.disable({ emitEvent: false });
+    if (profile.applicantType === 'STUDENT') {
+      this.form.controls.career.enable({ emitEvent: false });
+    } else {
+      this.form.controls.career.disable({ emitEvent: false });
+    }
     this.form.controls.cycle.disable({ emitEvent: false });
 
     if (profile.hasLegacyCredential && this.selectedRequestType === 'FIRST_TIME') {

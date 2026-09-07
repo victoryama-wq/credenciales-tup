@@ -131,6 +131,7 @@ export interface CreateCredentialRequestInput {
 export interface SubmitCredentialCorrectionInput {
   uid: string;
   requestId: string;
+  career?: string;
   note?: string;
   photo?: File | null;
   evidence?: File | null;
