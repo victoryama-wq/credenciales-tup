@@ -1221,6 +1221,7 @@ export const verifyCredential = onCall(callableOptions, async (request) => {
   const profile = await getInstitutionalProfile(credential.email);
   const isStudent = credential.applicantType === "STUDENT" || !credential.applicantType;
   const currentTerm = typeof profile?.currentTerm === "string" ? profile.currentTerm.trim() : "";
+  const currentCareer = typeof profile?.career === "string" ? profile.career.trim() : "";
   const validStatuses: CredentialRequestStatus[] = [
     "APPROVED_FOR_PRINT",
     "PRINTED",
@@ -1240,9 +1241,12 @@ export const verifyCredential = onCall(callableOptions, async (request) => {
     credentialNumber: credential.credentialNumber || "",
     applicantType: credential.applicantType || "STUDENT",
     name: credential.name,
-    career: credential.applicantType === "TEACHER" ? "Docente" : credential.career,
+    career: credential.applicantType === "TEACHER" ? "Docente" :
+      isStudent ? currentCareer || credential.career : credential.career,
     cycle: isStudent ? currentTerm || credential.cycle : "",
     ...(isStudent ? {cycleSource: currentTerm ? "PROFILE" : "CREDENTIAL"} : {}),
+    ...(isStudent ? {careerSource: currentCareer ? "PROFILE" : "CREDENTIAL",
+      academicStatus: profile?.academicStatus || null} : {}),
     verifiedAt: new Date().toISOString(),
   };
 });
@@ -1342,22 +1346,41 @@ export const importInstitutionalProfiles = onCall(callableOptions, async (reques
 
   const now = Timestamp.now();
   const profiles = rows.map((row, index) => validateInstitutionalProfileRow(row, index, now));
-  let batch = db.batch();
-  let pendingWrites = 0;
   let imported = 0;
 
-  for (const profile of profiles) {
-    batch.set(institutionalProfiles.doc(profile.email), profile, {merge: true});
-    pendingWrites++;
-    imported++;
-
-    if (pendingWrites >= 450) {
-      await batch.commit();
-      batch = db.batch();
-      pendingWrites = 0;
-    }
+  for (let index = 0; index < profiles.length; index += 450) {
+    const chunk = profiles.slice(index, index + 450);
+    await db.runTransaction(async (transaction) => {
+      const refs = chunk.map((profile) => institutionalProfiles.doc(profile.email));
+      // Read before writing so concurrent profile edits are preserved on retry.
+      const snapshots = await transaction.getAll(...refs);
+      chunk.forEach((profile, position) => {
+        const existing = snapshots[position];
+        const before = existing.data() as InstitutionalProfile | undefined;
+        const existingType = before?.applicantType || resolveApplicantTypeByEmail(profile.email);
+        if (existing.exists &&
+          (profile.applicantType === "STUDENT" || existingType === "STUDENT")) {
+          if (existingType !== "STUDENT" || profile.applicantType !== "STUDENT") {
+            throw new HttpsError("failed-precondition",
+              "No se puede cambiar el tipo de un perfil de estudiante mediante esta importación.");
+          }
+          transaction.update(refs[position], {
+            academicStatus: profile.academicStatus,
+            active: profile.active,
+            career: profile.career,
+            currentTerm: profile.currentTerm,
+            importedAt: now,
+            updatedAt: now,
+          });
+        } else {
+          transaction.set(refs[position], profile, {merge: true});
+        }
+      });
+    });
+    imported += chunk.length;
   }
 
+  const batch = db.batch();
   batch.set(db.collection("audit_logs").doc(), {
     actorUid: auth.uid,
     action: "institutional_profiles.import",
@@ -1368,6 +1391,7 @@ export const importInstitutionalProfiles = onCall(callableOptions, async (reques
       imported,
       total: rows.length,
       source: "SAEKO",
+      studentUpdateScope: "ACADEMIC_ONLY",
     },
     timestamp: now,
   });

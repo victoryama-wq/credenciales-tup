@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -59,6 +59,7 @@ import { CredentialTemplateService } from '../../../../core/services/credential-
 import { PrintBatchService } from '../../../../core/services/print-batch.service';
 import {
   InstitutionalAcademicStatus,
+  InstitutionalProfile,
   SaekoImportRow,
   institutionalAcademicStatusLabels,
 } from '../../../../core/models/institutional-profile.model';
@@ -332,6 +333,9 @@ export class AdminDashboardComponent implements OnInit {
   printingRequestId = '';
   printingBatchId = '';
   qrImages: Record<string, string> = {};
+  private readonly printProfiles = signal<Record<string, InstitutionalProfile | null>>({});
+  private printProfileReadVersion = 0;
+  private readonly appliedPrintProfileVersions = new Map<string, number>();
   private qrImagePromises = new Map<string, Promise<void>>();
   requests: CredentialRequest[] = [];
   requestsById = new Map<string, CredentialRequest>();
@@ -1027,9 +1031,9 @@ export class AdminDashboardComponent implements OnInit {
     this.onRequestFiltersChanged();
   }
 
-  selectRequest(request: CredentialRequest): void {
+  async selectRequest(request: CredentialRequest): Promise<void> {
     this.selectedRequestId = request.id;
-    void this.refreshQrImages([request]);
+    await this.refreshSelectedRequestQr();
   }
 
   updateDeliverySearch(event: Event): void {
@@ -1313,7 +1317,13 @@ export class AdminDashboardComponent implements OnInit {
     const request = this.selectedRequest;
 
     if (request) {
-      await this.refreshQrImages([request]);
+      try {
+        await Promise.all([this.refreshQrImages([request]), this.refreshPrintProfiles([request])]);
+      } catch {
+        this.errorMessage =
+          'No fue posible cargar la vista previa actualizada. Al imprimir se volverán a consultar los datos.';
+      }
+      this.changeDetectorRef.markForCheck();
     }
   }
 
@@ -1613,7 +1623,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   async printBatch(batch: PrintBatch): Promise<void> {
-    if (this.printingBatchId) {
+    if (this.printingBatchId || this.printingRequestId || this.correctingNameId) {
       return;
     }
 
@@ -1663,6 +1673,8 @@ export class AdminDashboardComponent implements OnInit {
     };
 
     try {
+      this.batchPrintProgress = 'Consultando datos académicos actuales...';
+      await this.refreshPrintProfiles(requests);
       await this.refreshQrImages(requests);
       this.batchPrintProgress = 'Preparando diseno de credenciales...';
       this.changeDetectorRef.detectChanges();
@@ -1974,7 +1986,10 @@ export class AdminDashboardComponent implements OnInit {
       return 'Administrativo';
     }
 
-    return request.cycle || '';
+    const currentTerm = this.printProfile(request)?.currentTerm;
+    return typeof currentTerm === 'string' && currentTerm.trim()
+      ? currentTerm.trim()
+      : request.cycle || '';
   }
 
   credentialTemplatePrograma(request: CredentialRequest): string {
@@ -1982,7 +1997,56 @@ export class AdminDashboardComponent implements OnInit {
       return '';
     }
 
-    return request.career || '';
+    const currentCareer = this.printProfile(request)?.career;
+    return typeof currentCareer === 'string' && currentCareer.trim()
+      ? currentCareer.trim()
+      : request.career || '';
+  }
+
+  printAcademicReady(request: CredentialRequest): boolean {
+    return (
+      (request.applicantType || 'STUDENT') !== 'STUDENT' ||
+      Object.hasOwn(this.printProfiles(), request.email.trim().toLowerCase())
+    );
+  }
+
+  printAcademicStatus(request: CredentialRequest): string {
+    const status = this.printProfile(request)?.academicStatus;
+    return status ? this.academicStatusLabels[status] || 'Sin información' : 'Sin información';
+  }
+
+  private printProfile(request: CredentialRequest): InstitutionalProfile | null | undefined {
+    if ((request.applicantType || 'STUDENT') !== 'STUDENT') return null;
+    return this.printProfiles()[request.email.trim().toLowerCase()];
+  }
+
+  private async refreshPrintProfiles(requests: CredentialRequest[]): Promise<void> {
+    const version = ++this.printProfileReadVersion;
+    const emails = [
+      ...new Set(
+        requests
+          .filter((request) => (request.applicantType || 'STUDENT') === 'STUDENT')
+          .map((request) => request.email.trim().toLowerCase()),
+      ),
+    ];
+    const current: Record<string, InstitutionalProfile | null> = {};
+    for (let index = 0; index < emails.length; index += 10) {
+      await Promise.all(
+        emails.slice(index, index + 10).map(async (email) => {
+          current[email] = await this.institutionalProfileService.getProfileForPrint(email);
+        }),
+      );
+    }
+    this.printProfiles.update((profiles) => {
+      const updated = { ...profiles };
+      for (const email of emails) {
+        if (version >= (this.appliedPrintProfileVersions.get(email) || 0)) {
+          updated[email] = current[email];
+          this.appliedPrintProfileVersions.set(email, version);
+        }
+      }
+      return updated;
+    });
   }
 
   showCredentialTemplateField(
@@ -2313,6 +2377,8 @@ export class AdminDashboardComponent implements OnInit {
     };
 
     try {
+      this.errorMessage = '';
+      await this.refreshPrintProfiles([request]);
       await this.refreshQrImages([request]);
       this.changeDetectorRef.detectChanges();
       await this.nextPaint();

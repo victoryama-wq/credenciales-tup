@@ -25,6 +25,10 @@ describe('QR term label', () => {
               applicantType: 'STUDENT',
               cycle: 'Cuarto cuatrimestre',
               cycleSource,
+              career: 'Licenciatura vigente',
+              careerSource: cycleSource,
+              academicStatus: 'WITHDRAWN',
+              status: 'DELIVERED',
             }),
           },
         },
@@ -35,5 +39,13 @@ describe('QR term label', () => {
     const labels = Array.from(fixture.nativeElement.querySelectorAll('dt')) as HTMLElement[];
     expect(labels.map((item) => item.textContent?.trim())).toContain(label);
     expect(fixture.nativeElement.textContent).toContain('Cuarto cuatrimestre');
+    expect(labels.map((item) => item.textContent?.trim())).toContain(
+      cycleSource === 'PROFILE' ? 'Licenciatura actual' : 'Licenciatura registrada',
+    );
+    expect(fixture.nativeElement.textContent).toContain('Licenciatura vigente');
+    expect(fixture.nativeElement.textContent).toContain('Estatus académico');
+    expect(fixture.nativeElement.textContent).toContain('Baja');
+    expect(fixture.nativeElement.textContent).toContain('Estatus de la credencial');
+    expect(fixture.nativeElement.textContent).toContain('Entregada');
   });
 });

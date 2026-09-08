@@ -149,6 +149,8 @@ export interface CredentialVerificationResult {
   career?: string;
   cycle?: string;
   cycleSource?: 'PROFILE' | 'CREDENTIAL';
+  careerSource?: 'PROFILE' | 'CREDENTIAL';
+  academicStatus?: 'ACTIVE' | 'WITHDRAWN' | 'GRADUATED' | 'SUSPENDED' | null;
   verifiedAt?: string;
 }
 

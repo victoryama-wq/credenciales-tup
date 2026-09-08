@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { Timestamp } from 'firebase/firestore';
+import { PrintBatch } from '../../../../core/models/print-batch.model';
 import {
   CredentialRequest,
   CredentialRequestStatus,
@@ -24,11 +25,13 @@ describe('Admin imports, name correction and individual printing', () => {
   const download = vi.fn();
   const readExcel = vi.fn();
   const listProfilesForExport = vi.fn();
+  const getProfileForPrint = vi.fn();
   const listLegacyCredentialsForExport = vi.fn();
   let component: AdminDashboardComponent;
   let fixture: ComponentFixture<AdminDashboardComponent>;
   beforeEach(async () => {
     vi.resetAllMocks();
+    getProfileForPrint.mockResolvedValue(null);
     await TestBed.configureTestingModule({
       imports: [AdminDashboardComponent],
       providers: [
@@ -38,7 +41,10 @@ describe('Admin imports, name correction and individual printing', () => {
           useValue: { listLegacyCredentialsForExport, updateStatus },
         },
         { provide: MatDialog, useValue: { open: openDialog } },
-        { provide: InstitutionalProfileService, useValue: { listProfilesForExport } },
+        {
+          provide: InstitutionalProfileService,
+          useValue: { listProfilesForExport, getProfileForPrint },
+        },
         { provide: ImportSpreadsheet, useValue: { download, readExcel } },
         ...[
           CredentialTemplateService,
@@ -155,6 +161,14 @@ describe('Admin imports, name correction and individual printing', () => {
     'reuses the print button for %s with or without a batch, without moving status',
     async (status) => {
       const request = { ...student(status), name: 'Nombre corregido' };
+      const original = { ...request };
+      getProfileForPrint.mockResolvedValue({
+        name: 'Nombre en Saeko',
+        studentId: 'OTRO',
+        career: 'Licenciatura actual',
+        currentTerm: 'Quinto',
+        academicStatus: 'ACTIVE',
+      });
       showRequest(request);
       await fixture.whenStable();
       const buttons = Array.from(
@@ -178,12 +192,21 @@ describe('Admin imports, name correction and individual printing', () => {
         expect(document.querySelector('#credential-print-root')?.textContent).toContain(
           'Nombre corregido',
         );
+        expect(document.querySelector('#credential-print-root')?.textContent).toContain(
+          'Licenciatura actual',
+        );
+        expect(document.querySelector('#credential-print-root')?.textContent).toContain('Quinto');
+        expect(document.querySelector('#credential-print-root')?.textContent).not.toContain(
+          'Nombre en Saeko',
+        );
         window.dispatchEvent(new Event('afterprint'));
       });
       await component.printCredential(request);
+      expect(request).toEqual(original);
       request.printBatchId = undefined;
       await component.printCredential(request);
       expect(print).toHaveBeenCalledTimes(2);
+      expect(getProfileForPrint).toHaveBeenCalledTimes(2);
       expect(request.status).toBe(status);
       expect(updateStatus).not.toHaveBeenCalled();
       expect(component.printingRequestId).toBe('');
@@ -205,6 +228,127 @@ describe('Admin imports, name correction and individual printing', () => {
     expect(component.printingRequestId).toBe('');
     expect(document.body.classList.contains('credential-printing')).toBe(false);
     expect(updateStatus).not.toHaveBeenCalled();
+  });
+
+  it('loads the current preview on selection and falls back field by field without changing history', async () => {
+    const request = student();
+    showRequest(request);
+    getProfileForPrint.mockResolvedValue({
+      career: '  Nueva licenciatura  ',
+      currentTerm: '  ',
+      academicStatus: 'SUSPENDED',
+    });
+    await component.selectRequest(request);
+    await fixture.whenStable();
+    expect(getProfileForPrint).toHaveBeenCalledWith(request.email);
+    expect(component.credentialTemplatePrograma(request)).toBe('Nueva licenciatura');
+    expect(component.credentialTemplateNivel(request)).toBe('Primero');
+    expect(fixture.nativeElement.textContent).toContain('Estatus académico: Suspendido');
+    expect(request.career).toBe('Derecho');
+    expect(request.name).toBe('Nombre anterior');
+    getProfileForPrint.mockResolvedValue(null);
+    await component.selectRequest(request);
+    await fixture.whenStable();
+    expect(component.credentialTemplatePrograma(request)).toBe('Derecho');
+    expect(component.printAcademicStatus(request)).toBe('Sin información');
+  });
+
+  it('does not apply student profile data to teachers or staff', async () => {
+    const request = { ...student(), applicantType: 'TEACHER' as const };
+    showRequest(request);
+    component.requestApplicantTab = 'TEACHER';
+    await component.selectRequest(request);
+    await fixture.whenStable();
+    expect(getProfileForPrint).not.toHaveBeenCalled();
+    expect(component.credentialTemplateNivel(request)).toBe('Docente');
+    expect(component.credentialTemplatePrograma(request)).toBe('');
+    expect(component.credentialTemplatePrograma({ ...request, applicantType: 'STAFF' })).toBe(
+      request.career,
+    );
+  });
+
+  it('does not let a slow preview overwrite a more recent successful academic lookup', async () => {
+    const request = student();
+    showRequest(request);
+    let finishOld!: (value: unknown) => void;
+    getProfileForPrint.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishOld = resolve;
+      }),
+    );
+    const oldPreview = component.selectRequest(request);
+    getProfileForPrint.mockResolvedValue({ career: 'Nueva carrera', currentTerm: 'Quinto' });
+    await component.selectRequest(request);
+    finishOld({ career: 'Carrera obsoleta', currentTerm: 'Primero' });
+    await oldPreview;
+    expect(component.credentialTemplatePrograma(request)).toBe('Nueva carrera');
+    expect(component.credentialTemplateNivel(request)).toBe('Quinto');
+  });
+
+  it('does not print cached data when the fresh profile lookup fails', async () => {
+    const request = student();
+    showRequest(request);
+    await component.selectRequest(request);
+    await fixture.whenStable();
+    getProfileForPrint.mockRejectedValue(new Error('No fue posible consultar Saeko'));
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    await component.printCredential(request);
+    expect(print).not.toHaveBeenCalled();
+    expect(component.errorMessage).toBe('No fue posible consultar Saeko');
+    expect(component.printingRequestId).toBe('');
+    expect(updateStatus).not.toHaveBeenCalled();
+  });
+
+  it('prints pending batch cards with current academic data, preserving processed requests', async () => {
+    const request = student('APPROVED_FOR_PRINT');
+    const delivered = { ...student(), id: 'r2', name: 'Ya entregada' };
+    showRequest(request);
+    component.activeModule = 'batches';
+    component.requests = [request, delivered];
+    component.requestsById = new Map(component.requests.map((item) => [item.id, item]));
+    const batch: PrintBatch = {
+      id: 'lote-activo',
+      status: 'CREATED',
+      requestIds: ['r1', 'r2'],
+      total: 2,
+      createdBy: 'admin',
+      createdAt: Timestamp.now(),
+    };
+    component.printBatches = [batch];
+    getProfileForPrint.mockResolvedValue({
+      career: 'Carrera vigente del lote',
+      currentTerm: 'Sexto',
+    });
+    const internals = component as unknown as {
+      nextPaint(): Promise<void>;
+      waitForCredentialImages(root: HTMLElement): Promise<void>;
+    };
+    vi.spyOn(internals, 'nextPaint').mockResolvedValue();
+    vi.spyOn(internals, 'waitForCredentialImages').mockResolvedValue();
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+    );
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      const text = document.querySelector('#credential-print-root')?.textContent;
+      expect(text).toContain('Carrera vigente del lote');
+      expect(text).toContain('Sexto');
+      expect(text).not.toContain('Ya entregada');
+      window.dispatchEvent(new Event('afterprint'));
+    });
+    await component.printBatch(batch);
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(request.career).toBe('Derecho');
+    expect(request.status).toBe('APPROVED_FOR_PRINT');
+    expect(delivered.status).toBe('DELIVERED');
+    expect(batch.status).toBe('CREATED');
+    expect(component.printingBatchId).toBe('');
+    expect(updateStatus).not.toHaveBeenCalled();
+    getProfileForPrint.mockRejectedValue(new Error('Consulta no disponible'));
+    await component.printBatch(batch);
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(component.batchErrorMessage).toBe('Consulta no disponible');
+    expect(component.printingBatchId).toBe('');
   });
 
   it('shows the download actions in both import tabs and accepts Excel uploads', async () => {

@@ -1,4 +1,4 @@
-import { Injectable, NgZone, inject } from '@angular/core';
+import { Injectable, InjectionToken, NgZone, inject } from '@angular/core';
 import {
   DocumentData,
   DocumentSnapshot,
@@ -6,6 +6,7 @@ import {
   collection,
   documentId,
   getDocsFromServer,
+  getDocFromServer,
   limit,
   orderBy,
   query,
@@ -26,11 +27,36 @@ interface ImportInstitutionalProfilesPayload {
   rows: SaekoImportRow[];
 }
 
+export const INSTITUTIONAL_PROFILE_READER = new InjectionToken<
+  (email: string) => Promise<DocumentSnapshot<DocumentData>>
+>('institutionalProfileReader', {
+  providedIn: 'root',
+  factory: () => (email) => getDocFromServer(doc(db, 'institutional_profiles', email)),
+});
+
 @Injectable({
   providedIn: 'root',
 })
 export class InstitutionalProfileService {
   private readonly zone = inject(NgZone);
+  private readonly readCurrentProfile = inject(INSTITUTIONAL_PROFILE_READER);
+
+  async getProfileForPrint(email: string): Promise<InstitutionalProfile | null> {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const snapshot = await Promise.race([
+        this.readCurrentProfile(email.trim().toLowerCase()),
+        new Promise<never>((_resolve, reject) => {
+          timeout = setTimeout(() => reject(new Error(
+            'No fue posible consultar los datos académicos actuales. Revisa la conexión e intenta nuevamente.'
+          )), 15000);
+        }),
+      ]);
+      return this.fromSnapshot(snapshot);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 
   async listProfilesForExport(): Promise<InstitutionalProfile[]> {
     const snapshots = await readExportPages<DocumentSnapshot<DocumentData>>(async (cursor) => {

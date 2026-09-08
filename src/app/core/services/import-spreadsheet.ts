@@ -100,7 +100,7 @@ export function importWorkbookSheets(kind: ImportWorkbookKind, rows?: Cell[][]):
     [
       'Alcance',
       kind === 'saeko'
-        ? 'Perfiles institucionales. Importar actualiza el perfil por correo; no cambia solicitudes existentes.'
+        ? 'Perfiles por correo. En estudiantes existentes solo actualiza estatus académico, programa y cuatrimestre; conserva nombre y matrícula. Los perfiles nuevos usan todos los datos. QR e impresión consultan los datos académicos vigentes, sin modificar solicitudes.'
         : 'Solo credenciales con origen LEGACY_IMPORT. El estado exportado es el actual, no el estado inicial.',
     ],
     ...(exporting

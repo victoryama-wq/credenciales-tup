@@ -113,7 +113,19 @@ Estados del lote: `CREATED`, `PRINTED`, `READY_FOR_PICKUP`.
 
 Fuente operativa equivalente a Saeko/importacion manual.
 
-La importación actualiza perfiles, no solicitudes existentes. Para estudiantes,
+La importación actualiza perfiles, no solicitudes existentes. Para estudiantes
+existentes, `importInstitutionalProfiles` lee cada bloque de hasta 450 perfiles
+dentro de una transacción y actualiza solo `academicStatus`, `active`, `career`,
+`currentTerm`, `importedAt` y `updatedAt`. Preserva nombre, matrícula, tipo,
+origen y datos históricos; `active` se deriva de `academicStatus === ACTIVE`.
+Los perfiles nuevos reciben todos los datos validados del archivo. Se rechaza
+convertir un perfil existente de estudiante a otro tipo o viceversa.
+La importación de docentes/colaboradores mantiene su comportamiento anterior.
+El resumen de auditoría identifica `studentUpdateScope: ACADEMIC_ONLY`.
+No hay atomicidad global entre bloques: si falla uno posterior, pueden existir
+bloques previos aplicados, igual que con el procesamiento por lotes anterior.
+
+En la creación de solicitudes de estudiantes,
 el programa importado es una precarga editable; la carrera enviada por el
 solicitante es la que valida y persiste `createCredentialRequest`.
 Nombre, matrícula, cuatrimestre, tipo de solicitante y bloqueo por estatus
@@ -290,13 +302,14 @@ Responsabilidades:
 - Crear documentos de correo.
 
 `verifyCredential` consulta el perfil institucional y, para estudiantes
-(incluidos históricos sin `applicantType`), devuelve en `cycle` el
-`currentTerm` no vacío del perfil o, como respaldo, `credential.cycle`.
-Agrega `cycleSource: PROFILE | CREDENTIAL` para distinguir las etiquetas
-"Cuatrimestre actual" y "Cuatrimestre registrado". Clientes que no reciban
-este campo opcional muestran la segunda. Docentes y colaboradores continúan
-sin cuatrimestre. Se conservan la carrera de la credencial, la validación de
-vigencia y el token QR. La consulta no escribe datos ni envía notificaciones.
+(incluidos históricos sin `applicantType`), devuelve la licenciatura y el
+cuatrimestre no vacíos del perfil o, por campo, el dato de la credencial.
+`careerSource` y `cycleSource` (`PROFILE | CREDENTIAL`) distinguen datos actuales
+y registrados. El campo opcional `academicStatus` muestra Activo, Baja, Egresado
+o Suspendido; sin perfil se devuelve `null` y no se inventa un estatus académico.
+El nombre siempre proviene de la credencial, incluidas correcciones administrativas.
+Docentes y colaboradores mantienen su respuesta anterior. Se conserva la
+validación de vigencia y el token QR. No se escriben datos ni notificaciones.
 
 ### Corrección administrativa del nombre
 
@@ -327,6 +340,18 @@ prepara la tarjeta y abre la impresión del navegador sin cambiar estatus,
 notificar o mover lotes. Su bloqueo empieza antes de preparar imágenes y se
 libera también si esa preparación falla. La corrección y la impresión no
 se inician simultáneamente desde el mismo panel.
+
+Para licenciatura y cuatrimestre, el panel administrativo mantiene una vista
+de perfiles separada en una señal, sin mutar `requests` ni `requestsById`.
+Al seleccionar una solicitud carga su perfil; al imprimir individualmente o
+por lote vuelve a consultarlo mediante `getDocFromServer`. La dependencia
+`INSTITUTIONAL_PROFILE_READER` permite pruebas aisladas con TestBed.
+Las lecturas se agrupan de diez en diez, deduplicadas por correo, con límite
+de 15 segundos por lectura. Un fallo interrumpe la impresión y libera el
+estado ocupado; solo un perfil realmente ausente permite el respaldo histórico.
+`credentialTemplatePrograma` y `credentialTemplateNivel` aplican la prioridad
+del perfil por campo, tanto a la vista previa como a las tarjetas del lote.
+Estos cambios no alteran las reglas de reposición con comprobante ni de lotes.
 
 Pruebas automatizadas cubren permisos, validación, concurrencia, los siete
 estatus, históricos, auditoría, QR sin regeneración, cancelación, errores y

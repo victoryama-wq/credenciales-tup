@@ -10,6 +10,7 @@ import {
   statusLabels,
 } from '../../../../core/models/credential-request.model';
 import { CredentialVerificationService } from '../../../../core/services/credential-verification.service';
+import { institutionalAcademicStatusLabels } from '../../../../core/models/institutional-profile.model';
 
 @Component({
   selector: 'app-credential-verification',
@@ -25,6 +26,7 @@ export class CredentialVerificationComponent implements OnInit {
 
   readonly applicantTypeLabels = credentialApplicantTypeLabels;
   readonly statusLabels = statusLabels;
+  readonly academicStatusLabels = institutionalAcademicStatusLabels;
 
   loading = true;
   errorMessage = '';

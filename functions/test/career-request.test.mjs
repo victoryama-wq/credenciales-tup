@@ -34,6 +34,7 @@ describe("career selection and correction through callable handlers", () => {
       async () => ({exists: true, data: () => profile}));
     mock.method(db, "runTransaction", async (callback) => callback({
       get: async () => ({exists: true, data: () => before, docs: []}),
+      getAll: async (...refs) => refs.map(() => ({exists: true, data: () => profile})),
       set: (ref, data) => writes.push({path: ref.path, data}),
       update: (ref, data) => writes.push({path: ref.path, data}),
     }));

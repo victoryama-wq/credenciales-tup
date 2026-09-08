@@ -21,6 +21,8 @@ URL publica: `https://credencial-tup.web.app`
 
 - [SPEC.md](SPEC.md): especificacion funcional del producto.
 - [SDD.md](SDD.md): diseno tecnico y arquitectura.
+- [DATOS_ACADEMICOS_VIGENTES_2026-09-08.md](DATOS_ACADEMICOS_VIGENTES_2026-09-08.md):
+  alcance de actualización Saeko, estatus académicos, QR e impresión vigente.
 - [CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md](CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md):
   corrección administrativa de nombres, reimpresión individual, alcance Saeko,
   pruebas y procedimiento de publicación.
@@ -80,6 +82,9 @@ URL publica: `https://credencial-tup.web.app`
   estados posteriores y generando una notificacion por solicitud actualizada.
 - Entrega de credenciales.
 - Importacion de perfiles Saeko e historico de credenciales entregadas.
+- Saeko actualiza solo licenciatura, cuatrimestre y estatus académico de
+  estudiantes existentes; conserva nombre y matrícula. La impresión consulta
+  datos académicos vigentes sin exigir una nueva reposición administrativa.
 - Reportes exportables.
 - Auditoria operativa.
 - Administracion de usuarios administradores.
@@ -91,6 +96,8 @@ URL publica: `https://credencial-tup.web.app`
 
 - Cada credencial usa QR con token seguro.
 - La ruta `/verify/:token` confirma la validez sin exponer datos sensibles.
+- En estudiantes muestra licenciatura, cuatrimestre y estatus académico del
+  perfil vigente, conservando el nombre de la credencial y el mismo QR.
 
 ## Comandos utiles
 

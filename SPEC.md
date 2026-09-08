@@ -34,10 +34,10 @@ El sistema cubre:
 - Validacion backend en Cloud Functions.
 - Correo transaccional por estatus.
 - Verificacion publica por QR.
-- En estudiantes, la verificación QR muestra el cuatrimestre actual del perfil
-  institucional. Si falta, muestra el registrado en la credencial e identifica
-  ese respaldo como "Cuatrimestre registrado". No cambia solicitudes, carrera
-  de la credencial ni QR existentes.
+- En estudiantes, la verificación QR muestra licenciatura, cuatrimestre y
+  estatus académico actuales del perfil institucional. Para licenciatura y
+  cuatrimestre ausentes, usa el dato registrado en la credencial y lo identifica
+  como registrado. Conserva nombre, folio, solicitudes y QR existentes.
 - Diseno visual de credenciales por tipo de solicitante.
 
 ### Fuera de alcance actual
@@ -196,7 +196,32 @@ Transiciones:
   equivale a `Marcar impresa`: esta última conserva sus reglas de transición
   y restricciones por lote.
 - Corregir esta credencial no corrige el nombre que Saeko precarga para un
-  trámite futuro; ese dato debe corregirse en la fuente y el perfil importado.
+  trámite futuro. La importación periódica no sobrescribe el nombre de perfiles
+  existentes; la corrección administrativa sigue limitada a la solicitud.
+
+### Datos académicos vigentes e impresión administrativa
+
+- Saeko identifica perfiles por correo. Para estudiantes existentes actualiza
+  únicamente licenciatura, cuatrimestre y estatus académico, más indicador de
+  activo y fechas de actualización. Conserva nombre, matrícula, tipo y datos
+  históricos. Un perfil nuevo se inicializa con todos los datos requeridos.
+- Los estatus académicos son `ACTIVE` (Activo), `WITHDRAWN` (Baja), `GRADUATED`
+  (Egresado) y `SUSPENDED` (Suspendido). Solo Activo habilita nuevos trámites y
+  permite vigencia QR, junto con las reglas de estatus de la credencial.
+  No existe un quinto estatus "No activo"; en el importador "inactivo" se
+  interpreta como Baja. La consulta distingue estatus académico y de credencial.
+- QR y vista imprimible priorizan licenciatura y cuatrimestre del perfil; el
+  nombre sigue siendo el de la solicitud, incluida su corrección administrativa.
+- `Imprimir credencial` consulta datos vigentes sin crear reposición ni pedir
+  comprobante. Conserva folio, QR, lote, estado de entrega y solicitud original.
+  Las reposiciones solicitadas por estudiantes mantienen el comprobante obligatorio.
+- La vista previa del detalle muestra datos académicos consultados y estatus
+  académico. Antes de imprimir se consulta nuevamente el servidor; un error o
+  espera agotada detiene la impresión, no se utiliza silenciosamente una copia vieja.
+- La misma regla académica se aplica a tarjetas pendientes de impresión por
+  lote. No reimprime automáticamente tarjetas procesadas ni cambia transiciones.
+- Docentes, colaboradores, reportes históricos y solicitudes guardadas conservan
+  su comportamiento; no se envían correos por consultar o imprimir estos datos.
 
 ## 6. Rechazo y seguimiento
 
