@@ -26,6 +26,7 @@ export const auditEntityLabels: Record<string, string> = {
 export const auditActionLabels: Record<string, string> = {
   'credential_request.create': 'Solicitud creada',
   'credential_request.status_changed': 'Cambio de estatus',
+  'credential_request.name_corrected': 'Nombre corregido por administración',
   'credential_request.batch_printed': 'Credencial impresa por lote',
   'credential_request.batch_ready_for_pickup': 'Credencial lista para entrega por lote',
   'print_batch.create': 'Lote creado',

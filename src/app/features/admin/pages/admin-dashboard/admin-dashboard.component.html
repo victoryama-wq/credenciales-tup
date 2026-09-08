@@ -999,6 +999,34 @@
 
                     <mat-divider class="!my-4"></mat-divider>
 
+                    @if (!request.applicantType || request.applicantType === 'STUDENT') {
+                      <button
+                        mat-stroked-button
+                        type="button"
+                        class="!mb-3 !rounded-md"
+                        [disabled]="
+                          !!correctingNameId ||
+                          !!printingRequestId ||
+                          !!printingBatchId ||
+                          !!savingId
+                        "
+                        (click)="openCorrectNameDialog(request)"
+                      >
+                        Corregir nombre
+                      </button>
+                    }
+                    @if (request.nameCorrectedAfterPrint) {
+                      <p
+                        class="mb-3 rounded-md bg-amber-50 p-3 text-sm text-amber-900"
+                        role="status"
+                      >
+                        El nombre se corrigió después de marcar esta credencial como impresa. Si la
+                        tarjeta física conserva el nombre anterior, utiliza “Imprimir credencial”.
+                        La corrección no cambia el estatus ni el lote, y no confirma una reimpresión
+                        física.
+                      </p>
+                    }
+
                     <div class="flex flex-wrap gap-2">
                       @for (document of request.documents; track document.storagePath) {
                         <a
@@ -1107,6 +1135,9 @@
                           type="button"
                           class="link-button"
                           (click)="printCredential(request)"
+                          [disabled]="
+                            !!correctingNameId || !!printingRequestId || !!printingBatchId
+                          "
                         >
                           Imprimir credencial
                         </button>

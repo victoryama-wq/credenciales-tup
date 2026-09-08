@@ -174,6 +174,30 @@ Transiciones:
 - `PRINTED` -> `READY_FOR_PICKUP`.
 - `READY_FOR_PICKUP` -> `DELIVERED`.
 
+### Corrección administrativa del nombre del estudiante
+
+- En el detalle de una solicitud de estudiante, `Corregir nombre` abre una
+  ventana de confirmación; no agrega un módulo de navegación.
+- Exige un nombre distinto (máximo 120 caracteres) y un motivo (máximo 500).
+  Muestra el nombre registrado y permite cancelar sin guardar.
+- Solo cambia el nombre de la solicitud seleccionada. Su vista de impresión
+  y la consulta del mismo QR muestran el nombre corregido. No modifica otras
+  credenciales ni el perfil institucional importado de Saeko.
+- Se permite en todos los estatus, incluidos históricos de estudiantes.
+  Conserva folio, token QR, estatus, documentos y vínculo con el lote.
+- Registra administrador, fecha, nombre anterior, nombre nuevo y motivo en
+  auditoría. No envía correos ni reabre lotes.
+- Si ya estaba impresa, lista para entrega o entregada, muestra un aviso
+  informativo para revisar la tarjeta física y usar `Imprimir credencial`
+  cuando conserve el nombre anterior. El aviso no confirma ni exige registrar
+  una reimpresión física y no se borra al abrir el diálogo del navegador.
+- Se reutiliza el botón de impresión existente cuando hay folio y QR,
+  incluso para credenciales entregadas o vinculadas a lotes. Imprimir no
+  equivale a `Marcar impresa`: esta última conserva sus reglas de transición
+  y restricciones por lote.
+- Corregir esta credencial no corrige el nombre que Saeko precarga para un
+  trámite futuro; ese dato debe corregirse en la fuente y el perfil importado.
+
 ## 6. Rechazo y seguimiento
 
 Cuando una solicitud se rechaza:

@@ -21,6 +21,9 @@ URL publica: `https://credencial-tup.web.app`
 
 - [SPEC.md](SPEC.md): especificacion funcional del producto.
 - [SDD.md](SDD.md): diseno tecnico y arquitectura.
+- [CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md](CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md):
+  corrección administrativa de nombres, reimpresión individual, alcance Saeko,
+  pruebas y procedimiento de publicación.
 - [AUDITORIA_MODULOS_2026-06-01.md](AUDITORIA_MODULOS_2026-06-01.md): auditoria operativa reciente.
 - [CAMBIOS_LOTES_IMPRESION_2026-08-24.md](CAMBIOS_LOTES_IMPRESION_2026-08-24.md):
   diagnostico, correccion, validacion y despliegue de lotes de impresion.
@@ -67,6 +70,9 @@ URL publica: `https://credencial-tup.web.app`
 - Solicitudes separadas por tipo de credencial: estudiantes, docentes y
   administrativos.
 - Busqueda por matricula, nombre, correo, programa o puesto.
+- Corrección del nombre de una solicitud de estudiante con motivo y auditoría,
+  sin cambiar estatus, lote, folio ni QR. Se reutiliza `Imprimir credencial`
+  cuando la tarjeta física requiere reimpresión; no modifica el perfil Saeko.
 - Flujo de estatus: enviada, en revision, rechazada, aprobada para impresion,
   impresa, lista para entrega y entregada.
 - Lotes de impresion.

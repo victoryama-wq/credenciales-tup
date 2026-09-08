@@ -74,6 +74,19 @@ interface EnsureCredentialQrImageResponse {
   qrImageStoragePath: string;
 }
 
+export interface CorrectCredentialNameInput {
+  requestId: string;
+  name: string;
+  expectedName: string;
+  reason: string;
+}
+
+export interface CorrectCredentialNameResult {
+  ok: boolean;
+  name: string;
+  nameCorrectedAfterPrint: boolean;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -133,6 +146,13 @@ export class CredentialRequestService {
     });
 
     return result.data.requestId;
+  }
+
+  async correctName(input: CorrectCredentialNameInput): Promise<CorrectCredentialNameResult> {
+    const correctCredentialName = httpsCallable<CorrectCredentialNameInput, CorrectCredentialNameResult>(
+      functions, 'correctCredentialName'
+    );
+    return (await correctCredentialName(input)).data;
   }
 
   async updateStatus(

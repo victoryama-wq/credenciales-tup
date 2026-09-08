@@ -86,6 +86,8 @@ export interface CredentialRequest {
   studentId: string;
   name: string;
   email: string;
+  nameCorrectedAt?: Timestamp;
+  nameCorrectedAfterPrint?: boolean;
   career: string;
   cycle: string;
   phone: string;

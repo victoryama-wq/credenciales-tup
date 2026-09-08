@@ -74,6 +74,8 @@ Campos principales:
 - `requestType`: `FIRST_TIME | REPLACEMENT`
 - `studentId`
 - `name`
+- `nameCorrectedAt` (opcional)
+- `nameCorrectedAfterPrint` (opcional, aviso informativo; no cambia el estatus)
 - `career`
 - `cycle`
 - `phone`
@@ -261,6 +263,7 @@ Funciones callable principales:
 
 - `createCredentialRequest`
 - `updateCredentialRequestStatus`
+- `correctCredentialName`
 - `submitCredentialCorrection`
 - `createPrintBatch`
 - `markPrintBatchPrinted`
@@ -294,6 +297,43 @@ Agrega `cycleSource: PROFILE | CREDENTIAL` para distinguir las etiquetas
 este campo opcional muestran la segunda. Docentes y colaboradores continúan
 sin cuatrimestre. Se conservan la carrera de la credencial, la validación de
 vigencia y el token QR. La consulta no escribe datos ni envía notificaciones.
+
+### Corrección administrativa del nombre
+
+`correctCredentialName({ requestId, name, expectedName, reason })` requiere
+autenticación y rol administrativo validado en el servidor. Acepta únicamente
+solicitudes `STUDENT` o históricas sin `applicantType`. Valida campos no vacíos,
+nombre de hasta 120 caracteres y motivo de hasta 500; elimina espacios extremos
+y rechaza nombres sin cambios.
+
+Una transacción compara `expectedName` con el nombre vigente para evitar
+sobrescribir una corrección concurrente. Actualiza solamente `name`, `updatedAt`
+y los campos opcionales `nameCorrectedAt` y `nameCorrectedAfterPrint` de la
+solicitud. Este último indica que, al corregir, el estatus era `PRINTED`,
+`READY_FOR_PICKUP` o `DELIVERED`; no es un estado de producción ni una constancia
+de reimpresión. La misma transacción crea auditoría
+`credential_request.name_corrected` con actor, fecha, nombre anterior, nombre
+nuevo, motivo y estatus existente. No escribe perfiles, lotes ni correo.
+
+La ventana `CorrectNameDialogComponent`, abierta desde el detalle de la
+solicitud, bloquea envío duplicado y cierre mientras guarda, muestra errores
+y restaura el foco al cerrar. Su ancho se limita a 94vw/560px y su altura a
+90dvh. El panel conserva el nombre recibido por el listener si ya cambió de
+nuevo antes de cerrar la ventana. La auditoría presenta nombres y motivo.
+
+La vista imprimible y `verifyCredential` leen el nombre de la solicitud, por
+lo que no se regenera el token ni la imagen QR. Se reutiliza `printCredential`:
+prepara la tarjeta y abre la impresión del navegador sin cambiar estatus,
+notificar o mover lotes. Su bloqueo empieza antes de preparar imágenes y se
+libera también si esa preparación falla. La corrección y la impresión no
+se inician simultáneamente desde el mismo panel.
+
+Pruebas automatizadas cubren permisos, validación, concurrencia, los siete
+estatus, históricos, auditoría, QR sin regeneración, cancelación, errores y
+reimpresión individual con/sin lote. La impresión física y el uso con cuentas
+reales requieren validación manual. La publicación de esta mejora requiere
+desplegar la nueva callable `correctCredentialName` y Hosting; no requiere
+migración de datos ni cambio de reglas.
 
 ## 7. Reglas de negocio backend
 

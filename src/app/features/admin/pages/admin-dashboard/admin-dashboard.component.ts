@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -49,7 +50,11 @@ import {
   CredentialTemplateSide,
 } from '../../../../core/models/credential-template.model';
 import { AuthService } from '../../../../core/services/auth.service';
-import { CredentialRequestService } from '../../../../core/services/credential-request.service';
+import {
+  CredentialRequestService,
+  CorrectCredentialNameResult,
+} from '../../../../core/services/credential-request.service';
+import { CorrectNameDialogComponent } from '../../components/correct-name-dialog/correct-name-dialog.component';
 import { CredentialTemplateService } from '../../../../core/services/credential-template.service';
 import { PrintBatchService } from '../../../../core/services/print-batch.service';
 import {
@@ -125,6 +130,8 @@ interface RequestApplicantTab {
 export class AdminDashboardComponent implements OnInit {
   private authService = inject(AuthService);
   private requestService = inject(CredentialRequestService);
+  private dialog = inject(MatDialog);
+  correctingNameId = '';
   private credentialTemplateService = inject(CredentialTemplateService);
   private printBatchService = inject(PrintBatchService);
   private auditLogService = inject(AuditLogService);
@@ -1406,6 +1413,8 @@ export class AdminDashboardComponent implements OnInit {
       cycle: 'Cuatrimestre',
       email: 'Correo',
       name: 'Nombre',
+      reason: 'Motivo',
+      nameCorrectedAfterPrint: 'Corregido después de impresión',
       printBatchId: 'Lote',
       reviewedAt: 'Fecha revision',
       status: 'Estatus',
@@ -1845,6 +1854,9 @@ export class AdminDashboardComponent implements OnInit {
     if (log.action === 'credential_request.status_changed') {
       return `Estatus: ${this.auditStatusLabel(before['status'])} -> ${this.auditStatusLabel(after['status'])}.`;
     }
+    if (log.action === 'credential_request.name_corrected') {
+      return `Nombre: ${this.auditText(before['name'])} → ${this.auditText(after['name'])}. Motivo: ${this.auditText(after['reason'])}`;
+    }
 
     if (log.action === 'credential_request.batch_printed') {
       return `Credencial marcada como impresa en lote ${this.auditText(after['printBatchId']) || '-'}.`;
@@ -2237,28 +2249,51 @@ export class AdminDashboardComponent implements OnInit {
     );
   }
 
-  async printCredential(request: CredentialRequest): Promise<void> {
-    await this.refreshQrImages([request]);
-    this.printingRequestId = request.id;
-    this.changeDetectorRef.detectChanges();
-
-    await this.nextPaint();
-
-    const source = document.querySelector<HTMLElement>('.credential-print-selected');
-
-    if (!source) {
-      this.printingRequestId = '';
-      this.changeDetectorRef.detectChanges();
+  openCorrectNameDialog(request: CredentialRequest): void {
+    if (
+      this.correctingNameId ||
+      this.printingRequestId ||
+      this.printingBatchId ||
+      this.savingId ||
+      (request.applicantType || 'STUDENT') !== 'STUDENT'
+    )
       return;
-    }
+    this.correctingNameId = request.id;
+    this.dialog
+      .open<CorrectNameDialogComponent, CredentialRequest, CorrectCredentialNameResult>(
+        CorrectNameDialogComponent,
+        {
+          data: { ...request },
+          width: 'min(94vw, 560px)',
+          maxHeight: '90dvh',
+          autoFocus: 'first-tabbable',
+          restoreFocus: true,
+        },
+      )
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        this.correctingNameId = '';
+        if (result?.ok) {
+          this.requests = this.requests.map((item) =>
+            item.id === request.id && item.name === request.name
+              ? {
+                  ...item,
+                  name: result.name,
+                  nameCorrectedAfterPrint: result.nameCorrectedAfterPrint,
+                }
+              : item,
+          );
+          this.requestsById = new Map(this.requests.map((item) => [item.id, item]));
+        }
+        this.changeDetectorRef.markForCheck();
+      });
+  }
 
-    const printRoot = this.createCredentialPrintRoot(source);
-    document.body.appendChild(printRoot);
-    document.body.classList.add('credential-printing');
-
-    await this.waitForCredentialImages(printRoot);
-    await this.nextPaint();
-
+  async printCredential(request: CredentialRequest): Promise<void> {
+    if (this.correctingNameId || this.printingRequestId || this.printingBatchId) return;
+    this.printingRequestId = request.id;
+    let printRoot: HTMLElement | undefined;
     let cleaned = false;
     let mediaQuery: MediaQueryList | undefined;
     let mediaHandler: ((event: MediaQueryListEvent) => void) | undefined;
@@ -2271,23 +2306,36 @@ export class AdminDashboardComponent implements OnInit {
       cleaned = true;
       mediaQuery?.removeEventListener('change', mediaHandler as EventListener);
       window.removeEventListener('afterprint', cleanup);
-      printRoot.remove();
+      printRoot?.remove();
       document.body.classList.remove('credential-printing');
       this.printingRequestId = '';
       this.changeDetectorRef.detectChanges();
     };
 
-    mediaQuery = window.matchMedia('print');
-    mediaHandler = (event: MediaQueryListEvent) => {
-      if (!event.matches) {
-        cleanup();
-      }
-    };
-
-    mediaQuery.addEventListener('change', mediaHandler);
-    window.addEventListener('afterprint', cleanup);
-    window.print();
-    window.setTimeout(cleanup, 0);
+    try {
+      await this.refreshQrImages([request]);
+      this.changeDetectorRef.detectChanges();
+      await this.nextPaint();
+      const source = document.querySelector<HTMLElement>('.credential-print-selected');
+      if (!source) throw new Error('No fue posible preparar la credencial para imprimir.');
+      printRoot = this.createCredentialPrintRoot(source);
+      document.body.appendChild(printRoot);
+      document.body.classList.add('credential-printing');
+      await this.waitForCredentialImages(printRoot);
+      await this.nextPaint();
+      mediaQuery = window.matchMedia('print');
+      mediaHandler = (event: MediaQueryListEvent) => {
+        if (!event.matches) cleanup();
+      };
+      mediaQuery.addEventListener('change', mediaHandler);
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      window.setTimeout(cleanup, 0);
+    } catch (error) {
+      this.errorMessage =
+        error instanceof Error ? error.message : 'No fue posible imprimir la credencial.';
+      cleanup();
+    }
   }
 
   async downloadImportFile(kind: ImportTab, template: boolean): Promise<void> {

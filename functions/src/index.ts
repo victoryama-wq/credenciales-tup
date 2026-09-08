@@ -74,6 +74,13 @@ interface EnsureQrImageData {
   requestId?: string;
 }
 
+interface CorrectCredentialNameData {
+  requestId?: string;
+  name?: string;
+  expectedName?: string;
+  reason?: string;
+}
+
 interface AdminUserData {
   email?: string;
   name?: string;
@@ -747,6 +754,44 @@ export const updateCredentialRequestStatus = onCall(callableOptions, async (requ
   });
 
   return {ok: true};
+});
+
+export const correctCredentialName = onCall(callableOptions, async (request) => {
+  const auth = request.auth;
+  if (!auth) throw new HttpsError("unauthenticated", "Inicia sesión.");
+  if (!isAdmin(auth.token)) {
+    throw new HttpsError("permission-denied", "Requiere rol administrativo.");
+  }
+  const data = (request.data || {}) as CorrectCredentialNameData;
+  const requestId = requireString(data.requestId, "requestId");
+  const name = requireBoundedString(data.name, "nombre", maxNameLength);
+  const expectedName = requireBoundedString(data.expectedName, "nombre anterior", maxNameLength);
+  const reason = requireBoundedString(data.reason, "motivo", maxNoteLength);
+  const requestRef = requests.doc(requestId);
+
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(requestRef);
+    if (!snapshot.exists) throw new HttpsError("not-found", "La solicitud no existe.");
+    const before = snapshot.data() as StoredCredentialRequest;
+    if ((before.applicantType || "STUDENT") !== "STUDENT") {
+      throw new HttpsError("failed-precondition", "La corrección es solo para estudiantes.");
+    }
+    if (before.name.trim() !== expectedName) {
+      throw new HttpsError("failed-precondition",
+        "El nombre cambió. Cierra y vuelve a abrir la corrección.");
+    }
+    if (name === before.name.trim()) {
+      throw new HttpsError("invalid-argument", "Escribe un nombre distinto al registrado.");
+    }
+    const nameCorrectedAfterPrint = ["PRINTED", "READY_FOR_PICKUP", "DELIVERED"]
+      .includes(before.status);
+    const now = Timestamp.now();
+    transaction.update(requestRef,
+      {name, nameCorrectedAt: now, nameCorrectedAfterPrint, updatedAt: now});
+    writeAudit(transaction, auth.uid, "credential_request.name_corrected", requestId,
+      {name: before.name}, {name, reason, status: before.status, nameCorrectedAfterPrint});
+    return {ok: true, name, nameCorrectedAfterPrint};
+  });
 });
 
 export const submitCredentialCorrection = onCall(callableOptions, async (request) => {

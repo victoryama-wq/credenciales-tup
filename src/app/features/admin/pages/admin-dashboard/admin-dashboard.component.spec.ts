@@ -1,5 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { Subject } from 'rxjs';
+import { Timestamp } from 'firebase/firestore';
+import {
+  CredentialRequest,
+  CredentialRequestStatus,
+} from '../../../../core/models/credential-request.model';
+import { CorrectCredentialNameResult } from '../../../../core/services/credential-request.service';
 import { AdminDashboardComponent } from './admin-dashboard.component';
 import { AuthService } from '../../../../core/services/auth.service';
 import { CredentialRequestService } from '../../../../core/services/credential-request.service';
@@ -10,7 +18,9 @@ import { AdminUserService } from '../../../../core/services/admin-user.service';
 import { InstitutionalProfileService } from '../../../../core/services/institutional-profile.service';
 import { ImportSpreadsheet, importColumns } from '../../../../core/services/import-spreadsheet';
 
-describe('Admin import downloads and file loading', () => {
+describe('Admin imports, name correction and individual printing', () => {
+  const openDialog = vi.fn();
+  const updateStatus = vi.fn();
   const download = vi.fn();
   const readExcel = vi.fn();
   const listProfilesForExport = vi.fn();
@@ -23,7 +33,11 @@ describe('Admin import downloads and file loading', () => {
       imports: [AdminDashboardComponent],
       providers: [
         { provide: AuthService, useValue: {} },
-        { provide: CredentialRequestService, useValue: { listLegacyCredentialsForExport } },
+        {
+          provide: CredentialRequestService,
+          useValue: { listLegacyCredentialsForExport, updateStatus },
+        },
+        { provide: MatDialog, useValue: { open: openDialog } },
         { provide: InstitutionalProfileService, useValue: { listProfilesForExport } },
         { provide: ImportSpreadsheet, useValue: { download, readExcel } },
         ...[
@@ -39,9 +53,159 @@ describe('Admin import downloads and file loading', () => {
     fixture = TestBed.createComponent(AdminDashboardComponent);
     component = fixture.componentInstance;
   });
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    document.querySelector('#credential-print-root')?.remove();
+    document.body.classList.remove('credential-printing');
+  });
   const event = (file: Partial<File>): Event =>
     ({ target: { files: [file], value: 'file' } }) as unknown as Event;
+
+  const student = (status: CredentialRequestStatus = 'DELIVERED'): CredentialRequest => ({
+    id: 'r1',
+    uid: 'u1',
+    name: 'Nombre anterior',
+    email: 'tup0001@tecplayacar.edu.mx',
+    applicantType: 'STUDENT',
+    studentId: 'TUP0001',
+    status,
+    career: 'Derecho',
+    cycle: 'Primero',
+    phone: '9990000000',
+    photoUrl: '',
+    documents: [],
+    timeline: [],
+    credentialNumber: '00001',
+    qrToken: 'token',
+    printBatchId: 'lote-activo',
+    submittedAt: Timestamp.now(),
+    updatedAt: Timestamp.now(),
+  });
+  function showRequest(request: CredentialRequest): void {
+    component.loading = false;
+    component.activeModule = 'requests';
+    component.statusFilter = 'ALL';
+    component.requests = [request];
+    component.selectedRequestId = request.id;
+    component.qrImages[request.id] = 'data:image/png;base64,test';
+  }
+
+  it('corrects only the selected request, preserving status, QR and batch', async () => {
+    const request = student();
+    showRequest(request);
+    const other = { ...request, id: 'r2' };
+    component.requests.push(other);
+    const closed = new Subject<CorrectCredentialNameResult | undefined>();
+    openDialog.mockReturnValue({ afterClosed: () => closed });
+    component.openCorrectNameDialog(request);
+    component.openCorrectNameDialog(request);
+    expect(openDialog).toHaveBeenCalledTimes(1);
+    expect(openDialog.mock.calls[0][1].data).toEqual(request);
+    closed.next({ ok: true, name: 'Nombre correcto', nameCorrectedAfterPrint: true });
+    expect(component.requests[0]).toEqual({
+      ...request,
+      name: 'Nombre correcto',
+      nameCorrectedAfterPrint: true,
+    });
+    expect(component.requests[1]).toBe(other);
+    expect(component.requestsById.get('r1')?.name).toBe('Nombre correcto');
+    expect(component.correctingNameId).toBe('');
+    expect(updateStatus).not.toHaveBeenCalled();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain(
+      'La corrección no cambia el estatus ni el lote',
+    );
+  });
+
+  it('does not overwrite newer names from the listener and leaves cancellation unchanged', () => {
+    const request = student();
+    showRequest(request);
+    const closed = new Subject<CorrectCredentialNameResult | undefined>();
+    openDialog.mockReturnValue({ afterClosed: () => closed });
+    component.openCorrectNameDialog(request);
+    closed.next(undefined);
+    expect(component.requests[0]).toBe(request);
+    expect(component.correctingNameId).toBe('');
+    closed.complete();
+    const secondClosed = new Subject<CorrectCredentialNameResult>();
+    openDialog.mockReturnValue({ afterClosed: () => secondClosed });
+    component.openCorrectNameDialog(request);
+    component.requests = [{ ...request, name: 'Corrección posterior' }];
+    secondClosed.next({ ok: true, name: 'Corrección previa', nameCorrectedAfterPrint: true });
+    expect(component.requests[0].name).toBe('Corrección posterior');
+  });
+
+  it('keeps non-student requests and concurrent print jobs out of the correction dialog', async () => {
+    component.openCorrectNameDialog({ ...student(), applicantType: 'TEACHER' });
+    component.printingBatchId = 'lote-activo';
+    component.openCorrectNameDialog(student());
+    expect(openDialog).not.toHaveBeenCalled();
+    component.printingBatchId = '';
+    component.correctingNameId = 'r1';
+    await component.printCredential(student());
+    expect(component.printingRequestId).toBe('');
+    expect(component.canMove(student('APPROVED_FOR_PRINT'), 'PRINTED')).toBe(false);
+    expect(
+      component.canMove({ ...student('APPROVED_FOR_PRINT'), printBatchId: undefined }, 'PRINTED'),
+    ).toBe(true);
+  });
+
+  it.each(['PRINTED', 'READY_FOR_PICKUP', 'DELIVERED'] as const)(
+    'reuses the print button for %s with or without a batch, without moving status',
+    async (status) => {
+      const request = { ...student(status), name: 'Nombre corregido' };
+      showRequest(request);
+      await fixture.whenStable();
+      const buttons = Array.from(
+        fixture.nativeElement.querySelectorAll('button'),
+      ) as HTMLButtonElement[];
+      expect(buttons.some((b) => b.textContent?.includes('Corregir nombre'))).toBe(true);
+      expect(buttons.find((b) => b.textContent?.includes('Imprimir credencial'))?.disabled).toBe(
+        false,
+      );
+      const internals = component as unknown as {
+        nextPaint(): Promise<void>;
+        waitForCredentialImages(root: HTMLElement): Promise<void>;
+      };
+      vi.spyOn(internals, 'nextPaint').mockResolvedValue();
+      vi.spyOn(internals, 'waitForCredentialImages').mockResolvedValue();
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      );
+      const print = vi.spyOn(window, 'print').mockImplementation(() => {
+        expect(document.querySelector('#credential-print-root')?.textContent).toContain(
+          'Nombre corregido',
+        );
+        window.dispatchEvent(new Event('afterprint'));
+      });
+      await component.printCredential(request);
+      request.printBatchId = undefined;
+      await component.printCredential(request);
+      expect(print).toHaveBeenCalledTimes(2);
+      expect(request.status).toBe(status);
+      expect(updateStatus).not.toHaveBeenCalled();
+      expect(component.printingRequestId).toBe('');
+      expect(document.querySelector('#credential-print-root')).toBeNull();
+    },
+  );
+
+  it('cleans up individual print state if preparation fails', async () => {
+    const request = student();
+    showRequest(request);
+    const internals = component as unknown as {
+      refreshQrImages(requests: CredentialRequest[]): Promise<void>;
+    };
+    vi.spyOn(internals, 'refreshQrImages').mockRejectedValue(
+      new Error('No se pudo preparar el QR'),
+    );
+    await component.printCredential(request);
+    expect(component.errorMessage).toBe('No se pudo preparar el QR');
+    expect(component.printingRequestId).toBe('');
+    expect(document.body.classList.contains('credential-printing')).toBe(false);
+    expect(updateStatus).not.toHaveBeenCalled();
+  });
 
   it('shows the download actions in both import tabs and accepts Excel uploads', async () => {
     component.loading = false;
