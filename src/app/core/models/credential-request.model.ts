@@ -146,6 +146,7 @@ export interface CredentialVerificationResult {
   name?: string;
   career?: string;
   cycle?: string;
+  cycleSource?: 'PROFILE' | 'CREDENTIAL';
   verifiedAt?: string;
 }
 

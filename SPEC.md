@@ -34,6 +34,10 @@ El sistema cubre:
 - Validacion backend en Cloud Functions.
 - Correo transaccional por estatus.
 - Verificacion publica por QR.
+- En estudiantes, la verificación QR muestra el cuatrimestre actual del perfil
+  institucional. Si falta, muestra el registrado en la credencial e identifica
+  ese respaldo como "Cuatrimestre registrado". No cambia solicitudes, carrera
+  de la credencial ni QR existentes.
 - Diseno visual de credenciales por tipo de solicitante.
 
 ### Fuera de alcance actual

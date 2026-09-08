@@ -286,6 +286,15 @@ Responsabilidades:
 - Crear auditoria.
 - Crear documentos de correo.
 
+`verifyCredential` consulta el perfil institucional y, para estudiantes
+(incluidos históricos sin `applicantType`), devuelve en `cycle` el
+`currentTerm` no vacío del perfil o, como respaldo, `credential.cycle`.
+Agrega `cycleSource: PROFILE | CREDENTIAL` para distinguir las etiquetas
+"Cuatrimestre actual" y "Cuatrimestre registrado". Clientes que no reciban
+este campo opcional muestran la segunda. Docentes y colaboradores continúan
+sin cuatrimestre. Se conservan la carrera de la credencial, la validación de
+vigencia y el token QR. La consulta no escribe datos ni envía notificaciones.
+
 ## 7. Reglas de negocio backend
 
 Reglas criticas implementadas tambien en Functions:

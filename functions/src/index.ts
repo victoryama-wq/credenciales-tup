@@ -1174,6 +1174,8 @@ export const verifyCredential = onCall(callableOptions, async (request) => {
 
   const credential = snapshot.docs[0].data() as StoredCredentialRequest;
   const profile = await getInstitutionalProfile(credential.email);
+  const isStudent = credential.applicantType === "STUDENT" || !credential.applicantType;
+  const currentTerm = typeof profile?.currentTerm === "string" ? profile.currentTerm.trim() : "";
   const validStatuses: CredentialRequestStatus[] = [
     "APPROVED_FOR_PRINT",
     "PRINTED",
@@ -1194,9 +1196,8 @@ export const verifyCredential = onCall(callableOptions, async (request) => {
     applicantType: credential.applicantType || "STUDENT",
     name: credential.name,
     career: credential.applicantType === "TEACHER" ? "Docente" : credential.career,
-    cycle: credential.applicantType === "STUDENT" || !credential.applicantType ?
-      credential.cycle :
-      "",
+    cycle: isStudent ? currentTerm || credential.cycle : "",
+    ...(isStudent ? {cycleSource: currentTerm ? "PROFILE" : "CREDENTIAL"} : {}),
     verifiedAt: new Date().toISOString(),
   };
 });
