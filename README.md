@@ -17,16 +17,37 @@ URL publica: `https://credencial-tup.web.app`
 - Correo: coleccion `mail` compatible con Firebase Trigger Email.
 - Hosting: Firebase Hosting.
 
-## Documentacion
+## Documentación y continuidad
+
+La adopción documental de [Tecplayacar Webapp Standards 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0)
+fija la revisión `aa81fbd97a833379107087ca81151764bc3c1cf0`. Incluye el protocolo
+de continuidad. La evaluación de cumplimiento técnico y funcional queda pendiente.
+
+- [AGENTS.md](AGENTS.md) contiene las instrucciones de trabajo para Codex.
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) es la única fuente de estado vigente
+  y señala dónde retomar el proyecto.
+- [Bitácora de implementaciones](docs/implementation-log.md) conserva decisiones,
+  comprobaciones y límites de cada entrega desde la adopción.
+- [Ficha del proyecto](docs/project-profile.md) reúne versiones, entornos,
+  servicios, recorridos críticos y comandos de validación.
+
+### Especificación y diseño
 
 - [SPEC.md](SPEC.md): especificacion funcional del producto.
 - [SDD.md](SDD.md): diseno tecnico y arquitectura.
+
+### Informes históricos
+
+Cada informe describe su propia revisión. Los procedimientos de publicación
+requieren autorización vigente y la evidencia de despliegue corresponde solo
+a los servicios y fechas que cada informe acredita.
+
 - [DATOS_ACADEMICOS_VIGENTES_2026-09-08.md](DATOS_ACADEMICOS_VIGENTES_2026-09-08.md):
   alcance de actualización Saeko, estatus académicos, QR e impresión vigente.
 - [CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md](CORRECCION_NOMBRE_CREDENCIAL_2026-09-08.md):
   corrección administrativa de nombres, reimpresión individual, alcance Saeko,
   pruebas y procedimiento de publicación.
-- [AUDITORIA_MODULOS_2026-06-01.md](AUDITORIA_MODULOS_2026-06-01.md): auditoria operativa reciente.
+- [AUDITORIA_MODULOS_2026-06-01.md](AUDITORIA_MODULOS_2026-06-01.md): auditoría operativa de junio de 2026.
 - [CAMBIOS_LOTES_IMPRESION_2026-08-24.md](CAMBIOS_LOTES_IMPRESION_2026-08-24.md):
   diagnostico, correccion, validacion y despliegue de lotes de impresion.
 - [MEJORAS_VISTAS_Y_FLUJO_LOTES_2026-08-24.md](MEJORAS_VISTAS_Y_FLUJO_LOTES_2026-08-24.md):
@@ -42,11 +63,11 @@ URL publica: `https://credencial-tup.web.app`
   - Docente: `tup-d` + uno o mas digitos.
   - Colaborador/administrativo: nombre.apellido u otro correo institucional.
 - Solicitud por primera vez y reposicion.
-- Bloqueo de tramite por primera vez cuando ya existe credencial historica o
-  solicitud previa.
+- El histórico o una solicitud previa de primera vez bloquean otra primera vez.
+  También se controla si ya hay una solicitud activa en el periodo.
 - Comprobante obligatorio en reposicion.
-- Guia de fotografia, carga desde camara o archivo, preview inmediato de imagen
-  y limite maximo de 10 MB.
+- Guía de fotografía, carga desde cámara o archivo y vista previa inmediata.
+  La interfaz admite hasta 10 MiB. Storage exige archivos menores de 10 MiB.
 - Fotografia sintética de referencia con el encuadre correcto, optimizada para
   teléfono y tableta; al seleccionar un archivo se sustituye por la vista
   previa real del usuario.
@@ -81,7 +102,8 @@ URL publica: `https://credencial-tup.web.app`
 - Liberacion completa de lotes impresos a `Lista para entrega`, conservando
   estados posteriores y generando una notificacion por solicitud actualizada.
 - Entrega de credenciales.
-- Importacion de perfiles Saeko e historico de credenciales entregadas.
+- Importación de perfiles Saeko e históricos de credenciales impresas o
+  entregadas mediante CSV o XLSX.
 - Saeko actualiza solo licenciatura, cuatrimestre y estatus académico de
   estudiantes existentes; conserva nombre y matrícula. La impresión consulta
   datos académicos vigentes sin exigir una nueva reposición administrativa.
@@ -94,12 +116,15 @@ URL publica: `https://credencial-tup.web.app`
 
 ### Verificacion publica
 
-- Cada credencial usa QR con token seguro.
-- La ruta `/verify/:token` confirma la validez sin exponer datos sensibles.
+- El QR dirige a `/verify/:token`. La consulta pública de una credencial
+  encontrada devuelve su vigencia, estado, folio, nombre y tipo de solicitante.
 - En estudiantes muestra licenciatura, cuatrimestre y estatus académico del
   perfil vigente, conservando el nombre de la credencial y el mismo QR.
 
 ## Comandos utiles
+
+Para desarrollo local, consulta la [ficha de entornos y comandos](docs/project-profile.md)
+antes de iniciar los emuladores y ejecutar `npm start`.
 
 ```bash
 npm run build
@@ -132,8 +157,9 @@ firebase deploy --only hosting
 - Los administradores pueden crear y aprobar su propia solicitud. Las acciones
   de solicitud y cambio de estatus conservan la trazabilidad del UID en
   `audit_logs`.
-- Las credenciales historicas importadas se consideran ya entregadas y obligan
-  a que el siguiente tramite del alumno sea reposicion con comprobante.
+- La importación histórica admite `PRINTED` y `DELIVERED`. La interfaz interpreta
+  un estado vacío como entregada. El histórico bloquea otra primera vez y la
+  reposición requiere comprobante.
 - Las correcciones de solicitudes rechazadas suben archivos a subcarpetas
   `correction-*` dentro de `credential-requests/{uid}/{requestId}`.
 - Las fotos de credencial se convierten a JPEG y se reducen en navegador; los
