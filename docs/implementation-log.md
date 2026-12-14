@@ -72,3 +72,34 @@ Se añadió la [auditoría](auditoria-estandar-tecplayacar-0.2.0.md), se actuali
 ### Entrega y continuidad
 
 Local al corte de redacción. Consultar el commit que introduce el informe con `git log -1 --diff-filter=A -- docs/auditoria-estandar-tecplayacar-0.2.0.md`. La publicación, el SHA remoto y la CI posterior se verifican en el [PR de esta rama](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fauditoria-integral-estandar-tecplayacar). Integración del segundo PR fuera del encargo. Despliegue no realizado. Pendiente la [revisión de Sistemas](../PROJECT_STATUS.md#punto-de-reanudación) antes de cualquier decisión sobre Fase 3.
+
+## IMP-2026-12-14-003
+
+**Cierre de Fase 2 y planificación de mantenimiento** · 14 de diciembre de 2026, 15:38, America/Cancun · Codex, proyecto Víctor TI.
+
+### Recibo posterior de IMP-2026-12-14-002
+
+Con autorización expresa tras revisión favorable de Sistemas se pasó el [PR #2](https://github.com/victoryama-wq/credenciales-tup/pull/2) de borrador a listo y se integró mediante merge commit. Se revisaron el único commit, los cuatro archivos Markdown y sus objetos Git, ausencia de conflictos, comentarios o revisiones pendientes y controles visibles. No se identificó automatización de despliegue operativo. La rama de auditoría permanece disponible.
+
+- Primer padre `5af194c826318e71e89994f809a720ca671c1686` y segundo padre autorizado `532c9a591ee90dbc17a7112702c6f614ed03973f`.
+- Merge en `main` `40070de115cb13e72d4e80dc2de2277ead8969ec`. Árbol `8ee85079ac6b485c68eaeea37f9ba21358565cb2` igual al del segundo padre. [Recibo de integración](https://github.com/victoryama-wq/credenciales-tup/pull/2#issuecomment-7712920704).
+- Sin CI visible. Cero ejecuciones de Actions, checks y estados publicados. El agregado pending sin estados no acredita aprobación. Sin bypass, auto-merge, cambios funcionales ni despliegue.
+
+### Encargo y resultado de Fase 3
+
+Planificar la conservación de Credenciales TUP bajo [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0), commit `aa81fbd97a833379107087ca81151764bc3c1cf0`. Se creó `codex/plan-maestro-mantenimiento-tecplayacar` desde el merge verificado. El alcance autoriza documentación, publicación de rama y PR en borrador. Los paquetes quedan sin ejecutar.
+
+- Se añadió el [plan maestro](plan-mantenimiento-tecplayacar.md) con dependencias, decisiones, pruebas, recuperación, autorizaciones y metas internas. M0 precede a M1 para aclarar qué está publicado y qué se puede recuperar. M11 puede avanzar tras M1 antes de una liberación.
+- Se añadió la [matriz](matriz-seguimiento-mantenimiento.md) con un responsable por criterio y vínculos a las líneas de la [auditoría histórica](auditoria-estandar-tecplayacar-0.2.0.md). Se conservaron los 26 cumplimientos, 20 brechas, 21 pendientes y cinco no aplicables. Las excepciones no suman cumplimiento.
+- Se enlazaron ambos documentos en [README](../README.md), se actualizó el [estado único](../PROJECT_STATUS.md) y se añadió esta entrada. Sin cambios a la ficha, la versión ni la auditoría. No se introdujo una decisión arquitectónica implementada ni una liberación de producto.
+
+### Verificación, límites y entrega
+
+| Control | Resultado documental |
+| --- | --- |
+| Cobertura | Comparación por ID, texto, nivel, estado y prioridad contra las 72 filas originales. Sin omisiones ni duplicados. Cinco brechas P1 y siete comprobaciones P1 diferenciadas. |
+| Paquetes e indicadores | Asignaciones y totales conciliados por paquete, nivel y prioridad. Dependencias de los 13 paquetes sin ciclos. Recálculo independiente de porcentajes y umbral de 61 acreditados sobre 67 aplicables. |
+| Integridad | Revisión del diferencial de cinco Markdown, enlaces, anclas y referencias a Git. Auditoría histórica y entradas anteriores intactas. Sin datos sensibles detectados en adiciones. `git diff --check` y comprobación del índice sin incidencias. |
+| Límites | Sin nuevas pruebas de aplicación, instalaciones, cambios operativos ni acceso a producción. Las medidas de M0 a M12 son propuestas. Una rectificación documental debe conservar la historia y citar el ID afectado. |
+
+Al corte de redacción la entrega estaba local. Localizar el commit con `git log -1 --diff-filter=A -- docs/plan-mantenimiento-tecplayacar.md`. Cotejar push, SHA y comprobaciones posteriores en el [PR del plan](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fplan-maestro-mantenimiento-tecplayacar). Sin integración del plan ni despliegue. [Próximo paso](../PROJECT_STATUS.md#punto-de-reanudación) de revisión por Sistemas.

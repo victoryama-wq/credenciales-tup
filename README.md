@@ -31,6 +31,10 @@ reúne la matriz de cumplimiento, los recorridos y la evidencia de evaluación.
   comprobaciones y límites de cada entrega desde la adopción.
 - [Ficha del proyecto](docs/project-profile.md) reúne versiones, entornos,
   servicios, recorridos críticos y comandos de validación.
+- [Plan maestro de mantenimiento](docs/plan-mantenimiento-tecplayacar.md)
+  organiza los paquetes, dependencias y decisiones de Sistemas.
+- [Matriz de seguimiento](docs/matriz-seguimiento-mantenimiento.md) vincula
+  cada criterio de la auditoría con su paquete y su validación de cierre.
 
 ### Especificación y diseño
 
