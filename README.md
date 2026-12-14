@@ -20,8 +20,9 @@ URL publica: `https://credencial-tup.web.app`
 ## Documentación y continuidad
 
 La adopción documental de [Tecplayacar Webapp Standards 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0)
-fija la revisión `aa81fbd97a833379107087ca81151764bc3c1cf0`. Incluye el protocolo
-de continuidad. La evaluación de cumplimiento técnico y funcional queda pendiente.
+fija la revisión `aa81fbd97a833379107087ca81151764bc3c1cf0`. La
+[auditoría institucional de Fase 2](docs/auditoria-estandar-tecplayacar-0.2.0.md)
+reúne la matriz de cumplimiento, los recorridos y la evidencia de evaluación.
 
 - [AGENTS.md](AGENTS.md) contiene las instrucciones de trabajo para Codex.
 - [PROJECT_STATUS.md](PROJECT_STATUS.md) es la única fuente de estado vigente
