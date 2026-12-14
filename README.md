@@ -35,6 +35,8 @@ reúne la matriz de cumplimiento, los recorridos y la evidencia de evaluación.
   organiza los paquetes, dependencias y decisiones de Sistemas.
 - [Matriz de seguimiento](docs/matriz-seguimiento-mantenimiento.md) vincula
   cada criterio de la auditoría con su paquete y su validación de cierre.
+- [Evidencia de M0](docs/evidencia-operativa-m0.md) reúne versiones, servicios,
+  Functions y la guía de conciliación para Sistemas.
 
 ### Especificación y diseño
 

@@ -103,3 +103,26 @@ Planificar la conservación de Credenciales TUP bajo [Tecplayacar 0.2.0](https:/
 | Límites | Sin nuevas pruebas de aplicación, instalaciones, cambios operativos ni acceso a producción. Las medidas de M0 a M12 son propuestas. Una rectificación documental debe conservar la historia y citar el ID afectado. |
 
 Al corte de redacción la entrega estaba local. Localizar el commit con `git log -1 --diff-filter=A -- docs/plan-mantenimiento-tecplayacar.md`. Cotejar push, SHA y comprobaciones posteriores en el [PR del plan](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fplan-maestro-mantenimiento-tecplayacar). Sin integración del plan ni despliegue. [Próximo paso](../PROJECT_STATUS.md#punto-de-reanudación) de revisión por Sistemas.
+
+## IMP-2026-12-14-004
+
+**Cierre de Fase 3 y recuperación de evidencia M0.1** · 14 de diciembre de 2026, 16:04, America/Cancun · Codex, proyecto Víctor TI.
+
+### Recibo posterior de IMP-2026-12-14-003
+
+Tras revisión independiente favorable y autorización del SHA exacto, se convirtió el [PR #3](https://github.com/victoryama-wq/credenciales-tup/pull/3) en listo. Se integró mediante merge commit sin bypass ni auto-merge. Se comprobaron cinco Markdown, auditoría intacta, ausencia de conflictos y de comentarios o revisiones pendientes. Sin disparadores de despliegue identificados en GitHub. Se conserva la rama original.
+
+- Primer padre `40070de115cb13e72d4e80dc2de2277ead8969ec` y segundo padre autorizado `71bad2e20a5078af459dd8ecb9c44c641a146f55`.
+- [Merge en main](https://github.com/victoryama-wq/credenciales-tup/commit/dedca28e7488f7227d6884bc598aad2f10614296) `dedca28e7488f7227d6884bc598aad2f10614296`. Árbol `69ce3c57ee9ee2609a58adb84f46f59dcb00d727` idéntico al autorizado. [Recibo](https://github.com/victoryama-wq/credenciales-tup/pull/3#issuecomment-7713664012).
+- Sin CI visible. Cero ejecuciones, checks y estados publicados para el merge. El agregado pending con cero estados no acredita aprobación. Sin despliegue.
+
+### Fase 4 · M0.1
+
+Desde el merge comprobado en local y remoto se abrió `codex/m0-evidencia-version-operativa`. Objetivo de reconstruir versiones y antecedentes disponibles según [M0](plan-mantenimiento-tecplayacar.md#m0) y [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0). La subdivisión de M0 organiza la obtención de evidencia sin cambiar criterios ni paquetes.
+
+- Nuevo [inventario](evidencia-operativa-m0.md) con fuentes por servicio, 15 funciones declaradas, cronología, límites de recuperación y guía para la conciliación posterior. La etiqueta 1.1.0 y la revisión de septiembre no acreditan la versión desplegada.
+- Solo seguimiento de A08.03 y A14.03 en la [matriz](matriz-seguimiento-mantenimiento.md#m0). Se conserva la brecha P2 y el pendiente P1. [README](../README.md) incorpora navegación. [PROJECT_STATUS](../PROJECT_STATUS.md) concentra el estado vigente. Esta entrada completa los cinco Markdown. Sin corrección necesaria de la ficha ni incremento de versión.
+- Comprobaciones documentales de SHA, fechas, etiquetas, archivos, huellas, definiciones de funciones y evidencia histórica. Revisión de enlaces, tablas, adiciones sensibles, diferencial completo, `git diff --check` y variante preparada. Sin incidencias al cierre. Auditoría y plan intactos. Se conservaron 72 criterios, 67 aplicables, 26 acreditados, 20 brechas, 21 pendientes y cinco no aplicables.
+- Fuente de compatibilidad para las propuestas de consola de comandos en la [guía](evidencia-operativa-m0.md#compatibilidad-de-la-cli). Sin ejecutar Firebase CLI ni Google Cloud CLI, acceder a servicios o datos reales, comprobar copias, restaurar, compilar o probar la aplicación. Los informes históricos no sustituyen los recibos operativos. La recuperación de este cambio se limita al diferencial Markdown.
+
+Al corte de redacción el trabajo era local. Identificar el commit de alta de `docs/evidencia-operativa-m0.md` y contrastar el SHA remoto y los controles posteriores en el [PR de M0.1](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fm0-evidencia-version-operativa). Conservar el borrador para revisión de Sistemas. Sin integración de M0.1 ni despliegue. M0.2, M0.3 y M1 quedan sujetos a instrucciones posteriores.
