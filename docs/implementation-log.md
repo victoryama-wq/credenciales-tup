@@ -126,3 +126,27 @@ Desde el merge comprobado en local y remoto se abrió `codex/m0-evidencia-versio
 - Fuente de compatibilidad para las propuestas de consola de comandos en la [guía](evidencia-operativa-m0.md#compatibilidad-de-la-cli). Sin ejecutar Firebase CLI ni Google Cloud CLI, acceder a servicios o datos reales, comprobar copias, restaurar, compilar o probar la aplicación. Los informes históricos no sustituyen los recibos operativos. La recuperación de este cambio se limita al diferencial Markdown.
 
 Al corte de redacción el trabajo era local. Identificar el commit de alta de `docs/evidencia-operativa-m0.md` y contrastar el SHA remoto y los controles posteriores en el [PR de M0.1](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fm0-evidencia-version-operativa). Conservar el borrador para revisión de Sistemas. Sin integración de M0.1 ni despliegue. M0.2, M0.3 y M1 quedan sujetos a instrucciones posteriores.
+
+## IMP-2026-12-14-005
+
+**Cierre de M0.1 y validación aislada M1.1** · 14 de diciembre de 2026, 16:19, America/Cancun · Codex, proyecto Víctor TI.
+
+### Recibo posterior de IMP-2026-12-14-004
+
+Tras revisión independiente favorable y autorización expresa, se marcó el [PR #4](https://github.com/victoryama-wq/credenciales-tup/pull/4) como listo y se integró mediante merge commit. Sin conflictos, observaciones pendientes, bypass ni auto-merge. La rama original se conserva. Se verificaron los cinco Markdown, las huellas del inventario, las 15 funciones y los 72 criterios. Auditoría y plan intactos.
+
+- Primer padre `dedca28e7488f7227d6884bc598aad2f10614296` y segundo padre autorizado `1f5ba99bee8b136539f3c4315d610af8bd316ddd`.
+- [Merge de main](https://github.com/victoryama-wq/credenciales-tup/commit/53d326270d9d3cc24c264e403151d17df05a4ade) `53d326270d9d3cc24c264e403151d17df05a4ade`. Árbol `395112422363b956d6f0e38d0856262398927135` idéntico al autorizado. [Recibo](https://github.com/victoryama-wq/credenciales-tup/pull/4#issuecomment-7714078140).
+- Sin automatización de despliegue identificada en GitHub. Sin CI visible, ejecuciones, checks ni estados publicados para el merge. El agregado pending vacío no acredita aprobación. Cierra únicamente M0.1. M0.2 corresponde a Sistemas y M0.3 queda pendiente.
+
+### M1.1 · Entorno reproducible y validación base
+
+La rama `codex/m1-1-entorno-reproducible-validacion-base` parte del merge anterior comprobado en local y remoto. El encargo permite reproducir controles existentes sin cambios de producto, en el marco de [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0). Se consultó Indicadores Academia en lectura.
+
+- Se creó [validacion-base-m1.md](validacion-base-m1.md), se enlazó desde [README](../README.md) y se actualizaron el [estado](../PROJECT_STATUS.md), la [matriz](matriz-seguimiento-mantenimiento.md) y esta bitácora. Sin cambios a ficha, versión, fuentes, pruebas, manifiestos, bloqueos, configuración, workflows o protecciones.
+- Dos extracciones del SHA con Node 24.14.1 y npm 11.11.0. Abastecimiento oficial sin scripts, instalaciones completas sin salida de red y repetición estricta. El primer intento de Vitest se bloqueó antes de ejecutar casos por resolución local. La compilación Angular sin red falló por Arvo. Tras habilitar localhost en el entorno temporal y resolver la hoja pública por separado durante la compilación se reprodujeron [los resultados](validacion-base-m1.md#resultados) en ambas copias.
+- 59/59 web y 35/35 backend, sin omisiones. Builds idénticos entre copias. Paquete inicial de 767,52 kB, aviso a 750 kB. Lint con salida cero y advertencia de soporte en terminal. Sin cambios de clasificación. A01.04 sigue P2 por el analizador de Functions, A14.02 pendiente P1 y A15.01 brecha P2. Conservación de A14.01 y A15.02. Sin nuevas excepciones ni cierre de M1.
+- La comprobación local no incluyó servicios operativos, consultas de M0.2, emuladores, E2E, pruebas físicas o despliegues. Sin Java detectado. M1.2 queda como [propuesta](validacion-base-m1.md#propuesta-de-ci). Pendientes de revisión el acceso controlado a la fuente web y la compatibilidad del parser.
+- Controles de entrega sobre el diferencial completo, cinco Markdown, enlaces, indicadores, privacidad, integridad de manifiestos y bloqueos, plan y auditoría, `git diff --check` y variante preparada. Sin incidencias documentales. La recuperación se limita al diferencial Markdown y a descartar las copias temporales. No se incluyen artefactos generados.
+
+Al corte de redacción la documentación era local. Identificar el commit de alta de `docs/validacion-base-m1.md` y contrastar publicación, SHA y controles posteriores en el [PR de M1.1](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fm1-1-entorno-reproducible-validacion-base). Mantener el borrador para revisión de Sistemas. Sin integración de M1.1 ni despliegue.

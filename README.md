@@ -37,6 +37,8 @@ reúne la matriz de cumplimiento, los recorridos y la evidencia de evaluación.
   cada criterio de la auditoría con su paquete y su validación de cierre.
 - [Evidencia de M0](docs/evidencia-operativa-m0.md) reúne versiones, servicios,
   Functions y la guía de conciliación para Sistemas.
+- [Validación base de M1](docs/validacion-base-m1.md) documenta el entorno,
+  los resultados reproducidos y la propuesta de integración continua.
 
 ### Especificación y diseño
 
