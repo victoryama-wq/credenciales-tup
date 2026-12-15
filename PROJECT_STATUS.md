@@ -1,6 +1,6 @@
 # Estado vigente de Credenciales TUP
 
-**Corte del 15 de diciembre de 2026 a las 13:04, America/Cancun.** Codex · Víctor TI · [IMP-2026-12-15-002](docs/implementation-log.md#imp-2026-12-15-002).
+**Corte del 15 de diciembre de 2026 a las 16:03, America/Cancun.** Codex · Víctor TI · [IMP-2026-12-15-003](docs/implementation-log.md#imp-2026-12-15-003).
 
 El objetivo es gestionar la credencial institucional desde la solicitud hasta la entrega y verificar su vigencia por QR. El responsable declara la aplicación concluida, en operación y bajo mantenimiento. **Sistemas identifica Hosting `f64b35` y 15 funciones propias. Falta vincular cada revisión activa con su fuente y comprobación posterior.**
 
@@ -30,7 +30,7 @@ El objetivo es gestionar la credencial institucional desde la solicitud hasta la
 
 - **Resultados vigentes.** La [auditoría original](docs/auditoria-estandar-tecplayacar-0.2.0.md) conserva sus 26 C y 20 B. Tras la [aceptación documental de A08.03](docs/evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) por Sistemas, la matriz suma 27 C, 19 B, 21 P y 5 N. De 72 criterios, 67 aplican. [Indicadores](docs/plan-mantenimiento-tecplayacar.md#indicadores-reproducibles) de cobertura 68,7 %, cumplimiento 40,3 %, entre evaluados 58,7 % y obligatorio 24/58 (41,4 %). El bloqueo de caché de Fase 2 se superó en M1.1.
 - **M1.1.** En la [validación local del 14 de diciembre](docs/validacion-base-m1.md), dos copias limpias reprodujeron 59 pruebas web y 35 de Functions sin fallos ni omisiones, ambas compilaciones y lint. Angular requiere la hoja pública Arvo para el build de producción y mantiene el aviso de 767,52 kB frente a 750 kB. El parser de lint queda fuera de su rango de soporte con TypeScript 6.0.3. [A01.04 permanece pendiente](docs/validacion-base-m1.md#criterios). Sin emulación, E2E ni validación operativa.
-- **Entrega.** Rama `codex/consolidacion-m0-2-m0-3` en el [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6), borrador. Sistemas revisó `3221b08f6170b47eb009a6635a433ce606af6a30`, comprobado en local y remoto al inicio de los [ajustes](docs/implementation-log.md#imp-2026-12-15-002). Consultar el PR para el commit posterior, publicación y controles. Sin integración de este PR ni despliegue.
+- **Entrega.** Rama `codex/consolidacion-m0-2-m0-3` en el [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6), borrador. Sistemas revisó favorablemente `46dadf667702acca09d89af1cfc916eecddaad53`, cotejado en local y remoto. El [complemento del ADR](docs/adr/0001-correo-workspace.md#ecosistema-digital-tecplayacar) distingue el mantenimiento, M7.1 y el contexto institucional futuro sin añadir condiciones de cierre. Consultar el PR para el commit posterior, publicación y controles. Sin integración de este PR ni despliegue.
 - **Pendientes.** A14.03 sigue P · P1. Faltan [recibos y verificaciones por servicio](docs/evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). H01 a H08 siguen abiertos y separados de los criterios. La acreditación del inventario no demuestra protección, autorización, recuperación, despliegues, facturación ni cumplimiento funcional integral.
 
 ## Pendientes y riesgos
@@ -39,6 +39,6 @@ Sistemas informa cero respaldos nativos regionales observados y PITR y protecci�
 
 ## Punto de reanudación
 
-**Siguiente acción de Sistemas.** Tras [AGENTS](AGENTS.md), [README](README.md) e [IMP-2026-12-15-002](docs/implementation-log.md#imp-2026-12-15-002), revisar el diferencial adicional del [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6) desde `3221b08`. Mantener el borrador. M0 sigue abierto. M0.4 se propone para evaluar recuperación, [escenarios A–F y cuota efectiva](docs/evidencia-operativa-m0.md#evaluación-económica) frente a facturación consolidada.
+**Siguiente acción de Sistemas.** Tras [AGENTS](AGENTS.md), [README](README.md) e [IMP-2026-12-15-003](docs/implementation-log.md#imp-2026-12-15-003), revisar el complemento del [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6) desde `46dadf6`. Mantener el borrador y esperar autorización expresa para integrar el SHA definitivo. M0 sigue abierto. M0.4 se propone para evaluar recuperación, [escenarios A–F y cuota efectiva](docs/evidencia-operativa-m0.md#evaluación-económica) frente a facturación consolidada.
 
 **Siguiente intervención técnica recomendada.** [M1.2 · CI sin despliegues](docs/plan-mantenimiento-tecplayacar.md#subdivisiones-de-m1), pendiente de encargo específico. M1.1 integrado. M1 abierto.

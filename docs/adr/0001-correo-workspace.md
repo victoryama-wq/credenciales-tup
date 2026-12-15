@@ -15,7 +15,7 @@ Se evaluaron continuar temporalmente con la extensión, usar un kit de funciones
 
 ## Biblioteca institucional en evaluación
 
-Sistemas informa que aproximadamente cinco aplicaciones usan correo para avisos. El [análisis de Reservas](#referencia-técnica-de-reservas) es la primera referencia para evaluar **`tecplayacar-mail-core`**, nombre provisional. Cada aplicación conservaría sus propias Cloud Functions y configuración. La biblioteca se instalaría en cada proyecto, sin un servicio central obligatorio. No se ha creado biblioteca ni repositorio.
+Sistemas informa que aproximadamente cinco aplicaciones usan correo para avisos. El [análisis de Reservas](#referencia-técnica-de-reservas) es la primera referencia para evaluar **`tecplayacar-mail-core`**, nombre provisional. Cada aplicación conservaría sus propias Cloud Functions y configuración. La biblioteca sería independiente y versionada, instalable en varias aplicaciones sin un servicio central obligatorio. Credenciales TUP es candidato a piloto. Reservas de Laboratorios sigue como referencia técnica de solo lectura. No se ha creado biblioteca ni repositorio.
 
 **Primer trabajo futuro.** Inventariar por aplicación y responsable los eventos, proveedor, contrato de cola y resultados, estados, mecanismo de entrega, volumen, límites, requisitos de privacidad, runtime, pruebas y calendario. Registrar necesidades de identidad y permisos sin recopilar credenciales ni mensajes. Comprobar diferencias antes de proponer un contrato común. Se desconocen la lista definitiva, los proveedores y la compatibilidad de los contratos.
 
@@ -25,11 +25,22 @@ Sistemas informa que aproximadamente cinco aplicaciones usan correo para avisos.
 | Contratos de procesamiento, clasificación de errores, cálculo de reintentos y reglas de idempotencia | Clave de negocio, límites locales, colecciones, transacciones de exclusión, persistencia y conciliación |
 | Esquema de registro de resultados saneados, proveedor simulado y pruebas de contrato | Historial de operaciones y retención, pruebas de integración, secretos, configuración, permisos, despliegues y recuperación |
 
+**Contrato reutilizable.** Cada aplicación decide qué evento merece un aviso, verifica permisos y prepara el contenido. El transporte recibe solo lo necesario para enviar y devuelve el resultado y una referencia de correlación. Probar el mismo contrato con el proveedor simulado y adaptadores de aplicaciones distintas, sin exigirles el esquema de `mail` ni los estados de una credencial.
+
 **Distribución futura.** Comparar un paquete npm de versión exacta en un registro institucional, un artefacto inmutable con huella de integridad y una dependencia Git fijada a SHA completo. Evaluar acceso desde repositorios y compilaciones institucionales, costes, licencias y avisos, compatibilidad de Node y TypeScript y reproducción con el gestor existente, archivo lock y prueba de instalación limpia. Descartar ramas móviles y etiquetas flotantes. No se selecciona todavía un canal.
 
 **Actualización progresiva.** Publicar cambios de contrato con versión y guía de compatibilidad. Probar primero un consumidor aislado con proveedor simulado y actualizar cada aplicación en su propio PR. Conservar versión, lock y artefacto anteriores. Para revertir, comprobar compatibilidad con registros pendientes, detener el consumidor nuevo, conciliar intentos y recuperar la versión probada solo en la aplicación afectada.
 
-**Alternativa para cumplir el calendario.** Si esperar a la biblioteca deja tiempo insuficiente para probar, conciliar y ensayar la recuperación antes del objetivo interno, proponer a Sistemas un adaptador Gmail local de Credenciales tras la misma interfaz. Mantener las [condiciones de transición](#transición-y-recuperación), la separación de colas y un único emisor por intención. La adopción posterior de la biblioteca exigiría pruebas de equivalencia y cambio reversible. Ninguna de las dos vías autoriza ejecución.
+**Alternativa para cumplir el calendario.** La sustitución de Trigger Email no depende de la biblioteca. Si la biblioteca falta o su validación se retrasa y compromete el tiempo para probar, conciliar y ensayar la recuperación, proponer a Sistemas un adaptador Gmail local de Credenciales con el mismo contrato. Mantener las [condiciones de transición](#transición-y-recuperación), la separación de colas y un único emisor por intención. La adopción posterior de la biblioteca exigiría pruebas de equivalencia y cambio reversible. Ninguna de las dos vías autoriza ejecución.
+
+### Ecosistema Digital Tecplayacar
+
+[Contexto futuro comunicado por Sistemas](../implementation-log.md#imp-2026-12-15-003). La iniciativa se retomará tras cerrar el mantenimiento de Credenciales TUP. Su visión combina un portal administrativo con inicio de sesión único (SSO) de Google Workspace, aplicaciones independientes, componentes reutilizables, servicios compartidos para administrativos y un posible centro institucional de notificaciones. Cada aplicación podría conservar infraestructura propia. El portal queda fuera del plan y de los criterios de aceptación de Credenciales. M7.1 mantiene su calendario y autorizaciones independientes.
+
+- **Identidad y permisos.** El SSO podría identificar a la persona. Cada aplicación comprobaría sus permisos para la operación. El servidor elegiría la identidad remitente autorizada por separado. Ni una sesión del portal ni el remitente conceden permisos de negocio.
+- **Intercambio mínimo.** Si se integra el centro, evaluar un contrato opcional de eventos con aplicación de origen, tipo de aviso, referencia opaca y estado necesario. Dejar en origen destinatarios, cuerpos, datos académicos, credenciales de acceso e historial detallado. Cualquier consulta de detalle requeriría autorización en la aplicación de origen.
+
+Quedan abiertas las decisiones sobre infraestructura central, proveedores de identidad adicionales y repositorios. El envío de Credenciales debe poder funcionar sin el portal ni el centro.
 
 ## Contrato que debe sobrevivir
 
