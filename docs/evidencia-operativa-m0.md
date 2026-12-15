@@ -259,7 +259,20 @@ La base secundaria precede a la principal y figura en el historial de `firebase.
 
 ### Decisiones y seguimiento de M0.3
 
-**A08.03.** La edición de ambas bases, ambientes declarados, región y área operativa quedan identificados con la constancia de Sistemas y la [ficha](project-profile.md#entornos-y-controles-disponibles). Se propone acreditar este alcance documental al revisar la consolidación. **A14.03 permanece pendiente P1**. Las huellas de la compilación local de diciembre no demuestran qué se publicó en septiembre. Solicitar solo referencias saneadas de build, revisión por función, release de reglas, procedencia, validación posterior y punto recuperable. Si no existen, dejar constancia y establecer trazabilidad en una futura liberación autorizada.
+**A08.03 · Acreditado con evidencia documental (C · P2).** En la revisión de Sistemas del [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6) sobre [3221b08](https://github.com/victoryama-wq/credenciales-tup/commit/3221b08f6170b47eb009a6635a433ce606af6a30), la Coordinación de Sistemas confirmó el 15-12-2026 la aceptación del inventario y su responsabilidad operativa. [Registro de la instrucción institucional](implementation-log.md#imp-2026-12-15-002). La [auditoría original](auditoria-estandar-tecplayacar-0.2.0.md) conserva B · P2.
+
+Se cotejó el [requisito de Firebase](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/aa81fbd97a833379107087ca81151764bc3c1cf0/standards/firebase.md#L5) con la [ficha de entornos](project-profile.md#entornos-y-controles-disponibles), las [dos bases](#datos-y-recuperación) y la [matriz de servicios](#matriz-de-contraste-por-servicio). Constan proyecto, destinos de desarrollo y producción, región donde aplica, servicios, ediciones Standard y Enterprise y un área operativa común. Revisar si cambia un destino, edición o responsable. Esta aceptación se limita al inventario. Quedan fuera protección efectiva, pruebas de autorización, recuperación de respaldos, identidad de despliegues, facturación y cumplimiento funcional integral.
+
+**A14.03 · Pendiente de comprobar (P · P1).** La [regla de entrega](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/aa81fbd97a833379107087ca81151764bc3c1cf0/standards/testing-and-delivery.md#L27) exige destino, versión, comprobación posterior y recuperación. Conservar el contraste parcial anterior y solicitar constancias saneadas por servicio.
+
+| Evidencia parcial | Qué falta para cerrar |
+| --- | --- |
+| Hosting · versión visible `f64b35` | Recibo con sitio, instante y zona, identificador completo de versión, huella del artefacto y vínculo con compilación y SHA |
+| Functions · inventario de 15 propias y procesador de extensión | Por función, revisión activa y fecha, región, compilación o imagen trazable a la fuente. Para la extensión, distinguir versión instalada de revisión ejecutada |
+| Reglas Firestore y Storage · correspondencia textual | Identificador y fecha de cada publicación, base o bucket de destino y huella del conjunto activo cotejada con Git |
+| Índices · cuatro definiciones coincidentes | Constancia de aplicación por base y fecha, configuración de origen versionada y verificación posterior de estado y consultas dependientes |
+
+Para cada fila se requiere además resultado y fecha de la comprobación posterior y procedimiento de recuperación con punto identificable. Si faltan recibos, registrar el vacío y establecer trazabilidad en una futura liberación autorizada. Ni la compilación local de diciembre ni la proximidad de fechas acreditan la publicación de septiembre.
 
 Los H siguientes agrupan riesgos para decidir. No amplían los 72 criterios, no cambian sus prioridades originales y no equivalen a excepciones aceptadas. Prioridades operativas preliminares.
 
@@ -276,20 +289,38 @@ Los H siguientes agrupan riesgos para decidir. No amplían los 72 criterios, no 
 
 ### Evaluación económica
 
-**Decisión institucional.** Minimizar el gasto de las aplicaciones y aprovechar Workspace. El rango de **200 a 300 MXN al mes** es una señal de revisión para la cartera, con alcance por proyecto o cuenta por confirmar. No autoriza gasto ni cortes automáticos. La factura consolidada y el coste neto del servicio actual no se aportaron. Mantener sin activar los servicios adicionales hasta evaluar impacto y alternativas. El objetivo económico no acepta por sí solo riesgos de pérdida o privacidad.
+**Política institucional.** Sistemas busca mantener los costes lo más cerca posible de cero, aprovechando Workspace y midiendo el consumo consolidado. **200 a 300 MXN mensuales** es una señal de revisión presupuestaria de la cartera institucional, con alcance definitivo por confirmar. No autoriza gasto, activaciones ni suspensiones automáticas. Mantener inactivos los servicios adicionales. Evaluar también pérdida tolerable, tiempo de recuperación y privacidad.
 
-**Supuestos de cálculo al 15-12-2026.** Referencias públicas en USD, región us-central1, 730 horas por mes y doce meses iguales. Sin impuestos, conversión de moneda, descuentos negociados ni ajustes por picos. Antes de aprobar, contrastar la cuenta y sus cuotas compartidas, revisión anual, SKU, gasto desplazado y tipo de cambio aplicable. Cifras orientativas para comparar, sin presupuesto autorizado.
+#### Escenarios comparables
 
-| Escenario futuro | Cálculo y alcance | USD/mes | USD/año |
-| --- | --- | ---: | ---: |
-| Copias de la principal | 495,12 MiB ≈ 0,484 GiB como aproximación, siete copias equivalentes simultáneas de tamaño estable a 0,03 USD/GiB-mes | 0,102 | 1,22 |
-| PITR de la principal | Si el volumen facturable medio de versiones fuera 0,484 GiB a 0,15 USD/GiB-mes | 0,073 | 0,87 |
-| M7.1 · ejecución y datos | 1000 intentos mensuales, una solicitud y un segundo activo por intento, 1 vCPU, 0,25 GiB, dos lecturas y tres escrituras adicionales. Bruto antes de franquicias | 0,028 | 0,34 |
-| M7.1 · secretos, si se requieren | Dos versiones activas y 2000 accesos mensuales cobrados sin franquicia, una ubicación. 0,06 USD por versión-mes y 0,03 USD por 10 000 accesos | 0,126 | 1,51 |
+Corte del 15-12-2026. Se comparan únicamente los conceptos modelados para Credenciales TUP en us-central1. Precios públicos brutos antes de franquicias, descuentos e impuestos. Doce meses iguales y **20 MXN/USD solo como referencia ilustrativa**. Redondeo tras calcular cada columna con valores sin redondear. B, C y D son alternativas acumulativas de protección. E se calcula por separado y F suma únicamente D y E.
 
-Los ejemplos de respaldo y PITR usan [precios de Firestore Standard](https://cloud.google.com/firestore/pricing). El tamaño real de copia y el histórico de cambios pueden diferir del almacenamiento observado. No incluyen restauración, lecturas de verificación, Storage ni base secundaria. La [cuota gratuita de Firestore](https://firebase.google.com/docs/firestore/pricing) corresponde a una sola base elegible por proyecto. La fecha anterior de la secundaria obliga a comprobar a cuál se aplica. Los totales semanales no prueban que cada día quede dentro de cuota.
+| Escenario | Hipótesis | USD/mes | USD/año | MXN/mes | MXN/año |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A · Actual | Sin respaldos nativos observados ni PITR. Trigger Email instalado. Gasto actual sin acreditar | N/D | N/D | N/D | N/D |
+| B · Diarios | Siete respaldos diarios retenidos | 0,102 | 1,22 | 2,03 | 24,37 |
+| C · Diarios y semanales | Siete diarios y ocho semanales | 0,218 | 2,61 | 4,35 | 52,22 |
+| D · Protección completa modelada | C más PITR de siete días | 0,290 | 3,48 | 5,80 | 69,63 |
+| E · Correo propio | 1000 intentos mensuales con dos versiones de secretos | 0,154 | 1,85 | 3,09 | 37,04 |
+| F · Combinado | D más E | 0,444 | 5,33 | 8,89 | 106,66 |
 
-Para el ejemplo de correo se usaron [Cloud Run por solicitud](https://cloud.google.com/run/pricing) a 0,000024 USD/vCPU-s, 0,0000025 USD/GiB-s y 0,40 USD por millón de solicitudes, más Firestore a 0,03 y 0,09 USD por 100 000 lecturas y escrituras respectivamente. Con [Secret Manager](https://cloud.google.com/secret-manager/pricing) el subtotal modelado es **0,154 USD/mes o 1,85 USD/año** antes de franquicias. No representa el incremento neto. Faltan volumen real, concurrencia, arranques, almacenamiento, Eventarc, transporte de eventos, compilaciones, imágenes, registros, red y gasto evitado al retirar el consumidor anterior. El tramo gratuito de Cloud Run se agrega por cuenta de facturación. Usar instancias mínimas en cero, eventos en vez de sondeos, concurrencia acotada y medir por aplicación e identidad remitente.
+**Respaldo y recuperación.** La principal Standard tenía 495,12 MiB de datos e índices. Se aproxima cada copia y el promedio diario de la base a un volumen estable V = 495,12 / 1024 = 0,483515625 GiB. Con [tarifas de Firestore](https://cloud.google.com/firestore/pricing) y 730 horas mensuales, se usan aproximadamente 0,03 USD/GiB-mes de respaldo y 0,15 de PITR. B = 7 × V × 0,03. C = 15 × V × 0,03. D = C + V × 0,15. La [ventana PITR](https://firebase.google.com/docs/firestore/pitr) alcanza siete días, pero el cargo se basa en el tamaño medio de la base, unos 0,073 USD/mes o 0,87 USD/año para este supuesto.
+
+Se modelan 15 copias equivalentes con ambas retenciones completas. La [guía de respaldos](https://firebase.google.com/docs/firestore/backups) admite una programación diaria y una semanal. Si una programación produce varias copias el mismo día del Pacífico, solo cobra una por ese día. No se presume un descuento entre programaciones. Contrastar el tamaño facturable, las coincidencias y el tiempo de retención efectivo. Restauración y pruebas, lecturas de verificación, Storage y la secundaria se evalúan aparte.
+
+**Correo propio.** El supuesto de 1000 intentos incluye reintentos. Cada uno usa una solicitud, un segundo activo de 1 vCPU y 0,25 GiB, dos lecturas y tres escrituras adicionales. Con [Cloud Run por solicitud](https://cloud.google.com/run/pricing) a 0,000024 USD/vCPU-s, 0,0000025 USD/GiB-s y 0,40 USD por millón de solicitudes resultan 0,025025 USD. Firestore suma 0,0033 USD a 0,03 y 0,09 USD por 100 000 lecturas y escrituras respectivamente. [Secret Manager](https://cloud.google.com/secret-manager/pricing) añade, si se requiere, dos versiones activas en una ubicación a 0,06 USD por versión-mes y 2000 accesos a 0,03 USD por 10 000. E = 0,025025 + 0,0033 + 0,126 = 0,154325 USD/mes.
+
+**Del bruto al incremento neto.** Confirmar franquicias restantes de la cuenta de facturación. Cloud Run por solicitud publica 180 000 vCPU-s, 360 000 GiB-s y dos millones de solicitudes mensuales. Secret Manager contempla seis versiones activas y 10 000 accesos al mes. Otros proyectos pueden consumir esos márgenes. Sumar arranques, Eventarc, transporte de eventos, compilaciones, imágenes, registros, almacenamiento, red y coexistencia temporal. Restar solo el gasto sustituido de la extensión que efectivamente cese. Sin factura por servicio, cuotas disponibles ni volumen real, el incremento neto sigue indeterminado. Usar cero instancias mínimas, eventos y concurrencia acotada, y medir por aplicación y remitente.
+
+#### Cuota de Firestore y base secundaria
+
+La [regla general](https://firebase.google.com/docs/firestore/pricing) y la [documentación de Enterprise](https://firebase.google.com/docs/firestore/enterprise/pricing) limitan la cuota gratuita a **una base por proyecto**. Es elegible la primera creada cuando el proyecto carece de una base con franquicia, independientemente del identificador. Si se elimina la elegible, la regla se refiere a la siguiente que se cree. No hay fundamento para suponer una transferencia automática a una base ya existente. Respaldos, PITR y restauraciones quedan fuera del uso gratuito.
+
+Según Sistemas, Enterprise (`credencial`, 22-04-2026) precede a Standard (`(default)`, 23-04-2026). La principal podría facturar almacenamiento y operaciones desde la primera unidad aunque sus totales sean bajos. El nombre predeterminado y los agregados semanales no prueban elegibilidad ni consumo diario. Queda pendiente comprobar historial de altas y bajas, asignación efectiva y factura desglosada por base y SKU con Sistemas. No se atribuye la franquicia a ninguna base.
+
+H03 sigue abierto. La falta de métricas visibles no justifica retirar Enterprise. Cualquier retirada exige identificar dependencias, validar la información existente, evaluar recuperación, comprobar el impacto económico y obtener autorización específica de Sistemas.
+
+#### Cuotas de correo
 
 La [tabla oficial de Gmail API](https://developers.google.com/workspace/gmail/api/guides/quotas) publica 100 unidades para `messages.send`, 6000 por minuto por usuario y proyecto y 1 200 000 por minuto por proyecto. Verificar límites efectivos, nivel y [restricciones de envío de Workspace](https://support.google.com/a/answer/166852) antes de fijar capacidad. Una identidad compartida por varias aplicaciones acumula uso. El nivel estándar de la API no añade cargo por uso dentro de su política. Para el nivel escalado se anuncian cargos desde el 01-04-2027 por encima de la franquicia diaria agregada por cuenta. Confirmar condiciones antes del corte. No asumir capacidad ilimitada ni coste cero de infraestructura.
 

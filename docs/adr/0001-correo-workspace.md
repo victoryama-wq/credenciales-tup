@@ -9,9 +9,27 @@ Sistemas eligió una función propia por aplicación para enviar los avisos de C
 
 La [FAQ de Firebase Extensions](https://firebase.google.com/docs/extensions/faq-and-troubleshooting) consultada el 15-12-2026 fija el cierre del servicio de gestión el **31-03-2027**. Las instalaciones existentes seguirán ejecutándose sobre sus recursos de Google Cloud. Después se perderán actualización, reconfiguración y desinstalación mediante Firebase Console o CLI y descarga de la configuración mediante Extensions. Persisten costes y límites de soporte del runtime. Una actualización de versión no resuelve el retiro. Revisar el [calendario de runtimes](https://cloud.google.com/functions/docs/runtime-support) para Node 22 observado y Node 24 previsto.
 
-**Objetivo propuesto de transición antes del 15-03-2027**, sujeto a aprobación. Antes del cierre del servicio, Sistemas deberá decidir cómo custodiar la configuración necesaria, ensayar la recuperación y, si ya no se usa, autorizar por separado la retirada. No confiar en un apagado automático ni en una reversión futura por consola.
+**Objetivo interno adoptado por Sistemas en [IMP-2026-12-15-002](../implementation-log.md#imp-2026-12-15-002).** Completar la transición de Credenciales TUP antes del **15 de marzo de 2027**. El calendario no autoriza implementación, despliegue, envíos, retirada ni cambios en Workspace. Antes del cierre del servicio, Sistemas deberá decidir cómo custodiar la configuración necesaria, ensayar la recuperación y, si ya no se usa, autorizar por separado la retirada. No confiar en un apagado automático ni en una reversión futura por consola.
 
 Se evaluaron continuar temporalmente con la extensión, usar un kit de funciones compatible si se acredita su disponibilidad, mantener una bifurcación, un proveedor externo de pago y un servicio central. La opción elegida aprovecha Workspace y evita imponer un punto de fallo común. A cambio, Sistemas asume versiones, observabilidad, cuotas, incidentes, rotación y pruebas. Un módulo compartido versionado podría distribuir transporte y pruebas de contrato tras validarlo en más de una aplicación. Cada proyecto mantiene datos, identidad, permisos, plantillas, despliegues y recuperación propios.
+
+## Biblioteca institucional en evaluación
+
+Sistemas informa que aproximadamente cinco aplicaciones usan correo para avisos. El [análisis de Reservas](#referencia-técnica-de-reservas) es la primera referencia para evaluar **`tecplayacar-mail-core`**, nombre provisional. Cada aplicación conservaría sus propias Cloud Functions y configuración. La biblioteca se instalaría en cada proyecto, sin un servicio central obligatorio. No se ha creado biblioteca ni repositorio.
+
+**Primer trabajo futuro.** Inventariar por aplicación y responsable los eventos, proveedor, contrato de cola y resultados, estados, mecanismo de entrega, volumen, límites, requisitos de privacidad, runtime, pruebas y calendario. Registrar necesidades de identidad y permisos sin recopilar credenciales ni mensajes. Comprobar diferencias antes de proponer un contrato común. Se desconocen la lista definitiva, los proveedores y la compatibilidad de los contratos.
+
+| Posible responsabilidad compartida | Responsabilidad de cada aplicación |
+| --- | --- |
+| Adaptador de Gmail API, composición MIME, HTML, texto alternativo, plantillas institucionales base y validación de destinatarios | Eventos de negocio, selección de destinatarios, plantillas específicas, contenido, proveedor e identidad remitente |
+| Contratos de procesamiento, clasificación de errores, cálculo de reintentos y reglas de idempotencia | Clave de negocio, límites locales, colecciones, transacciones de exclusión, persistencia y conciliación |
+| Esquema de registro de resultados saneados, proveedor simulado y pruebas de contrato | Historial de operaciones y retención, pruebas de integración, secretos, configuración, permisos, despliegues y recuperación |
+
+**Distribución futura.** Comparar un paquete npm de versión exacta en un registro institucional, un artefacto inmutable con huella de integridad y una dependencia Git fijada a SHA completo. Evaluar acceso desde repositorios y compilaciones institucionales, costes, licencias y avisos, compatibilidad de Node y TypeScript y reproducción con el gestor existente, archivo lock y prueba de instalación limpia. Descartar ramas móviles y etiquetas flotantes. No se selecciona todavía un canal.
+
+**Actualización progresiva.** Publicar cambios de contrato con versión y guía de compatibilidad. Probar primero un consumidor aislado con proveedor simulado y actualizar cada aplicación en su propio PR. Conservar versión, lock y artefacto anteriores. Para revertir, comprobar compatibilidad con registros pendientes, detener el consumidor nuevo, conciliar intentos y recuperar la versión probada solo en la aplicación afectada.
+
+**Alternativa para cumplir el calendario.** Si esperar a la biblioteca deja tiempo insuficiente para probar, conciliar y ensayar la recuperación antes del objetivo interno, proponer a Sistemas un adaptador Gmail local de Credenciales tras la misma interfaz. Mantener las [condiciones de transición](#transición-y-recuperación), la separación de colas y un único emisor por intención. La adopción posterior de la biblioteca exigiría pruebas de equivalencia y cambio reversible. Ninguna de las dos vías autoriza ejecución.
 
 ## Contrato que debe sobrevivir
 

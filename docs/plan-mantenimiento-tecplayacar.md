@@ -2,7 +2,7 @@
 
 **Fase 3 · Plan integrado el 14 de diciembre de 2026 · IMP-2026-12-14-003**
 
-**Ajustes de Fase 4 para revisión · 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)** · [M0.2 y M0.3](evidencia-operativa-m0.md#conciliación-operativa) · [Desglose de M1](#subdivisiones-de-m1) · [M7.1](#m71)
+**Ajustes de Fase 4 para revisión · 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)** · [Revisión de Sistemas](implementation-log.md#imp-2026-12-15-002) · [M0.2 y M0.3](evidencia-operativa-m0.md#conciliación-operativa) · [Desglose de M1](#subdivisiones-de-m1) · [M7.1](#m71)
 
 [Secuencia](#secuencia) · [Prioridades](#prioridades) · [Decisiones](#decisiones) · [Seguimiento](#seguimiento) · [Metas](#metas) · [Paquetes](#paquetes) · [Matriz de 72 criterios](matriz-seguimiento-mantenimiento.md)
 
@@ -14,11 +14,11 @@ La aplicación se considera concluida y en mantenimiento según su responsable. 
 
 ## Secuencia
 
-La tabla es la relación de precedencia del ciclo. Cada fila identifica los paquetes cuyos productos son necesarios. Una relación en la matriz solo atribuye colaboración. Los números de paquete conservan la propuesta original. La prioridad ordena la atención del paquete y no recalifica sus criterios.
+La tabla muestra la precedencia y los resultados vigentes de la matriz. El [corte histórico](#indicadores-reproducibles) se conserva por separado. Cada fila identifica los paquetes cuyos productos son necesarios. Una relación en la matriz solo atribuye colaboración. Los números de paquete conservan la propuesta original. La prioridad ordena la atención del paquete y no recalifica sus criterios.
 
 | Paquete | Prioridad | Requiere | IDs | Aplic. | C | B | P | N |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [M0](#m0) · Evidencia y versión operativa | P1 | — | 2 | 2 | 0 | 1 | 1 | 0 |
+| [M0](#m0) · Evidencia y versión operativa | P1 | — | 2 | 2 | 1 | 0 | 1 | 0 |
 | [M1](#m1) · Entorno, pruebas, CI y protección de main | P1 | M0 | 9 | 7 | 2 | 3 | 2 | 2 |
 | [M2](#m2) · Autorización, sesiones y permisos | P1 | M1 | 7 | 6 | 3 | 1 | 2 | 1 |
 | [M3](#m3) · Datos personales, QR, auditoría y exportaciones | P1 | M2 | 5 | 4 | 1 | 1 | 2 | 1 |
@@ -31,7 +31,7 @@ La tabla es la relación de precedencia del ciclo. Cada fila identifica los paqu
 | [M10](#m10) · Arquitectura y mantenibilidad | P2 | M7, M9 | 3 | 3 | 2 | 1 | 0 | 0 |
 | [M11](#m11) · Dependencias, licencias y liberaciones | P2 | M1 | 4 | 4 | 1 | 1 | 2 | 0 |
 | [M12](#m12) · Regresión, auditoría final y continuidad | P2 | M10, M11 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Total | — | — | 72 | 67 | 26 | 20 | 21 | 5 |
+| Total | — | — | 72 | 67 | 27 | 19 | 21 | 5 |
 
 1. **Establecer la referencia.** M0 entrega un inventario de lo comprobable y lo desconocido. Con este inventario, M1 puede preparar validaciones aisladas aunque falte un recibo operativo. Una laguna de versión o recuperación bloquea la intervención en el servicio afectado.
 2. **Crear condiciones para cambios seguros.** A partir de las comprobaciones reproducibles de M1, priorizar M2 y después M3. M2 aporta la tabla de permisos y la evidencia de sesión que necesita M3 para delimitar campos y descargas. M11 puede empezar en paralelo para disponer de trazabilidad antes de cualquier liberación. M8 también puede avanzar sobre las rutas actuales.
@@ -44,15 +44,15 @@ La secuencia anterior corresponde al cierre completo de cada paquete. La prepara
 
 ## Prioridades
 
-La clasificación inicial proviene de la auditoría. Se conservan cinco N, 26 C, 20 B y 21 P. Los 67 aplicables tienen 46 resultados evaluados. Los siguientes totales solo cuentan B y P.
+El único cambio desde la auditoría es la acreditación documental de A08.03, antes B de P2. Los siguientes totales solo cuentan B y P vigentes. Los doce asuntos P1 permanecen abiertos.
 
 | Prioridad | Brechas abiertas | Pendientes de comprobar |
 | --- | ---: | ---: |
 | P0 | 0 | 0 |
 | P1 | 5 | 7 |
-| P2 | 13 | 12 |
+| P2 | 12 | 12 |
 | P3 | 2 | 2 |
-| Total | 20 | 21 |
+| Total | 19 | 21 |
 
 ### Doce asuntos P1
 
@@ -112,21 +112,23 @@ Una comprobación favorable sin cambio de producto puede pasar de planificada a 
 
 ### Indicadores reproducibles
 
-Contar una vez cada ID utilizando su último resultado comprobado. La tabla contrasta el corte histórico y los valores iniciales del plan, que son iguales. Aplicables = total − N. Evaluados = C + B. Porcentajes a un decimal, calculados antes del redondeo. Con denominador cero informar «sin base».
+Contar cada ID de la [matriz](matriz-seguimiento-mantenimiento.md) una sola vez. Para el corte histórico usar la columna original. Para el vigente usar el último resultado de Seguimiento y, en su ausencia, el histórico. Excluir N de los aplicables. Evaluados = C + B. Redondear a un decimal al final. Con denominador cero informar «sin base».
 
-| Indicador | Cálculo | Inicio |
-| --- | --- | ---: |
-| Cobertura de evaluación | (C + B) / aplicables × 100 | 46 / 67 = 68,7 % |
-| Cumplimiento acreditado | C / aplicables × 100 | 26 / 67 = 38,8 % |
-| Cumplimiento entre evaluados | C / (C + B) × 100 | 26 / 46 = 56,5 % |
-| Cumplimiento obligatorio | C de nivel DEBE / aplicables DEBE × 100 | 23 / 58 = 39,7 % |
-| Brechas abiertas por prioridad | B sin corregir, P0 a P3 | 0 / 5 / 13 / 2 |
-| Pendientes por prioridad | P sin dictamen, P0 a P3 | 0 / 7 / 12 / 2 |
-| Cierres nuevos con evidencia | IDs originalmente B o P ahora en C por evidencia posterior | 0 |
-| Excepciones formalmente aceptadas | IDs distintos con decisión vigente y enlazada | 0 documentadas en el plan |
-| Regresiones detectadas | IDs previamente C con pérdida demostrada de conformidad en el ciclo | 0 registradas en el plan |
+| Indicador | Auditoría de Fase 2 | Seguimiento del 15-12-2026 |
+| --- | ---: | ---: |
+| Total / aplicables | 72 / 67 | 72 / 67 |
+| C / B / P / N | 26 / 20 / 21 / 5 | 27 / 19 / 21 / 5 |
+| DEBE · C / B / P / N | 23 / 16 / 19 / 3 | 24 / 15 / 19 / 3 |
+| Cobertura de evaluación | 46 / 67 = 68,7 % | 46 / 67 = 68,7 % |
+| Cumplimiento acreditado | 26 / 67 = 38,8 % | 27 / 67 = 40,3 % |
+| Cumplimiento entre evaluados | 26 / 46 = 56,5 % | 27 / 46 = 58,7 % |
+| Cumplimiento obligatorio | 23 / 58 = 39,7 % | 24 / 58 = 41,4 % |
+| Brechas por prioridad P0 / P1 / P2 / P3 | 0 / 5 / 13 / 2 | 0 / 5 / 12 / 2 |
+| Pendientes por prioridad P0 / P1 / P2 / P3 | 0 / 7 / 12 / 2 | 0 / 7 / 12 / 2 |
+| Cierres nuevos con evidencia desde el inicio del plan | 0 | 1 · A08.03 |
+| Excepciones documentadas / regresiones registradas | 0 / 0 | 0 / 0 |
 
-Las cantidades iniciales de cierres, excepciones y regresiones solo describen este registro. No se ha iniciado ningún paquete. Conservar además los 26 cumplimientos históricos, aunque se cierre una tarea de regresión sin cambiar su resultado. Si cambia la aplicabilidad, por ejemplo al introducir Actions, publicar el denominador actualizado y el corte comparable de los 67 originales, con explicación de altas y bajas.
+La [aceptación de Sistemas](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) cambia B a C en M0. La cobertura permanece igual porque A08.03 ya estaba evaluado. Conservar los 26 cumplimientos de origen y explicar cualquier cambio futuro de aplicabilidad frente a los 67 originales.
 
 ## Metas
 
@@ -135,8 +137,8 @@ Son propuestas de gestión de Credenciales TUP para evaluación de Sistemas. No 
 | Meta | Viabilidad y decisión de cierre |
 | --- | --- |
 | Cobertura 100 % | Requiere resolver los 21 P como C o B si se mantiene el alcance. Depende de pruebas físicas, aislamiento y constancias operativas. Comprobar un criterio y encontrar una brecha aumenta la cobertura, sin aumentar los cumplimientos. |
-| Cumplimiento global de al menos 90 % | Con 67 aplicables se necesitan al menos 61 C, equivalentes al 91,0 % redondeado. 60 de 67 sería 89,6 %. Hacen falta 35 acreditaciones netas conservando los 26 C. Aun si los 21 P resultaran favorables, sería necesario resolver al menos 14 de las 20 B. Meta exigente, condicionada a la evidencia y a los recursos acordados. |
-| Obligatorios cubiertos o exceptuados | De 58 DEBE aplicables hay 23 C, 16 B y 19 P. Resolver los 35 restantes con evidencia o excepción formal por criterio. Mostrar por separado 23 C iniciales y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
+| Cumplimiento global de al menos 90 % | Con 67 aplicables se necesitan al menos 61 C, equivalentes al 91,0 % redondeado. 60 de 67 sería 89,6 %. Hacen falta 34 acreditaciones netas conservando los 27 C. Aun si los 21 P resultaran favorables, sería necesario resolver al menos 13 de las 19 B. Meta exigente, condicionada a la evidencia y a los recursos acordados. |
+| Obligatorios cubiertos o exceptuados | De 58 DEBE aplicables hay 24 C, 15 B y 19 P. Resolver los 34 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
 | Cero B de P0 o P1 y cero P de P1 | Partir de cinco B y siete P de prioridad alta. Resolver también cualquier brecha alta descubierta al verificar los pendientes. La mera aceptación de riesgo no satisface la meta de cero brechas. |
 | CI operativa | Viable cuando estén disponibles las dependencias exactas y los ejecutores. Evidenciar éxito, fallo controlado y recuperación sobre SHA identificable sin despliegue. |
 | Protección de main | Condicionada a permisos, colaboradores disponibles y estabilidad de verificaciones. Confirmar configuración efectiva y rechazo de una propuesta no conforme en un escenario autorizado y seguro, sin alterar main para probar. |
@@ -163,12 +165,12 @@ Cada ficha complementa los criterios de aceptación y métodos por fila de la ma
 | Estrategia y división en PR | Aplicar el protocolo de M0. PR de inventario y lagunas, seguido de un recibo documental si llega evidencia posterior. |
 | Pruebas y aceptación | Contrastar artefactos y metadatos con dos fuentes cuando existan. Aceptar correspondencia solo si hay un vínculo verificable y no hay contradicción sin resolver. |
 | Recuperación y despliegue | Conservar originales restringidos en su ubicación y rectificar por referencia cualquier atribución errónea. Ningún servicio requiere despliegue. |
-| Decisión y autorización | Sistemas decide qué fuente acredita cada versión, quién custodia y qué evidencia puede compartirse. Requiere autorización para iniciar M0 y permiso adicional para consultar metadatos operativos. |
+| Decisión y autorización | Sistemas decide qué fuente acredita cada versión, quién custodia y qué evidencia puede compartirse. Toda nueva consulta operativa requiere permiso específico. |
 | Condición de cierre | Inventario revisado, destinos y versiones acreditados por servicio o incertidumbres explícitas con decisión de seguimiento. Una incertidumbre sobre versión mantiene A14.03 abierto y bloquea la meta operativa. |
 
 ### Consolidación y recuperación
 
-M0.1 integrado. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidencia-operativa-m0.md#conciliación-operativa) y los [ocho hallazgos operativos](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). Los H se vinculan a la matriz sin recalificar los 12 asuntos P1 de la auditoría. Conservar A14.03 pendiente hasta demostrar procedencia y validación de cada servicio.
+M0.1 integrado. M0 sigue abierto por A14.03 y las comprobaciones operativas pendientes, con A08.03 acreditado para el inventario. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidencia-operativa-m0.md#conciliación-operativa) y los [ocho hallazgos operativos](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). Los H se vinculan a la matriz sin recalificar los 12 asuntos P1 de la auditoría. Conservar A14.03 pendiente hasta demostrar procedencia y validación de cada servicio.
 
 **M0.4 propuesto · recuperación y costes.** Priorizar H01, H02 y H08. Identificar cobertura fuera de Firebase, pérdida y tiempo admisibles, retención por servicio y dependencias entre datos y objetos. Comparar alternativas y documentar una restauración futura en entorno segregado con conciliación académica y física. El cierre exige decisión de Sistemas, presupuesto y evidencia del ensayo o una limitación explícita. No activar servicios por defecto. M4 conserva A12.03.
 
@@ -190,7 +192,7 @@ M0.1 integrado. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidenc
 | Auth y correo | Proveedor previsto, modelo de roles, versión declarada de la extensión y contrato de cola | Configuración operativa saneada, estado de extensión y evidencias agregadas de entrega y error. Sin usuarios ni contenido de mensajes |
 | Recuperación | Guías previas y dependencias entre servicios | Cobertura y fecha del último respaldo, política de retención, responsable institucional, última restauración demostrada y objetivos de pérdida y tiempo admisibles por definir |
 
-La constancia de un respaldo sin ensayo deja su restauración pendiente. No confundir archivos Excel con una instantánea transaccional. El primer producto de M0 sería la tabla conciliada, con las diferencias sin probar y la decisión sobre qué verificaciones pueden continuar de forma aislada.
+La constancia de un respaldo sin ensayo deja su restauración pendiente. No confundir archivos Excel con una instantánea transaccional. La [tabla conciliada](evidencia-operativa-m0.md#matriz-de-contraste-por-servicio) distingue las coincidencias documentales y las comprobaciones operativas pendientes.
 
 ## M1
 
@@ -202,7 +204,7 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 
 | Aspecto | Propuesta |
 | --- | --- |
-| Objetivo y justificación | Obtener una validación reproducible antes de tocar lógica. La caché incompleta y la ausencia de CI impiden atribuir confianza a un merge. |
+| Objetivo y justificación | Conservar la validación reproducible de M1.1 antes de tocar lógica. Se resolvió el bloqueo de caché. Falta automatizar los controles sin desplegar. |
 | Incluye y excluye | Instalación limpia, pruebas, lint, compilación, emulación, E2E y controles progresivos. Excluye actualizaciones de dependencias por conveniencia, acceso operativo y despliegues. |
 | Módulos y archivos previstos | Web y backend. `package.json`, bloqueos, `angular.json`, `functions/package.json`, `functions/test/`, `src/app/`, `firebase.json`. Posibles archivos futuros en `.github/workflows/` y controles de GitHub. |
 | Riesgo y evidencia inicial | Una prueba mal dirigida puede escribir en servicios reales y un check inestable puede bloquear trabajo. Recuperar scripts, pares, artefactos de caché, errores de instalación y el inventario de destinos de M0. |
@@ -223,7 +225,7 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 | M1.5 · Playwright | A13.03 y A14.04 si aplica | Tras aislamiento y datos de prueba de M1.4, recorridos críticos, efectos comprobables y trazas saneadas. Sin canal público obligatorio |
 | M1.6 · Protección de main | A15.01, A15.02 y A15.03 | Tras estabilizar los controles que se decida exigir. Revisar permisos, bloqueo, recuperación y autorización administrativa por separado |
 
-M1 sigue abierto. M1.2 y siguientes no están iniciados. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
+M1 sigue abierto con M1.1 integrado. La siguiente intervención técnica recomendada es M1.2, CI sin despliegues, previa autorización. M1.2 y siguientes no están iniciados. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
 
 **Observaciones para revisión.** M11 evaluará la combinación del parser de ESLint 5.62.0 con TypeScript 6.0.3 fuera del rango admitido. M1.2 debe contemplar la dependencia de Arvo durante la compilación. M9 y M11 evaluarán alojamiento local con licencia, procedencia y comprobación visual. M5 medirá los 767,52 kB iniciales frente a 750 kB de aviso y el límite de error de 1,5 MB. Conservar los presupuestos. M1.3 no debe usar el bucket institucional en el ensayo.
 
@@ -380,7 +382,7 @@ Un canal de vista previa del sitio conectado al backend operativo no resuelve el
 
 ### M7.1
 
-**Correo institucional · prioridad operativa alta H07 · A12.04 sigue pendiente P2.** La [decisión de arquitectura](adr/0001-correo-workspace.md) fija una función propia por aplicación y una transición propuesta antes del 15 de marzo de 2027, sujeta a Sistemas. No se modifican prioridades históricas. El 31 de marzo termina la administración de Extensions. La continuidad de ejecución obliga a impedir dos procesadores activos para el mismo aviso.
+**Correo institucional · prioridad operativa alta H07 · A12.04 sigue pendiente P2.** La [decisión de arquitectura](adr/0001-correo-workspace.md) fija una función propia por aplicación y el objetivo interno adoptado por Sistemas de completar la transición antes del 15 de marzo de 2027. M7.1 puede anticiparse con autorización. Si la [biblioteca en evaluación](adr/0001-correo-workspace.md#biblioteca-institucional-en-evaluación) compromete ese calendario, prever un adaptador independiente en Credenciales bajo los mismos controles. No se modifican prioridades históricas. El 31 de marzo termina la administración de Extensions. La continuidad de ejecución obliga a impedir dos procesadores activos para el mismo aviso.
 
 - **Entrada anticipada.** Usar M0.1, la evidencia de la extensión, M1.1 y los contratos existentes. No exigir M4, M5 o M6 completos para diseñar el transporte. Antes de probar flujos con datos, exigir aislamiento equivalente a M1.3, revisión de permisos y privacidad de M2 y M3 y evaluación de dependencias y costes de M11.
 - **Alcance y complejidad.** Alta por la frontera entre transacción y aceptación externa. Afectaría Functions, plantillas, repositorio y contrato de las dos colecciones. Separar si procede PR de transporte simulado, PR de coordinación y pruebas y procedimiento operativo de corte. Sin servicio central ni credenciales compartidas.
