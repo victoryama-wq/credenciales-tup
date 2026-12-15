@@ -4,7 +4,7 @@
 
 Adopción documental de [Tecplayacar Webapp Standards 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0), commit `aa81fbd97a833379107087ca81151764bc3c1cf0`. Esta ficha adapta `templates/project-profile.md` al inventario de mantenimiento. Describe el código de la base y su configuración. Quedan fuera la ejecución en producción, el piloto funcional y la calificación de cumplimiento por regla.
 
-La entrega queda para revisión de Sistemas. Control Escolar interviene en la actualización académica según la [guía de datos vigentes](../DATOS_ACADEMICOS_VIGENTES_2026-09-08.md). Falta confirmar responsables de operación por servicio.
+La entrega queda para revisión de Sistemas. Control Escolar interviene en la actualización académica según la [guía de datos vigentes](../DATOS_ACADEMICOS_VIGENTES_2026-09-08.md). Según la [conciliación del 15-12-2026](evidencia-operativa-m0.md#conciliación-operativa), la Coordinación de Sistemas asume la operación técnica de todos los servicios del proyecto, infraestructura, recuperación, despliegues, mantenimiento y costes.
 
 ## Versiones reproducibles desde el repositorio
 
@@ -25,7 +25,7 @@ La aplicación declara 1.1.0. Los rangos proceden de los manifiestos [web](../pa
 | Functions, TypeScript / ESLint | ^6.0.0 / ^8.9.0 | 6.0.3 / 8.57.1 |
 | Functions, qrcode / firebase-functions-test | ^1.5.4 / ^3.4.1 | 1.5.4 / 3.4.1 |
 
-La raíz declara npm 11.11.0. Functions fija Node 24. No se encontró una fijación equivalente de Node para la web, dependencia directa de AngularFire ni matriz explícita de navegadores probados. La compatibilidad efectiva y las licencias y avisos de dependencias, fuentes y recursos gráficos requieren evaluación propia.
+La raíz declara npm 11.11.0. Functions fija Node 24. No se encontró una fijación equivalente de Node para la web, dependencia directa de AngularFire ni matriz explícita de navegadores probados. La [validación M1.1](validacion-base-m1.md#resultados) comprobó instalación, pares y compilaciones, con soporte del parser pendiente. Las licencias y avisos de dependencias, fuentes y recursos gráficos requieren evaluación propia.
 
 ## Arquitectura y límites de acceso
 
@@ -55,7 +55,7 @@ La raíz declara npm 11.11.0. Functions fija Node 24. No se encontró una fijaci
 
 [Angular](../angular.json) sirve desarrollo por defecto y compila producción por defecto. [Desarrollo](../src/environments/environment.ts) y [producción](../src/environments/environment.prod.ts) comparten el identificador `credencial-tup` de [.firebaserc](../.firebaserc). Desarrollo activa emuladores en la interfaz local para Auth (9099), Firestore (8080), Storage (9199) y Functions (5001). Producción los desactiva. Confirmar conexiones antes de probar. No se identificó un proyecto de preproducción separado.
 
-[Firebase](../firebase.json) declara Firestore `(default)` y Functions en `us-central1` según la configuración y el código. Hosting sirve `dist/credenciales-escolares/browser` con reescritura SPA a `index.html`. La extensión declarada es `firebase/firestore-send-email@0.2.10`. Falta confirmar la edición de Firestore, servicios efectivos, política de retención de datos y adjuntos, respaldos y evidencia de recuperación por servicio. Una exportación paginada carece de garantía de instantánea transaccional.
+[Firebase](../firebase.json) declara Firestore `(default)` y Functions en `us-central1` según la configuración y el código. Hosting sirve `dist/credenciales-escolares/browser` con reescritura SPA a `index.html`. La extensión declarada es `firebase/firestore-send-email@0.2.10`. Sistemas reporta Blaze, base principal STANDARD y secundaria `credencial` ENTERPRISE, ambas nativas en us-central1. La secundaria no aparece como destino actual del cliente. Sin respaldo nativo regional observado ni restauración acreditada. Consulte [servicios y límites](evidencia-operativa-m0.md#matriz-de-contraste-por-servicio) y el [ADR de correo](adr/0001-correo-workspace.md). La extensión permanece instalada según el corte. Una exportación paginada carece de garantía de instantánea transaccional.
 
 | Uso | Comandos disponibles |
 | --- | --- |

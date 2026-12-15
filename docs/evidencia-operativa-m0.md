@@ -1,5 +1,7 @@
 # Evidencia de versión y recuperación de Credenciales TUP
 
+**Actualización del 15 de diciembre de 2026.** Ir a [M0.2 y M0.3](#conciliación-operativa) para el contraste con Sistemas, [riesgos](#decisiones-y-seguimiento-de-m03) y [costes](#evaluación-económica). El inventario y las incógnitas siguientes corresponden al corte inicial de Git.
+
 **Fase 4 · M0.1 · 14 de diciembre de 2026 · [IMP-2026-12-14-004](implementation-log.md#imp-2026-12-14-004)**
 
 [Versiones](#versiones) · [Servicios](#servicios) · [Functions](#functions) · [Publicaciones](#publicaciones) · [Recuperación](#recuperación) · [Conciliación](#conciliación) · [M0.2](#guía-para-m02) · [M1](#continuidad-hacia-m1)
@@ -212,3 +214,83 @@ La [comprobación común de permisos](https://github.com/firebase/firebase-tools
 | Dependiente de M0.2 | Afirmar paridad con edición, región, funciones, reglas, índices, proveedores, extensión y controles realmente activos. Seleccionar una versión operativa para regresión o recuperación exige identificarla primero |
 | Solo operación | Estado actual, copias reales, entregabilidad de correo, tarjetas ya emitidas y eficacia de recuperación en el servicio. Las pruebas aisladas no resuelven estas incógnitas |
 | Decisión de Sistemas | Aprobar custodios, alcance y evidencia admisible, insumos y aislamiento de M1, necesidad de staging y, por separado, CI y protección de ramas. La ejecución de pruebas operativas y todo cambio de servicio requieren autorización específica |
+
+## Conciliación operativa
+
+**M0.2 y M0.3 · Corte del 14 y 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)**
+
+Las secciones de M0.1 anteriores preservan lo que podía comprobarse solo con Git y GitHub. Este complemento registra lo aportado posteriormente por la Coordinación de Sistemas y su contraste documental con [`0c1b96e27d47ac880733198738229f938d2eda62`](https://github.com/victoryama-wq/credenciales-tup/commit/0c1b96e27d47ac880733198738229f938d2eda62). No se reescribe el corte anterior. El [estado vigente](../PROJECT_STATUS.md) sigue siendo la única síntesis de continuidad.
+
+**Procedencia.** Sistemas informa consultas con Firebase CLI, consolas Firebase y Google Cloud y Monitoring. El entorno informado fue Ubuntu 26.04.1 LTS, Node 24.14.1, npm 11.11.0, Firebase CLI 15.38.1, jq 1.8.1, Git 2.53.0 y GitHub CLI 2.107.0. Sin Java disponible ni Google Cloud CLI instalado al diagnóstico. Se usaron las decisiones, extractos textuales y resúmenes de observaciones disponibles. No se inspeccionaron directamente las capturas originales ni se repitieron consultas operativas. Las mediciones son de esas ventanas y no constituyen factura ni garantía de la situación posterior.
+
+**Responsabilidad confirmada.** La Coordinación de Sistemas administra el proyecto institucional `credencial-tup` en plan Blaze, su infraestructura de Google Cloud y los servicios inventariados, mantenimiento técnico, despliegues, respaldos, recuperación y seguimiento de costes. Incluye ambos destinos Firestore, Hosting, Functions, reglas, índices, Storage, Auth, App Check y extensión de correo. Control Escolar mantiene su participación académica. Cualquier intervención de Workspace requiere autorización de su administración institucional.
+
+### Datos y recuperación
+
+| Dato informado por Sistemas | Principal | Secundaria |
+| --- | --- | --- |
+| Identificador | `(default)` | `credencial` |
+| Edición y modo | STANDARD · FIRESTORE_NATIVE | ENTERPRISE · FIRESTORE_NATIVE |
+| Región y concurrencia | us-central1 · PESSIMISTIC | us-central1 · OPTIMISTIC |
+| Creación UTC | 2026-04-23T15:29:07Z | 2026-04-22T16:50:59Z |
+| Protección de eliminación y PITR | Ambos desactivados | Ambos desactivados |
+| Retención de versiones | 3600 s | 3600 s |
+| Programaciones de respaldo | 0 | 0 |
+| Compuestos y excepciones de campo | Cuatro habilitados, cero excepciones | Cero y cero |
+| Uso observado | 495,12 MiB de datos e índices. Aproximadamente 94 000 lecturas y 732 escrituras en siete días | Sin actividad visible en 30 días ni serie de almacenamiento visible al agrupar por base |
+
+La consulta regional de respaldos nativos reportó **cero en us-central1** y ninguna región inaccesible en su resultado. Esto no descarta exportaciones, copias externas u otras modalidades de custodia. Una hora de retención de versiones no prueba recuperación puntual habilitada. No consta restauración ensayada, pérdida máxima admisible ni tiempo de recuperación acordado.
+
+La base secundaria precede a la principal y figura en el historial de `firebase.json` antes del cambio a `(default)`. Los dos entornos actuales apuntan a la principal. No inferir que la secundaria esté vacía, sea prescindible o se pueda eliminar. Confirmar propietario de cada consumidor, dependencias históricas, elegibilidad de cuotas y coste mediante constancias autorizadas. No cambiarla.
+
+### Matriz de contraste por servicio
+
+| Clave | Evidencia aportada por Sistemas | Contraste y límite |
+| --- | --- | --- |
+| H | Release visible `f64b35` del 08-09-2026 a las 18:32 según consola. Anteriores `882a9e`, `b925a2` y `a82e1a`. Descargas de 24,3 MB en siete días | El commit `cdbeeaf92c9f1077815200e19bd0674a9da75ed7` es de las 23:30:26 UTC. Si la consola usa UTC−05 hay cercanía temporal, sin identidad demostrada. Faltan zona, vínculo del build, huella y comprobación posterior. Una versión visible no prueba reversión |
+| F | 15 invocables propias de segunda generación, Node 24, us-central1, 256 MiB cada una. Otra función de extensión `ext-trigger-email-processqueue`, v2, Node 22, misma región y memoria, activada por escritura Firestore. 762 invocaciones agregadas en siete días | Los 15 nombres y atributos comunes de la tabla aportada coinciden con el [inventario](#functions) en lo declarado. La memoria es observación de Sistemas. Faltan revisiones activas y recibos individuales. El agregado no cuantifica correos |
+| D e I | Dos bases y cuatro compuestos habilitados en la principal | Se cotejaron los pares de campos, dirección y alcance con [Git](../firestore.indexes.json), separando el orden final implícito de `__name__` y la representación `SPARSE_ALL`. Coinciden 4/4. Faltan pruebas de consultas, empates, consumo y paginación |
+| R y T | Textos de reglas suministrados por Sistemas | Correspondencia con [Firestore](../firestore.rules) para ocho colecciones y [Storage](../storage.rules) tras normalizar espacios y escapes del pegado. No se verificó hash de release publicado, semántica con emuladores ni ACL efectivas |
+| S | Bucket `credencial-tup.firebasestorage.app`, regional us-central1, 822 MB. Eliminación recuperable siete días, sin versionado, retención de bucket ni retención individual, sin reglas de ciclo de vida ni replicación entre buckets. Cifrado administrado por Google | Control de acceso preciso. Prevención de acceso público no habilitada. Sin `allUsers` ni `allAuthenticatedUsers` visibles en el listado IAM aportado. No acredita el acceso efectivo de todos los objetos. La recuperación temporal no sustituye respaldo ni ensayo |
+| A | Google y correo con contraseña habilitados. Sin MFA SMS visible en Firebase. El responsable indica que se usa Workspace institucional | [Pantalla de ingreso](../src/app/features/auth/pages/login-page/login-page.component.ts) usa Google. [AuthService](../src/app/core/services/auth.service.ts) también conserva un método con contraseña. No se identificó llamada a ese método desde la pantalla. Confirmar dependencias externas y MFA en Workspace antes de cualquier retirada |
+| C | Sin registro de aplicación visible ni exigencia observada en Firestore, Storage o Auth | En Functions no se identificó exigencia explícita en las invocables. Estado operativo pendiente por función. Evaluar sin bloquear verificación pública de QR |
+| E y Q | Trigger Email 0.2.10 instalado según Sistemas, con actualización visible y función asociada presente | Coincide con [declaración](../firebase.json). Falta conciliar configuración, resultados y recuperación sin revisar mensajes. [Decisión de sustitución](adr/0001-correo-workspace.md) |
+| L | Sin Java al corte | La [validación local](validacion-base-m1.md#emuladores) no inició la suite ni demostró aislamiento integral |
+
+### Decisiones y seguimiento de M0.3
+
+**A08.03.** La edición de ambas bases, ambientes declarados, región y área operativa quedan identificados con la constancia de Sistemas y la [ficha](project-profile.md#entornos-y-controles-disponibles). Se propone acreditar este alcance documental al revisar la consolidación. **A14.03 permanece pendiente P1**. Las huellas de la compilación local de diciembre no demuestran qué se publicó en septiembre. Solicitar solo referencias saneadas de build, revisión por función, release de reglas, procedencia, validación posterior y punto recuperable. Si no existen, dejar constancia y establecer trazabilidad en una futura liberación autorizada.
+
+Los H siguientes agrupan riesgos para decidir. No amplían los 72 criterios, no cambian sus prioridades originales y no equivalen a excepciones aceptadas. Prioridades operativas preliminares.
+
+| Hallazgo | Impacto | Paquete y referencia | Evidencia necesaria antes de actuar |
+| --- | --- | --- | --- |
+| H01 · P1 · Protección de eliminación desactivada | Pérdida accidental de una base | M0.4 y M4 · A12.03 | Decisión por base, permisos y procedimiento de recuperación |
+| H02 · P1 · PITR desactivado | Ventana insuficiente ante escritura errónea | M0.4 y M4 · A12.03 | Medir necesidad, coste y pérdida admisible, sin activar |
+| H03 · P3 · Enterprise sin actividad visible | Dependencia desconocida y posible incidencia en cuotas | M5 y M11 · A08.03 | Confirmar consumidores y facturación sin borrar ni migrar |
+| H04 · P2 · Prevención pública no habilitada | Exposición potencial o rotura de descargas al endurecer | M6 y M2 · A09.02 | Revisar acceso efectivo y compatibilidad de QR, adjuntos y plantillas con casos ficticios |
+| H05 · P2 · Dos proveedores habilitados | Método alternativo sin uso acreditado o bloqueo de acceso | M2 · A09.01 y A09.04 | Evaluar dependencia, reversión, acceso Google y MFA institucional |
+| H06 · P2 · App Check sin exigencia acreditada | Abuso o bloqueo de clientes válidos | M3 y M2 · A10.04 | Evaluar proveedor, métricas, coste, accesibilidad y QR externo. Reevaluar aplicabilidad solo si se adopta |
+| H07 · P1 · Cierre de Extensions | Pérdida de administración del envío | M7.1 · A12.04 | Aprobar transición, exclusión mutua, reversión y retirada específica |
+| H08 · P1 · Sin copias nativas regionales observadas | Recuperación no demostrada para datos y dependencias | M0.4 y M4 · A12.03 | Aclarar copias alternativas, cobertura y ensayo aislado de restauración y conciliación |
+
+### Evaluación económica
+
+**Decisión institucional.** Minimizar el gasto de las aplicaciones y aprovechar Workspace. El rango de **200 a 300 MXN al mes** es una señal de revisión para la cartera, con alcance por proyecto o cuenta por confirmar. No autoriza gasto ni cortes automáticos. La factura consolidada y el coste neto del servicio actual no se aportaron. Mantener sin activar los servicios adicionales hasta evaluar impacto y alternativas. El objetivo económico no acepta por sí solo riesgos de pérdida o privacidad.
+
+**Supuestos de cálculo al 15-12-2026.** Referencias públicas en USD, región us-central1, 730 horas por mes y doce meses iguales. Sin impuestos, conversión de moneda, descuentos negociados ni ajustes por picos. Antes de aprobar, contrastar la cuenta y sus cuotas compartidas, revisión anual, SKU, gasto desplazado y tipo de cambio aplicable. Cifras orientativas para comparar, sin presupuesto autorizado.
+
+| Escenario futuro | Cálculo y alcance | USD/mes | USD/año |
+| --- | --- | ---: | ---: |
+| Copias de la principal | 495,12 MiB ≈ 0,484 GiB como aproximación, siete copias equivalentes simultáneas de tamaño estable a 0,03 USD/GiB-mes | 0,102 | 1,22 |
+| PITR de la principal | Si el volumen facturable medio de versiones fuera 0,484 GiB a 0,15 USD/GiB-mes | 0,073 | 0,87 |
+| M7.1 · ejecución y datos | 1000 intentos mensuales, una solicitud y un segundo activo por intento, 1 vCPU, 0,25 GiB, dos lecturas y tres escrituras adicionales. Bruto antes de franquicias | 0,028 | 0,34 |
+| M7.1 · secretos, si se requieren | Dos versiones activas y 2000 accesos mensuales cobrados sin franquicia, una ubicación. 0,06 USD por versión-mes y 0,03 USD por 10 000 accesos | 0,126 | 1,51 |
+
+Los ejemplos de respaldo y PITR usan [precios de Firestore Standard](https://cloud.google.com/firestore/pricing). El tamaño real de copia y el histórico de cambios pueden diferir del almacenamiento observado. No incluyen restauración, lecturas de verificación, Storage ni base secundaria. La [cuota gratuita de Firestore](https://firebase.google.com/docs/firestore/pricing) corresponde a una sola base elegible por proyecto. La fecha anterior de la secundaria obliga a comprobar a cuál se aplica. Los totales semanales no prueban que cada día quede dentro de cuota.
+
+Para el ejemplo de correo se usaron [Cloud Run por solicitud](https://cloud.google.com/run/pricing) a 0,000024 USD/vCPU-s, 0,0000025 USD/GiB-s y 0,40 USD por millón de solicitudes, más Firestore a 0,03 y 0,09 USD por 100 000 lecturas y escrituras respectivamente. Con [Secret Manager](https://cloud.google.com/secret-manager/pricing) el subtotal modelado es **0,154 USD/mes o 1,85 USD/año** antes de franquicias. No representa el incremento neto. Faltan volumen real, concurrencia, arranques, almacenamiento, Eventarc, transporte de eventos, compilaciones, imágenes, registros, red y gasto evitado al retirar el consumidor anterior. El tramo gratuito de Cloud Run se agrega por cuenta de facturación. Usar instancias mínimas en cero, eventos en vez de sondeos, concurrencia acotada y medir por aplicación e identidad remitente.
+
+La [tabla oficial de Gmail API](https://developers.google.com/workspace/gmail/api/guides/quotas) publica 100 unidades para `messages.send`, 6000 por minuto por usuario y proyecto y 1 200 000 por minuto por proyecto. Verificar límites efectivos, nivel y [restricciones de envío de Workspace](https://support.google.com/a/answer/166852) antes de fijar capacidad. Una identidad compartida por varias aplicaciones acumula uso. El nivel estándar de la API no añade cargo por uso dentro de su política. Para el nivel escalado se anuncian cargos desde el 01-04-2027 por encima de la franquicia diaria agregada por cuenta. Confirmar condiciones antes del corte. No asumir capacidad ilimitada ni coste cero de infraestructura.
+
+La alternativa inicial es conservar temporalmente el envío actual y evaluar opciones sin activar servicios, con el riesgo de perder su gestión. Para recuperación, comparar retenciones escalonadas y copias existentes contra objetivos de pérdida y tiempo admisibles. Documentar por opción coste mensual y anual, supuestos, menor coste viable y riesgo residual antes de resolver M0.4.

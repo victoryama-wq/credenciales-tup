@@ -150,3 +150,26 @@ La rama `codex/m1-1-entorno-reproducible-validacion-base` parte del merge anteri
 - Controles de entrega sobre el diferencial completo, cinco Markdown, enlaces, indicadores, privacidad, integridad de manifiestos y bloqueos, plan y auditoría, `git diff --check` y variante preparada. Sin incidencias documentales. La recuperación se limita al diferencial Markdown y a descartar las copias temporales. No se incluyen artefactos generados.
 
 Al corte de redacción la documentación era local. Identificar el commit de alta de `docs/validacion-base-m1.md` y contrastar publicación, SHA y controles posteriores en el [PR de M1.1](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fm1-1-entorno-reproducible-validacion-base). Mantener el borrador para revisión de Sistemas. Sin integración de M1.1 ni despliegue.
+
+## IMP-2026-12-15-001
+
+**Cierre documental de M1.1 y consolidación de M0.2 y M0.3** · 15 de diciembre de 2026, 10:15, America/Cancun · Codex, proyecto Víctor TI.
+
+### Recibo posterior de IMP-2026-12-14-005
+
+Tras revisión favorable de Sistemas se convirtió en listo el [PR #5](https://github.com/victoryama-wq/credenciales-tup/pull/5). Se integró el SHA autorizado mediante merge commit sin bypass ni auto-merge. Sin conflictos, comentarios o revisiones pendientes, ni automatizaciones de despliegue identificadas en GitHub. Se conservó la rama. Cinco Markdown y 72 criterios verificados. Sin cambios a aplicación, configuración o dependencias.
+
+- Primer padre `53d326270d9d3cc24c264e403151d17df05a4ade` y segundo padre autorizado `bd95dbc17ea4488cdf34ee61241f858cd8d28ec0`.
+- [Merge en main](https://github.com/victoryama-wq/credenciales-tup/commit/0c1b96e27d47ac880733198738229f938d2eda62) `0c1b96e27d47ac880733198738229f938d2eda62`. Árbol `53534e04e51fe915321d36c6b0591409883563ac` idéntico al autorizado. [Recibo](https://github.com/victoryama-wq/credenciales-tup/pull/5#issuecomment-7739447158).
+- Sin CI visible. Cero ejecuciones, checks y estados publicados. El agregado pending sin estados no acredita aprobación. Los 94 casos corresponden a la validación local documentada. No se repitieron las suites para integrar documentación. M1 sigue abierto.
+
+### Consolidación para revisión de Sistemas
+
+Desde el merge verificado en local y remoto se abrió `codex/consolidacion-m0-2-m0-3`. Se documentan evidencias y decisiones con [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0). El alcance reúne en un solo PR la infraestructura y el diseño de correo.
+
+- [M0](evidencia-operativa-m0.md#conciliación-operativa) incorpora el contraste con los extractos y resúmenes aportados por Sistemas, los ocho riesgos operativos y escenarios de coste. Se conserva el inventario histórico. La [ficha](project-profile.md) identifica custodio y bases. La [matriz](matriz-seguimiento-mantenimiento.md) conserva resultados y prioridades de los 72 criterios. Se propone acreditar A08.03 al revisar la evidencia. A14.03 sigue pendiente.
+- El [plan](plan-mantenimiento-tecplayacar.md) recoge las dependencias y subdivisiones propuestas. El [ADR 0001](adr/0001-correo-workspace.md) registra una decisión duradera, sus alternativas, transición y recuperación. Referencia de Reservas en `8d7d7d2f90cda4c174bb14556e01990650844a1d`, solo lectura. Ninguna incorporación de software de terceros. [README](../README.md), [estado](../PROJECT_STATUS.md) y esta entrada completan la entrega.
+- Se cotejaron los nombres y metadatos de 15 funciones, las cuatro definiciones de índice y los textos normalizados de reglas aportados. No equivalen a comprobación criptográfica de producción. Se revisaron enlaces, referencias Git, fórmulas, indicadores, contenido sensible, diferencial completo, `git diff --check` y variante preparada. Auditoría inalterada y controles documentales sin incidencias al cierre.
+- Sin repetir validaciones funcionales, acceder a Firebase, Google Cloud o Workspace operativos, consultar mensajes, instalar o retirar extensiones, activar servicios ni desplegar. La recuperación de esta entrega se limita al diferencial Markdown. Las condiciones del ADR se aplicarán a una intervención posterior autorizada.
+
+Al redactar, los cambios eran locales. Identificar el commit que incorpora el ADR y contrastar SHA, push y controles en el [PR de consolidación](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fconsolidacion-m0-2-m0-3). Pendiente la revisión de Sistemas. Sin integración de esta entrega, inicio de M1.2 ni migración.

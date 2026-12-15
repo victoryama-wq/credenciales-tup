@@ -1,12 +1,14 @@
 # Plan maestro de mantenimiento progresivo de Credenciales TUP
 
-**Fase 3 · Propuesta para Sistemas · 14 de diciembre de 2026 · IMP-2026-12-14-003**
+**Fase 3 · Plan integrado el 14 de diciembre de 2026 · IMP-2026-12-14-003**
+
+**Ajustes de Fase 4 para revisión · 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)** · [M0.2 y M0.3](evidencia-operativa-m0.md#conciliación-operativa) · [Desglose de M1](#subdivisiones-de-m1) · [M7.1](#m71)
 
 [Secuencia](#secuencia) · [Prioridades](#prioridades) · [Decisiones](#decisiones) · [Seguimiento](#seguimiento) · [Metas](#metas) · [Paquetes](#paquetes) · [Matriz de 72 criterios](matriz-seguimiento-mantenimiento.md)
 
 ## Decisión de entrada
 
-Se recomienda empezar por **M0** en una intervención posterior. Antes de cambiar la aplicación, Sistemas necesita poder identificar qué versión corresponde a cada servicio y qué recuperación sería posible. El último commit de Git no identifica por sí solo la versión publicada. **Este documento no inicia ningún paquete**. Cada intervención necesitará un encargo que abarque las acciones propuestas.
+El inventario de M0 permitió validar M1.1 en aislamiento. La versión activa por servicio y la recuperación siguen condicionando cambios operativos. Los 13 paquetes, sus IDs y la línea base histórica se conservan. Las subdivisiones organizan el trabajo sin sumar criterios ni imponer un PR por apartado. Solo se inicia una intervención con autorización para su alcance.
 
 La aplicación se considera concluida y en mantenimiento según su responsable. Se conserva la versión declarada 1.1.0. La base del plan es el [merge de la auditoría](https://github.com/victoryama-wq/credenciales-tup/commit/40070de115cb13e72d4e80dc2de2277ead8969ec) en `40070de115cb13e72d4e80dc2de2277ead8969ec`. La [auditoría de Fase 2](auditoria-estandar-tecplayacar-0.2.0.md) sigue evaluando su propia base funcional y documental. Su texto e indicadores permanecen intactos. Referencia institucional de [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0), commit `aa81fbd97a833379107087ca81151764bc3c1cf0`.
 
@@ -37,6 +39,8 @@ La tabla es la relación de precedencia del ciclo. Cada fila identifica los paqu
 4. **Consolidar el mantenimiento.** M8 proporciona los casos de accesibilidad que M9 debe conservar. M10 recibe la referencia funcional de M7 y visual de M9. M12 consolida las evidencias de esas líneas y de M11. Si no se justifica una modificación, registrar la decisión y conservar abierta la desviación que corresponda.
 
 Los paquetes pueden entregar por partes pruebas y decisiones sin liberar código. Una entrega parcial solo habilita la actividad que tenga todos sus insumos. La publicación operativa requiere además recuperar la versión anterior y documentar el procedimiento de liberación de M11. No se exige esperar al cierre global para validar un cambio acotado.
+
+La secuencia anterior corresponde al cierre completo de cada paquete. La preparación anticipada de correo [M7.1](#m71) tiene dependencias propias. No necesita esperar al circuito físico de M7 ni desbloquea por sí sola M10.
 
 ## Prioridades
 
@@ -162,6 +166,14 @@ Cada ficha complementa los criterios de aceptación y métodos por fila de la ma
 | Decisión y autorización | Sistemas decide qué fuente acredita cada versión, quién custodia y qué evidencia puede compartirse. Requiere autorización para iniciar M0 y permiso adicional para consultar metadatos operativos. |
 | Condición de cierre | Inventario revisado, destinos y versiones acreditados por servicio o incertidumbres explícitas con decisión de seguimiento. Una incertidumbre sobre versión mantiene A14.03 abierto y bloquea la meta operativa. |
 
+### Consolidación y recuperación
+
+M0.1 integrado. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidencia-operativa-m0.md#conciliación-operativa) y los [ocho hallazgos operativos](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). Los H se vinculan a la matriz sin recalificar los 12 asuntos P1 de la auditoría. Conservar A14.03 pendiente hasta demostrar procedencia y validación de cada servicio.
+
+**M0.4 propuesto · recuperación y costes.** Priorizar H01, H02 y H08. Identificar cobertura fuera de Firebase, pérdida y tiempo admisibles, retención por servicio y dependencias entre datos y objetos. Comparar alternativas y documentar una restauración futura en entorno segregado con conciliación académica y física. El cierre exige decisión de Sistemas, presupuesto y evidencia del ensayo o una limitación explícita. No activar servicios por defecto. M4 conserva A12.03.
+
+**Criterio económico transversal.** Aplicar la [evaluación económica](evidencia-operativa-m0.md#evaluación-económica) a cada propuesta. M3 minimiza datos y retención. M5 mide lecturas, paginación, ciclo de suscripciones e incidencia de la base secundaria. M6 revisa conservación, acceso y tamaño de archivos. M11 revisa licencias, dependencias, cuotas y costes mensuales y anuales. M12 coteja consumo consolidado y riesgos residuales sin suspensiones automáticas.
+
 ### Procedimiento propuesto para M0
 
 1. **Solo Git y GitHub.** A partir de referencias y PR autorizados, levantar manifiesto y bloqueos, etiquetas y commits posteriores, informes y objetos de publicación ya conservados. Revisar ejecuciones, artefactos disponibles y despliegues registrados por GitHub. Separar la fecha de un informe, la fecha de su commit y la fecha de publicación que sí se pueda demostrar.
@@ -200,6 +212,21 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 | Decisión y autorización | Autorizar herramientas, fuentes de paquetes, pruebas y CI por separado de permisos administrativos. Sistemas define checks requeridos, revisiones, política de excepciones y necesidad de staging. |
 | Condición de cierre | Ejecución repetible registrada por SHA, red aislada, fallos detectables y revisión de permisos. Registrar por separado si la protección de main está verificada o pendiente. Reconsiderar A15.03 al habilitar Actions. |
 
+### Subdivisiones de M1
+
+| Actividad | Criterios relacionados | Dependencia y salida |
+| --- | --- | --- |
+| M1.1 · Entorno reproducible | A01.04, A14.01, A14.02 y A15.01 | Integrado por [PR #5](https://github.com/victoryama-wq/credenciales-tup/pull/5). [94 pruebas locales](validacion-base-m1.md#resultados) y dos compilaciones reproducibles. Sin ejecución CI |
+| M1.2 · CI sin despliegue | A15.01 y A15.03 | Tras M1.1, autorización y revisión de acciones. Separar web y Functions, validar SHA y comprobar fallo controlado. Sin secretos operativos |
+| M1.3 · Aislamiento y Emulator Suite | A14.01, A14.02 y A14.04 si se comparte una vista | Tras M1.1, Java 21 o superior y binarios verificados. Demostrar bloqueo antes del acceso, proyecto ficticio, cliente, Admin SDK, bucket y correo simulado. Puede prepararse sin depender del workflow |
+| M1.4 · Autorización e integración | A13.02 y A14.02 | Tras M1.3, casos permitidos y denegados por rol y titular, reglas, sesión y funciones con datos ficticios |
+| M1.5 · Playwright | A13.03 y A14.04 si aplica | Tras aislamiento y datos de prueba de M1.4, recorridos críticos, efectos comprobables y trazas saneadas. Sin canal público obligatorio |
+| M1.6 · Protección de main | A15.01, A15.02 y A15.03 | Tras estabilizar los controles que se decida exigir. Revisar permisos, bloqueo, recuperación y autorización administrativa por separado |
+
+M1 sigue abierto. M1.2 y siguientes no están iniciados. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
+
+**Observaciones para revisión.** M11 evaluará la combinación del parser de ESLint 5.62.0 con TypeScript 6.0.3 fuera del rango admitido. M1.2 debe contemplar la dependencia de Arvo durante la compilación. M9 y M11 evaluarán alojamiento local con licencia, procedencia y comprobación visual. M5 medirá los 767,52 kB iniciales frente a 750 kB de aviso y el límite de error de 1,5 MB. Conservar los presupuestos. M1.3 no debe usar el bucket institucional en el ensayo.
+
 ### Diseño de validación para M1
 
 **Candidato a reproducir.** Node.js 24.14.1 y npm 11.11.0 son las versiones observadas en Fase 2. La [raíz](../package.json) fija npm y [Functions](../functions/package.json) exige Node 24. En el [bloqueo web](../package-lock.json), Angular, CLI y build admiten Node 24 y el constructor requiere TypeScript desde 5.9 y anterior a 6.0. Mantener TypeScript web 5.9.3 separado del 6.0.3 de [Functions](../functions/package-lock.json). La combinación es candidata por rangos, pendiente de instalación, pares y ejecución completos. No escoger automáticamente la versión más reciente.
@@ -230,6 +257,8 @@ Para documentos, revisar enlaces, IDs, cálculos y diferencial. Para cambios fun
 Un canal de vista previa del sitio conectado al backend operativo no resuelve el aislamiento. No se propone crear infraestructura durante esta fase.
 
 ## M2
+
+**Decisión de acceso.** El objetivo es Google Workspace institucional. Para H05 evaluar el método residual de contraseña, clientes dependientes y mecanismo de recuperación antes de proponer retirada por etapas. Preservar acceso Google, administración y QR público. Evaluar MFA en Workspace. Para H06 revisar App Check por servicio con M3, sin exigirlo hasta comprobar clientes legítimos y acceso externo. Sin cambios de proveedores en esta entrega.
 
 **Autorización, sesiones y permisos** · P1 · Dependencias M1
 
@@ -348,6 +377,14 @@ Un canal de vista previa del sitio conectado al backend operativo no resuelve el
 | Recuperación y despliegue | Detener lote y reintentos, conciliar emisión física con estado confirmado y avisos antes de reanudar. No deshacer entregas automáticamente. Hosting, Functions o extensión de correo solo por cambios aprobados individualmente. |
 | Decisión y autorización | Sistemas decide equipo y tolerancia física, constancia de entrega y tratamiento de avisos fallidos. Requiere autorización de prueba física y otra para cambios de servicio. Ningún correo a personas reales durante pruebas. |
 | Condición de cierre | Muestra física aceptada, folio y QR conservados, transiciones selectivas verificadas y resultado de notificación distinguido del encolado. |
+
+### M7.1
+
+**Correo institucional · prioridad operativa alta H07 · A12.04 sigue pendiente P2.** La [decisión de arquitectura](adr/0001-correo-workspace.md) fija una función propia por aplicación y una transición propuesta antes del 15 de marzo de 2027, sujeta a Sistemas. No se modifican prioridades históricas. El 31 de marzo termina la administración de Extensions. La continuidad de ejecución obliga a impedir dos procesadores activos para el mismo aviso.
+
+- **Entrada anticipada.** Usar M0.1, la evidencia de la extensión, M1.1 y los contratos existentes. No exigir M4, M5 o M6 completos para diseñar el transporte. Antes de probar flujos con datos, exigir aislamiento equivalente a M1.3, revisión de permisos y privacidad de M2 y M3 y evaluación de dependencias y costes de M11.
+- **Alcance y complejidad.** Alta por la frontera entre transacción y aceptación externa. Afectaría Functions, plantillas, repositorio y contrato de las dos colecciones. Separar si procede PR de transporte simulado, PR de coordinación y pruebas y procedimiento operativo de corte. Sin servicio central ni credenciales compartidas.
+- **Salida.** Probar duplicados, excepciones históricas y fallos parciales, conciliar la cola, ensayar recuperación y obtener aceptación de Sistemas. La publicación de Functions, cambios de Workspace, envíos y retirada requieren permisos específicos. Mantener pendientes las pruebas físicas de M7 aunque el transporte se adelante.
 
 ## M8
 

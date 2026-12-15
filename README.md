@@ -39,6 +39,8 @@ reúne la matriz de cumplimiento, los recorridos y la evidencia de evaluación.
   Functions y la guía de conciliación para Sistemas.
 - [Validación base de M1](docs/validacion-base-m1.md) documenta el entorno,
   los resultados reproducidos y la propuesta de integración continua.
+- [Conciliación de Sistemas](docs/evidencia-operativa-m0.md#conciliación-operativa)
+  y [decisión de correo institucional](docs/adr/0001-correo-workspace.md).
 
 ### Especificación y diseño
 
