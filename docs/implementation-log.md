@@ -150,3 +150,51 @@ La rama `codex/m1-1-entorno-reproducible-validacion-base` parte del merge anteri
 - Controles de entrega sobre el diferencial completo, cinco Markdown, enlaces, indicadores, privacidad, integridad de manifiestos y bloqueos, plan y auditoría, `git diff --check` y variante preparada. Sin incidencias documentales. La recuperación se limita al diferencial Markdown y a descartar las copias temporales. No se incluyen artefactos generados.
 
 Al corte de redacción la documentación era local. Identificar el commit de alta de `docs/validacion-base-m1.md` y contrastar publicación, SHA y controles posteriores en el [PR de M1.1](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fm1-1-entorno-reproducible-validacion-base). Mantener el borrador para revisión de Sistemas. Sin integración de M1.1 ni despliegue.
+
+## IMP-2026-12-15-001
+
+**Cierre documental de M1.1 y consolidación de M0.2 y M0.3** · 15 de diciembre de 2026, 10:15, America/Cancun · Codex, proyecto Víctor TI.
+
+### Recibo posterior de IMP-2026-12-14-005
+
+Tras revisión favorable de Sistemas se convirtió en listo el [PR #5](https://github.com/victoryama-wq/credenciales-tup/pull/5). Se integró el SHA autorizado mediante merge commit sin bypass ni auto-merge. Sin conflictos, comentarios o revisiones pendientes, ni automatizaciones de despliegue identificadas en GitHub. Se conservó la rama. Cinco Markdown y 72 criterios verificados. Sin cambios a aplicación, configuración o dependencias.
+
+- Primer padre `53d326270d9d3cc24c264e403151d17df05a4ade` y segundo padre autorizado `bd95dbc17ea4488cdf34ee61241f858cd8d28ec0`.
+- [Merge en main](https://github.com/victoryama-wq/credenciales-tup/commit/0c1b96e27d47ac880733198738229f938d2eda62) `0c1b96e27d47ac880733198738229f938d2eda62`. Árbol `53534e04e51fe915321d36c6b0591409883563ac` idéntico al autorizado. [Recibo](https://github.com/victoryama-wq/credenciales-tup/pull/5#issuecomment-7739447158).
+- Sin CI visible. Cero ejecuciones, checks y estados publicados. El agregado pending sin estados no acredita aprobación. Los 94 casos corresponden a la validación local documentada. No se repitieron las suites para integrar documentación. M1 sigue abierto.
+
+### Consolidación para revisión de Sistemas
+
+Desde el merge verificado en local y remoto se abrió `codex/consolidacion-m0-2-m0-3`. Se documentan evidencias y decisiones con [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0). El alcance reúne en un solo PR la infraestructura y el diseño de correo.
+
+- [M0](evidencia-operativa-m0.md#conciliación-operativa) incorpora el contraste con los extractos y resúmenes aportados por Sistemas, los ocho riesgos operativos y escenarios de coste. Se conserva el inventario histórico. La [ficha](project-profile.md) identifica custodio y bases. La [matriz](matriz-seguimiento-mantenimiento.md) conserva resultados y prioridades de los 72 criterios. Se propone acreditar A08.03 al revisar la evidencia. A14.03 sigue pendiente.
+- El [plan](plan-mantenimiento-tecplayacar.md) recoge las dependencias y subdivisiones propuestas. El [ADR 0001](adr/0001-correo-workspace.md) registra una decisión duradera, sus alternativas, transición y recuperación. Referencia de Reservas en `8d7d7d2f90cda4c174bb14556e01990650844a1d`, solo lectura. Ninguna incorporación de software de terceros. [README](../README.md), [estado](../PROJECT_STATUS.md) y esta entrada completan la entrega.
+- Se cotejaron los nombres y metadatos de 15 funciones, las cuatro definiciones de índice y los textos normalizados de reglas aportados. No equivalen a comprobación criptográfica de producción. Se revisaron enlaces, referencias Git, fórmulas, indicadores, contenido sensible, diferencial completo, `git diff --check` y variante preparada. Auditoría inalterada y controles documentales sin incidencias al cierre.
+- Sin repetir validaciones funcionales, acceder a Firebase, Google Cloud o Workspace operativos, consultar mensajes, instalar o retirar extensiones, activar servicios ni desplegar. La recuperación de esta entrega se limita al diferencial Markdown. Las condiciones del ADR se aplicarán a una intervención posterior autorizada.
+
+Al redactar, los cambios eran locales. Identificar el commit que incorpora el ADR y contrastar SHA, push y controles en el [PR de consolidación](https://github.com/victoryama-wq/credenciales-tup/pulls?q=is%3Apr+head%3Acodex%2Fconsolidacion-m0-2-m0-3). Pendiente la revisión de Sistemas. Sin integración de esta entrega, inicio de M1.2 ni migración.
+
+## IMP-2026-12-15-002
+
+**Ajustes de Sistemas a M0.2 y M0.3** · 15 de diciembre de 2026, corte de evidencia a las 13:04, America/Cancun · Codex, proyecto Víctor TI.
+
+Continuación de [IMP-2026-12-15-001](#imp-2026-12-15-001) en el [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6), rama `codex/consolidacion-m0-2-m0-3`. Base `0c1b96e27d47ac880733198738229f938d2eda62` y [revisión anterior](https://github.com/victoryama-wq/credenciales-tup/commit/3221b08f6170b47eb009a6635a433ce606af6a30) `3221b08f6170b47eb009a6635a433ce606af6a30` comprobadas en Git y GitHub. Borrador sin comentarios, revisiones ni CI visibles al inicio. Referencia [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0).
+
+**Aceptación institucional.** En el encargo «Revisión de Sistemas del PR #6», apartado 2, la Coordinación de Sistemas confirmó su responsabilidad sobre los servicios documentados y aceptó A08.03 para inventario de infraestructura, ediciones aplicables, destinos y responsabilidad operativa. Es una instrucción del responsable en esta sesión. No se atribuye una aprobación formal de GitHub. Cotejadas la norma, la fila original, la ficha y la constancia, [Seguimiento](matriz-seguimiento-mantenimiento.md#m0) pasa solo A08.03 de B a C con prioridad P2 conservada. Sin cambio de producto ni despliegue necesario. Se excluyen protección efectiva, pruebas de autorización, restauración, identidad desplegada, facturación y conformidad funcional completa. A14.03 sigue P · P1.
+
+- La [evidencia de M0](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) identifica faltantes por servicio, escenarios A–F, supuestos y cuota de Firestore pendiente de conciliación. H01 a H08 siguen abiertos.
+- El [ADR 0001](adr/0001-correo-workspace.md) recoge la evaluación de `tecplayacar-mail-core`, alternativa independiente y objetivo interno anterior al 15-03-2027. El [plan](plan-mantenimiento-tecplayacar.md#indicadores-reproducibles) y el [estado](../PROJECT_STATUS.md) distinguen cortes, M0.4 propuesto, M1.1 integrado, M1.2 recomendado y M7.1 anticipable. Esta entrada completa los seis Markdown ajustados.
+- Controles documentales del diferencial adicional y acumulado, enlaces, referencias, tablas, información sensible y `git diff --check` local y preparado. Auditoría intacta. Se recalcularon 72 IDs, 67 aplicables, 27 C, 19 B, 21 P y 5 N, con 24 C de 58 obligatorios aplicables. Se verificaron tarifas, cálculos y disposiciones de Extensions con las fuentes enlazadas. Sin incidencias documentales al cierre.
+- Sin pruebas funcionales por el alcance documental, acceso operativo, verificación de factura, cambios de servicios, biblioteca ni migración. Para corregir, conservar esta entrada y rectificar por ID o revertir únicamente el diferencial adicional mediante revisión. El PR registra el nuevo commit, push y controles posteriores al corte. Queda en borrador para Sistemas, sin integración ni inicio de M1.2.
+
+## IMP-2026-12-15-003
+
+**Revisión final de M0.2 y M0.3** · 15 de diciembre de 2026, corte de las 16:03, America/Cancun · Codex, proyecto Víctor TI.
+
+Continuación de [IMP-2026-12-15-002](#imp-2026-12-15-002) en el [PR #6](https://github.com/victoryama-wq/credenciales-tup/pull/6), rama `codex/consolidacion-m0-2-m0-3`. Base `0c1b96e27d47ac880733198738229f938d2eda62` y [SHA revisado](https://github.com/victoryama-wq/credenciales-tup/commit/46dadf667702acca09d89af1cfc916eecddaad53) `46dadf667702acca09d89af1cfc916eecddaad53` cotejados con GitHub. Se mantiene [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0).
+
+En el encargo de revisión final, Sistemas confirmó el alcance documental de A08.03, A14.03 pendiente P1, los indicadores vigentes, los escenarios económicos preliminares, la evaluación de la biblioteca y el objetivo de transición antes del 15-03-2027. Esta confirmación no autoriza integración, gastos ni ejecución operativa.
+
+- Se complementó el [ADR 0001](adr/0001-correo-workspace.md#biblioteca-institucional-en-evaluación) con la candidatura de Credenciales a piloto, contrato entre aplicaciones, separación de identidades y contexto futuro del Ecosistema Digital Tecplayacar. Se conserva la alternativa local para M7.1. Solo se ajustaron el ADR, el [estado vigente](../PROJECT_STATUS.md) y esta bitácora.
+- Se contrastaron los nueve documentos de continuidad y arquitectura, el diferencial y los enlaces, las referencias, el contenido sensible y `git diff --check` local y preparado. Auditoría, matriz y plan sin cambios respecto de la revisión anterior. Se mantienen 72 criterios, 27 C, 19 B, 21 P y 5 N. Sin acreditaciones nuevas.
+- Sin ejecución de pruebas funcionales por tratarse de documentación. Sin CI observada al inicio. No se implementaron M1.2, la biblioteca ni el portal. No hubo acceso operativo, envíos o despliegue. Para rectificar, citar este ID y revisar solo el ajuste documental. Consultar el PR para el commit adicional, push y controles posteriores. Pendientes la revisión del complemento y autorizaciones separadas de integración e inicio de M1.2.
