@@ -250,3 +250,9 @@ La Coordinación de Sistemas aceptó el corte M0.5 y los ocho IDs A18. El [recib
 | Registro | ID | Antes | Ahora | Prioridad | Evidencia y decisión |
 | --- | --- | --- | --- | --- | --- |
 | IMP-2026-12-16-002 | A15.03 | N | P | P2 | [Workflow](../.github/workflows/ci.yml) incorporado. Revisar los permisos y acciones efectivos en la ejecución del PR |
+| IMP-2026-12-16-003 | A15.01 | B | C | P2 | [Fallo y recuperación en PR](validacion-ci.md#evidencia-de-ejecuciones). El flujo rechazó el cambio inválido y aprobó la corrección. Falta observar push tras integración. Sin garantía de bloqueo de merge por protección |
+| IMP-2026-12-16-003 | A15.02 | C | C | P3 | [Recibo del PR #7](https://github.com/victoryama-wq/credenciales-tup/pull/7#issuecomment-7780332071). Autorización, contenido, padres y árbol verificados. M1.6 continúa pendiente |
+| IMP-2026-12-16-003 | A15.03 | P | C | P2 | [Permisos y versiones](validacion-ci.md#contrato) contrastados con descargas, permisos efectivos y ejecución en PR. Repetir ante cambios de acciones |
+| IMP-2026-12-16-003 | A01.04 | P | P | P2 | [Dependencias](validacion-ci.md#aislamiento-y-límites) instaladas y compiladas. Persiste el límite de soporte de typescript-eslint. Revisión de M11 |
+| IMP-2026-12-16-003 | A14.01 | C | C | P3 | Se conservan los [destinos declarados](project-profile.md#entornos-y-controles-disponibles) sin cambios de configuración. No acredita conexiones de integración |
+| IMP-2026-12-16-003 | A14.02 | P | P | P1 | [Aislamiento de unitarias](validacion-ci.md#evidencia-de-ejecuciones) comprobado. Pendientes bloqueo previo por destino de SDK, bucket e integración en emuladores de M1.3 |

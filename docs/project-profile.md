@@ -63,7 +63,7 @@ La raíz declara npm 11.11.0. Functions fija Node 24. No se encontró una fijaci
 | Web | `npm test -- --watch=false` y `npm run build`. Hay 12 archivos de pruebas Angular. Presupuestos iniciales de aviso y error de 750 kB y 1.5 MB. Por estilo de componente, 4 kB y 8 kB. |
 | Functions | `npm --prefix functions test` compila y usa el ejecutor de Node sobre [cinco archivos](../functions/test). También existen `npm --prefix functions run lint` y `npm --prefix functions run build`. |
 
-Los comandos describen capacidades. Consulta el [estado vigente](../PROJECT_STATUS.md) para la última base, validación, CI y siguiente acción, la [bitácora](implementation-log.md) para resultados por entrega y el [README](../README.md) para los documentos funcionales e históricos. Las [instrucciones de raíz](../AGENTS.md) abarcan el repositorio. No se encontraron instrucciones por carpeta en la base examinada.
+La [guía de M1.2](validacion-ci.md) detalla ejecución en Ubuntu 24.04, herramientas fijadas, aislamiento, cachés y límites de las comprobaciones. No hay despliegue en el workflow. Los comandos describen capacidades. Consulta el [estado vigente](../PROJECT_STATUS.md) para la última base, validación, CI y siguiente acción, la [bitácora](implementation-log.md) para resultados por entrega y el [README](../README.md) para los documentos funcionales e históricos. Las [instrucciones de raíz](../AGENTS.md) abarcan el repositorio. No se encontraron instrucciones por carpeta en la base examinada.
 
 ## Identidad y cobertura visual
 

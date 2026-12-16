@@ -52,3 +52,20 @@ class DocumentsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Aplicables"):
             doc.check_totals("| Indicador | Auditoría |\n| --- | --- |\n| Aplicables | 1 / 1 |",
                              [self.base])
+
+    def test_anchor_inside_code_is_not_a_target(self):
+        text = "```bash\n# falsa\n```\n[Ir](#falsa)"
+        with self.assertRaisesRegex(ValueError, "a.md:4: ancla inexistente"):
+            doc.validate_links({"a.md": text}, {"a.md"})
+
+    def test_continuity_requires_pin_and_latest_entry(self):
+        link = f"https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/{doc.STANDARD}"
+        docs = dict.fromkeys(doc.REQUIRED, f"[Tecplayacar Webapp Standards 0.3.0]({link})")
+        docs[doc.STATUS] = (f"[Tecplayacar 0.3.0]({link}) "
+                            f"[{self.entry}](docs/implementation-log.md#{self.entry.lower()})")
+        docs[doc.LOG] += "\n## " + self.entry
+        self.assertEqual(doc.continuity(docs), [self.entry])
+        for key, value in [("AGENTS.md", doc.STANDARD), (doc.LOG, docs[doc.LOG] + "\n" + docs[doc.LOG]),
+                           (doc.STATUS, docs[doc.STATUS].split(" [IMP")[0])]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                doc.continuity({**docs, key: value})

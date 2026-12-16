@@ -30,6 +30,12 @@ def fields(line):
     return [v.strip() for v in line.strip().strip("|").split("|")]
 
 
+def prose(text):
+    # Conservar los números de línea. Los ejemplos cercados no definen anclas.
+    return re.sub(r"^```.*?^```[ \t]*$", lambda m: "\n" * m[0].count("\n"),
+                  text, flags=re.M | re.S)
+
+
 def anchors(text):
     result = set()
     for title in re.findall(r"^#{1,6} (.*)$", text, re.M):
@@ -44,12 +50,12 @@ def anchors(text):
 
 
 def validate_links(docs, tracked):
-    targets = {name: anchors(text) for name, text in docs.items()}
+    targets = {name: anchors(prose(text)) for name, text in docs.items()}
     directories = {str(d) for f in tracked for d in Path(f).parents}
     count = 0
     for name, text in docs.items():
         # Enlaces Markdown en línea, incluidas imágenes. No abrir URLs externas.
-        content = re.sub(r"^```.*?^```[ \t]*$", lambda m: "\n" * m[0].count("\n"), text, flags=re.M | re.S)
+        content = prose(text)
         for match in re.finditer(r"\[[^\]\n]*\]\(([^)\n]*)\)", content):
             link = urlsplit(match[1].strip())
             if link.scheme in ("https", "http", "mailto") or link.netloc:
@@ -181,14 +187,25 @@ def check_totals(plan, snapshots):
         require(f"| {priority} | {b} | {p} |" in plan, f"Prioridad {priority}")
 
 
+def continuity(docs):
+    for name in REQUIRED:
+        require(name in docs and STANDARD in docs[name], f"{name}: falta documento o SHA normativo")
+    link = f"https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/{STANDARD}"
+    for name in ("README.md", "AGENTS.md", STATUS, "docs/project-profile.md"):
+        label = "Tecplayacar" if name == STATUS else "Tecplayacar Webapp Standards"
+        require(f"[{label} 0.3.0]({link})" in docs[name], f"Referencia activa incorrecta: {name}")
+    log_ids = re.findall(r"^## (IMP-.*)$", docs[LOG], re.M)
+    require(log_ids and all(re.fullmatch(ENTRY, item) for item in log_ids)
+            and len(set(log_ids)) == len(log_ids), "Identificadores IMP repetidos o inválidos")
+    require(f"[{log_ids[-1]}](docs/implementation-log.md#{log_ids[-1].lower()})" in docs[STATUS],
+            "Estado sin enlace al último IMP")
+    return log_ids
+
+
 def validate():
     files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
     docs = {f: Path(f).read_text(encoding="utf-8") for f in sorted(files) if f.endswith(".md")}
-    for name in REQUIRED:
-        require(name in docs and STANDARD in docs[name], f"{name}: falta documento o SHA normativo")
-    log_ids = re.findall(rf"^## ({ENTRY})$", docs[LOG], re.M)
-    require(log_ids and len(set(log_ids)) == len(log_ids), "Identificadores IMP repetidos o ausentes")
-    require(log_ids[-1] in docs[STATUS], "Estado sin referencia al último IMP")
+    log_ids = continuity(docs)
     print("Enlaces locales comprobados:", validate_links(docs, files))
     matrix = docs[MATRIX]
     require(matrix.count(LEDGER) == 1, "Falta seguimiento único")
