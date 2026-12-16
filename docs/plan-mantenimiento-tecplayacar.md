@@ -16,12 +16,12 @@ La aplicación se considera concluida y en mantenimiento según su responsable. 
 
 ## Secuencia
 
-La tabla muestra la precedencia y los resultados vigentes de la matriz. El [corte histórico](#indicadores-reproducibles) se conserva por separado. Cada fila identifica los paquetes cuyos productos son necesarios. Una relación en la matriz solo atribuye colaboración. Los números de paquete conservan la propuesta original. La prioridad ordena la atención del paquete y no recalifica sus criterios.
+M1.2 incorpora [Actions](validacion-ci.md). A15.03 pasa a aplicable en el [seguimiento posterior](matriz-seguimiento-mantenimiento.md#seguimiento-posterior-a-m05). La tabla muestra la precedencia y los resultados vigentes de la matriz. El [corte histórico](#indicadores-reproducibles) se conserva por separado. Cada fila identifica los paquetes cuyos productos son necesarios. Una relación en la matriz solo atribuye colaboración. Los números de paquete conservan la propuesta original. La prioridad ordena la atención del paquete y no recalifica sus criterios.
 
 | Paquete | Prioridad | Requiere | IDs | Aplic. | C | B | P | N |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [M0](#m0) · Evidencia y versión operativa | P1 | — | 2 | 2 | 1 | 0 | 1 | 0 |
-| [M1](#m1) · Entorno, pruebas, CI y protección de main | P1 | M0 | 10 | 8 | 2 | 4 | 2 | 2 |
+| [M1](#m1) · Entorno, pruebas, CI y protección de main | P1 | M0 | 10 | 9 | 2 | 4 | 3 | 1 |
 | [M2](#m2) · Autorización, sesiones y permisos | P1 | M1 | 7 | 6 | 3 | 1 | 2 | 1 |
 | [M3](#m3) · Datos personales, QR, auditoría y exportaciones | P1 | M2 | 5 | 4 | 1 | 1 | 2 | 1 |
 | [M4](#m4) · Saeko, históricos y recuperación | P1 | M3 | 3 | 3 | 0 | 2 | 1 | 0 |
@@ -33,7 +33,7 @@ La tabla muestra la precedencia y los resultados vigentes de la matriz. El [cort
 | [M10](#m10) · Arquitectura y mantenibilidad | P2 | M7, M9 | 3 | 3 | 2 | 1 | 0 | 0 |
 | [M11](#m11) · Dependencias, licencias y liberaciones | P2 | M1 | 4 | 4 | 1 | 1 | 2 | 0 |
 | [M12](#m12) · Regresión, auditoría final y continuidad | P2 | M10, M11 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Total | — | — | 80 | 75 | 25 | 21 | 29 | 5 |
+| Total | — | — | 80 | 76 | 25 | 21 | 30 | 4 |
 
 1. **Establecer la referencia.** M0 entrega un inventario de lo comprobable y lo desconocido. Con este inventario, M1 puede preparar validaciones aisladas aunque falte un recibo operativo. Una laguna de versión o recuperación bloquea la intervención en el servicio afectado.
 2. **Crear condiciones para cambios seguros.** A partir de las comprobaciones reproducibles de M1, priorizar M2 y después M3. M2 aporta la tabla de permisos y la evidencia de sesión que necesita M3 para delimitar campos y descargas. M11 puede empezar en paralelo para disponer de trazabilidad antes de cualquier liberación. M8 también puede avanzar sobre las rutas actuales.
@@ -52,9 +52,9 @@ A08.03 se acreditó en el corte anterior. El diferencial incorpora dos B y seis 
 | --- | ---: | ---: |
 | P0 | 0 | 0 |
 | P1 | 5 | 7 |
-| P2 | 14 | 18 |
+| P2 | 14 | 19 |
 | P3 | 2 | 4 |
-| Total | 21 | 29 |
+| Total | 21 | 30 |
 
 ### Doce asuntos P1
 
@@ -116,19 +116,19 @@ Una comprobación favorable sin cambio de producto puede pasar de planificada a 
 
 Contar cada ID de la [matriz](matriz-seguimiento-mantenimiento.md) una sola vez. Para el corte histórico usar la columna original. Para el segundo corte aplicar la aceptación de A08.03. Para el vigente aplicar después los cambios de A05.02 y A05.04 y sumar A18. En adelante usar el último resultado sustentado por ID de esa versión. Excluir N de los aplicables. Evaluados = C + B. Redondear a un decimal al final. Con denominador cero informar «sin base».
 
-| Indicador | Auditoría de Fase 2 | Seguimiento del 15-12-2026 | 0.3.0 · 16-12-2026 |
-| --- | ---: | ---: | ---: |
-| Total / aplicables | 72 / 67 | 72 / 67 | 80 / 75 |
-| C / B / P / N | 26 / 20 / 21 / 5 | 27 / 19 / 21 / 5 | 25 / 21 / 29 / 5 |
-| DEBE · C / B / P / N | 23 / 16 / 19 / 3 | 24 / 15 / 19 / 3 | 23 / 17 / 26 / 3 |
-| Cobertura de evaluación | 46 / 67 = 68,7 % | 46 / 67 = 68,7 % | 46 / 75 = 61,3 % |
-| Cumplimiento acreditado | 26 / 67 = 38,8 % | 27 / 67 = 40,3 % | 25 / 75 = 33,3 % |
-| Cumplimiento entre evaluados | 26 / 46 = 56,5 % | 27 / 46 = 58,7 % | 25 / 46 = 54,3 % |
-| Cumplimiento obligatorio | 23 / 58 = 39,7 % | 24 / 58 = 41,4 % | 23 / 66 = 34,8 % |
-| Brechas por prioridad P0 / P1 / P2 / P3 | 0 / 5 / 13 / 2 | 0 / 5 / 12 / 2 | 0 / 5 / 14 / 2 |
-| Pendientes por prioridad P0 / P1 / P2 / P3 | 0 / 7 / 12 / 2 | 0 / 7 / 12 / 2 | 0 / 7 / 18 / 4 |
-| Cierres nuevos con evidencia desde el inicio del plan | 0 | 1 · A08.03 | 1 · A08.03 |
-| Excepciones documentadas / regresiones registradas | 0 / 0 | 0 / 0 | 0 / 0 |
+| Indicador | Auditoría de Fase 2 | Seguimiento del 15-12-2026 | 0.3.0 · 16-12-2026 | Vigente · M1.2 |
+| --- | ---: | ---: | ---: | ---: |
+| Total / aplicables | 72 / 67 | 72 / 67 | 80 / 75 | 80 / 76 |
+| C / B / P / N | 26 / 20 / 21 / 5 | 27 / 19 / 21 / 5 | 25 / 21 / 29 / 5 | 25 / 21 / 30 / 4 |
+| DEBE · C / B / P / N | 23 / 16 / 19 / 3 | 24 / 15 / 19 / 3 | 23 / 17 / 26 / 3 | 23 / 17 / 27 / 2 |
+| Cobertura de evaluación | 46 / 67 = 68,7 % | 46 / 67 = 68,7 % | 46 / 75 = 61,3 % | 46 / 76 = 60,5 % |
+| Cumplimiento acreditado | 26 / 67 = 38,8 % | 27 / 67 = 40,3 % | 25 / 75 = 33,3 % | 25 / 76 = 32,9 % |
+| Cumplimiento entre evaluados | 26 / 46 = 56,5 % | 27 / 46 = 58,7 % | 25 / 46 = 54,3 % | 25 / 46 = 54,3 % |
+| Cumplimiento obligatorio | 23 / 58 = 39,7 % | 24 / 58 = 41,4 % | 23 / 66 = 34,8 % | 23 / 67 = 34,3 % |
+| Brechas por prioridad P0 / P1 / P2 / P3 | 0 / 5 / 13 / 2 | 0 / 5 / 12 / 2 | 0 / 5 / 14 / 2 | 0 / 5 / 14 / 2 |
+| Pendientes por prioridad P0 / P1 / P2 / P3 | 0 / 7 / 12 / 2 | 0 / 7 / 12 / 2 | 0 / 7 / 18 / 4 | 0 / 7 / 19 / 4 |
+| Cierres nuevos con evidencia desde el inicio del plan | 0 | 1 · A08.03 | 1 · A08.03 | 1 · A08.03 |
+| Excepciones documentadas / regresiones registradas | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 La [aceptación de Sistemas](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) cambia B a C en M0. En 0.2.0 la cobertura permaneció igual porque A08.03 ya estaba evaluado. En 0.3.0 los evaluados siguen siendo 46 al incorporar dos brechas documentales y reabrir dos comprobaciones. Cambian alcance y evidencia exigida. El descenso porcentual no prueba deterioro funcional. Conservar los 26 cumplimientos de origen y explicar cualquier cambio futuro de aplicabilidad frente a los 67 originales.
 
@@ -138,9 +138,9 @@ Son propuestas de gestión de Credenciales TUP para evaluación de Sistemas. No 
 
 | Meta | Viabilidad y decisión de cierre |
 | --- | --- |
-| Cobertura 100 % | Requiere resolver los 29 P como C o B si se mantiene el alcance. Depende de pruebas físicas, aislamiento y constancias operativas. Comprobar un criterio y encontrar una brecha aumenta la cobertura, sin aumentar los cumplimientos. |
-| Cumplimiento global de al menos 90 % | Con 75 aplicables se necesitan 68 C (90,7 %). Faltan 43 acreditaciones netas conservando los 25 C. Incluso con los 29 P favorables habría que resolver 14 de las 21 B. |
-| Obligatorios cubiertos o exceptuados | De 66 DEBE aplicables hay 23 C, 17 B y 26 P. Resolver los 43 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
+| Cobertura 100 % | Requiere resolver los 30 P como C o B si se mantiene el alcance. Depende de pruebas físicas, aislamiento y constancias operativas. Comprobar un criterio y encontrar una brecha aumenta la cobertura, sin aumentar los cumplimientos. |
+| Cumplimiento global de al menos 90 % | Con 76 aplicables se necesitan 69 C (90,8 %). Faltan 44 acreditaciones netas. Aun acreditando los 30 P quedan 14 brechas que resolver. |
+| Obligatorios cubiertos o exceptuados | De 67 DEBE aplicables hay 23 C, 17 B y 27 P. Resolver los 44 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
 | Cero B de P0 o P1 y cero P de P1 | Partir de cinco B y siete P de prioridad alta. Resolver también cualquier brecha alta descubierta al verificar los pendientes. La mera aceptación de riesgo no satisface la meta de cero brechas. |
 | CI operativa | Viable cuando estén disponibles las dependencias exactas y los ejecutores. Evidenciar éxito, fallo controlado y recuperación sobre SHA identificable sin despliegue. |
 | Protección de main | Condicionada a permisos, colaboradores disponibles y estabilidad de verificaciones. Confirmar configuración efectiva y rechazo de una propuesta no conforme en un escenario autorizado y seguro, sin alterar main para probar. |
@@ -228,11 +228,13 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 | M1.6 · Protección de main | A15.01, A15.02 y A15.03 | Tras estabilizar los controles que se decida exigir. Revisar permisos, bloqueo, recuperación y autorización administrativa por separado |
 | M1.7 · Auditoría visual, experiencia de usuario y rendimiento percibido | A18.03 y evidencia transversal de A02, A03, A05, A07 y A18 | [Solo planificación](#m17). Diagnóstico con autorización, aislamiento y revisión conjunta. Los cambios se asignan por separado |
 
-M1 sigue abierto con M1.1 integrado. La siguiente intervención técnica recomendada es M1.2, CI sin despliegues, previa autorización. M1.2 y siguientes no están iniciados. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
+M1 sigue abierto con M1.1 integrado. M1.2 está en validación. M1.3 a M1.7 conservan su planificación sin ejecución. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
 
 **Observaciones para revisión.** M11 evaluará la combinación del parser de ESLint 5.62.0 con TypeScript 6.0.3 fuera del rango admitido. M1.2 debe contemplar la dependencia de Arvo durante la compilación. M9 y M11 evaluarán alojamiento local con licencia, procedencia y comprobación visual. M5 medirá los 767,52 kB iniciales frente a 750 kB de aviso y el límite de error de 1,5 MB. Conservar los presupuestos. M1.3 no debe usar el bucket institucional en el ensayo.
 
 ### Propuesta para M1.2
+
+Sistemas autorizó la implementación de M1.2. Consultar [diseño efectivo y reproducción](validacion-ci.md). Se conservan abajo las propuestas para etapas posteriores. En este PR se ejecutan siempre los tres trabajos independientes, sin agregador ni protección. El fallo de uno mantiene la ejecución en fallo aunque pasen los demás. Aún no se ha verificado el disparador tras integrar en main.
 
 Conservar el diseño de CI de esta sección. En el primer PR técnico autorizado separar la validación documental de las dos cadenas de compilación. Para Markdown comprobar referencias fijadas y huellas verificables, enlaces y anclas, unicidad de IDs, cobertura del universo, fórmulas, continuidad y ausencia de datos sensibles. Distinguir enlace inaccesible de referencia inválida. No exigir acceso privado al estándar desde contribuciones externas. Comprobar en una copia de ensayo un enlace roto y un recuento erróneo, observar el fallo y la recuperación por SHA.
 

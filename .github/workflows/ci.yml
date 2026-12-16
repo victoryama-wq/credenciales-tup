@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  documents:
+    name: Validación documental
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verificar revisión y formato
+        run: |
+          git log -1 --format='%H %T %P'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --check HEAD^1 HEAD
+      - name: Probar validadores y comprobar seguimiento
+        run: |
+          python3 -I -m unittest discover -s scripts/ci -p 'test_*.py' -v
+          python3 -I scripts/ci/documents.py
+
+  angular:
+    name: Validación Angular
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        id: node
+        with:
+          node-version: '24.14.1'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Preparar aislamiento en el ejecutor
+        run: |
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+      - name: Validar cliente y compilar producción
+        env:
+          CACHE_HIT: ${{ steps.node.outputs.cache-hit }}
+        run: |
+          echo "Restauración exacta de caché npm = $CACHE_HIT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/ci/node.sh angular
+
+  functions:
+    name: Validación Cloud Functions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        id: node
+        with:
+          node-version: '24.14.1'
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Preparar aislamiento en el ejecutor
+        run: |
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+      - name: Validar backend, lint y pruebas
+        env:
+          CACHE_HIT: ${{ steps.node.outputs.cache-hit }}
+        run: |
+          echo "Restauración exacta de caché npm = $CACHE_HIT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/ci/node.sh functions

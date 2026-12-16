@@ -135,6 +135,10 @@ a los servicios y fechas que cada informe acredita.
 - En estudiantes muestra licenciatura, cuatrimestre y estatus académico del
   perfil vigente, conservando el nombre de la credencial y el mismo QR.
 
+## Integración continua
+
+[Guía de CI y reproducción local](docs/validacion-ci.md) para PR a `main`, incluidos borradores, y push a `main`. Los tres trabajos independientes validan documentación, Angular y Cloud Functions sin publicar la aplicación. Consultar [seguimiento posterior a M0.5](docs/matriz-seguimiento-mantenimiento.md#seguimiento-posterior-a-m05).
+
 ## Comandos utiles
 
 Para desarrollo local, consulta la [ficha de entornos y comandos](docs/project-profile.md)

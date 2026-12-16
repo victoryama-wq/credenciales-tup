@@ -242,3 +242,11 @@ El [rector](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/0
 | A18.08 | DEBE | P | P2 | M9 | [Indicadores](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/09899b0dbc43a5dd50133fd1cba11a28d8847bac/standards/data-visualization.md). Contrastar tarjetas y barras del panel con datos ficticios. Probar valor, unidad, periodo y corte aplicables, cero, pendiente y ausente, alternativa legible, consistencia con detalle y acceso sin puntero |
 
 Los tamaños sugeridos de dibujo, preferencias de familia, duración, distribución y densidad se evalúan en [M1.7](plan-mantenimiento-tecplayacar.md#m17) sin crear obligaciones estadísticas. Registrar evoluciones con fecha, resultado, prioridad, autoridad, evidencia y revisión. Conservar este corte y los [indicadores por versión](plan-mantenimiento-tecplayacar.md#indicadores-reproducibles).
+
+## Seguimiento posterior a M0.5
+
+La Coordinación de Sistemas aceptó el corte M0.5 y los ocho IDs A18. El [recibo del PR #7](https://github.com/victoryama-wq/credenciales-tup/pull/7#issuecomment-7780332071) conserva la revisión integrada. A partir de aquí añadir una fila por (registro, ID) al final en orden de aplicación. El último resultado de cada ID reemplaza solo el estado y la prioridad efectivos. Nivel y paquete se heredan. Un N exige justificación y prioridad —. El registro identifica fecha, revisión y responsable en la [bitácora](implementation-log.md). Los [indicadores](plan-mantenimiento-tecplayacar.md#indicadores-reproducibles) distinguen el corte aceptado del vigente.
+
+| Registro | ID | Antes | Ahora | Prioridad | Evidencia y decisión |
+| --- | --- | --- | --- | --- | --- |
+| IMP-2026-12-16-002 | A15.03 | N | P | P2 | [Workflow](../.github/workflows/ci.yml) incorporado. Revisar los permisos y acciones efectivos en la ejecución del PR |
