@@ -1,0 +1,16 @@
+services:
+  lab:
+    image: "${LAB_IMAGE:?}"
+    pull_policy: never
+    network_mode: none
+    user: "${LAB_USER:?}"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    volumes:
+      - "${LAB_DIR:?}/src:/work"
+      - "${LAB_DIR:?}/tools:/tools:ro"
+    working_dir: /work
+    entrypoint: ["/bin/bash", "scripts/lab/inside.sh"]

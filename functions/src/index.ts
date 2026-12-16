@@ -1,5 +1,6 @@
 import {randomUUID} from "crypto";
 import {initializeApp} from "firebase-admin/app";
+import {adminOptions} from "./firebase-target";
 import {getAuth} from "firebase-admin/auth";
 import {
   FieldValue,
@@ -18,9 +19,7 @@ import {
   shouldBlockIndividualPrintTransition,
 } from "./print-batch-policy";
 
-initializeApp({
-  storageBucket: "credencial-tup.firebasestorage.app",
-});
+initializeApp(adminOptions(process.env));
 setGlobalOptions({region: "us-central1"});
 
 type CredentialRequestStatus =

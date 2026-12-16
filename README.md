@@ -137,12 +137,11 @@ a los servicios y fechas que cada informe acredita.
 
 ## Integración continua
 
-[Guía de CI y reproducción local](docs/validacion-ci.md) para PR a `main`, incluidos borradores, y push a `main`. Los tres trabajos independientes validan documentación, Angular y Cloud Functions sin publicar la aplicación. Consultar [seguimiento posterior a M0.5](docs/matriz-seguimiento-mantenimiento.md#seguimiento-posterior-a-m05).
+[Guía de CI y reproducción local](docs/validacion-ci.md) para PR a `main`, incluidos borradores, y push a `main`. Los cuatro trabajos independientes validan documentación, Angular, Cloud Functions y Firebase Emulator Suite sin publicar la aplicación. Consultar [seguimiento posterior a M0.5](docs/matriz-seguimiento-mantenimiento.md#seguimiento-posterior-a-m05).
 
 ## Comandos utiles
 
-Para desarrollo local, consulta la [ficha de entornos y comandos](docs/project-profile.md)
-antes de iniciar los emuladores y ejecutar `npm start`.
+Para datos de prueba usa el [laboratorio M1.3](docs/validacion-emuladores.md) con Docker Compose o Bubblewrap. La [ficha de entornos](docs/project-profile.md) distingue los destinos. El arranque directo de Firebase en la raíz seleccionaría la configuración institucional.
 
 ```bash
 npm run build
@@ -150,7 +149,7 @@ npm test -- --watch=false
 npm --prefix functions test
 npm --prefix functions run lint
 npm --prefix functions run build
-firebase emulators:start
+bash scripts/lab/run.sh test
 ```
 
 ## Despliegue

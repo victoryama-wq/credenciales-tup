@@ -36,9 +36,11 @@ echo '::endgroup::'
 
 # CI usa Docker del ejecutor. La reproducción local sin daemon usa Bubblewrap.
 if [[ ${GITHUB_ACTIONS:-} == true || ${CI_DOCKER:-} == 1 ]]; then
-  # Imagen oficial node:24.14.1-bookworm-slim para linux/amd64.
-  image=node@sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008
-  docker pull "$image"
+  source "$tmp/src/scripts/ci/docker.sh"
+  source "$tmp/src/scripts/ci/image.sh"
+  select_docker "$tmp/docker"
+  pull_node
+  check_bind_mount "$tmp"
   sandbox() {
     local mode=$1
     shift
@@ -48,11 +50,11 @@ if [[ ${GITHUB_ACTIONS:-} == true || ${CI_DOCKER:-} == 1 ]]; then
     elif [[ "$mode" == fonts ]]; then
       opts=(--network bridge --dns 127.0.0.1 --add-host "fonts.googleapis.com:$address")
     fi
-    docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+    checked_docker run --rm --pull=never --user "$LAB_USER" --cap-drop ALL --security-opt no-new-privileges \
       --volume "$tmp/src:/work" --workdir "/work/$root" --env HOME=/tmp/home \
       --env CI=true --env NG_CLI_ANALYTICS=false --env npm_config_offline=true \
       --env npm_config_audit=false --env npm_config_fund=false --env npm_config_update_notifier=false \
-      "${opts[@]}" "$image" "$@"
+      "${opts[@]}" "$LAB_IMAGE" "$@"
   }
 else
   # Ubuntu x64. Montar solo Node, npm, sistema de lectura y entradas temporales.
