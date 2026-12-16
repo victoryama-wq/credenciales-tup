@@ -38,6 +38,7 @@ Sistemas revisará las capturas por módulo antes de autorizar cambios visuales.
   organiza los paquetes, dependencias y decisiones de Sistemas.
 - [Matriz de seguimiento](docs/matriz-seguimiento-mantenimiento.md) vincula
   cada criterio de la auditoría con su paquete y su validación de cierre.
+- [Matriz de autorización de M1.4](docs/matriz-autorizacion-m1-4.md) distingue roles, operaciones, controles y pruebas propuestas.
 - [Evidencia de M0](docs/evidencia-operativa-m0.md) reúne versiones, servicios,
   Functions y la guía de conciliación para Sistemas.
 - [Validación base de M1](docs/validacion-base-m1.md) documenta el entorno,

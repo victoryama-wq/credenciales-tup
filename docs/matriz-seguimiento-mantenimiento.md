@@ -260,3 +260,5 @@ La Coordinación de Sistemas aceptó el corte M0.5 y los ocho IDs A18. El [recib
 | IMP-2026-12-16-004 | A14.02 | P | C | P1 | [Dos ciclos aislados](validacion-emuladores.md#evidencia) con SDK cliente y Admin, rechazos previos a inicialización y sin ruta externa. Alcance del laboratorio de M1.3 |
 | IMP-2026-12-16-004 | A14.04 | N | N | — | [Sin canal de Hosting](validacion-emuladores.md#límites). Reevaluar antes de compartir cualquier vista previa |
 | IMP-2026-12-16-005 | A14.02 | C | C | P1 | [Contraste directo del selector y del arranque](validacion-emuladores.md#revisión-del-selector-y-del-arranque). Se subsana la falta de cobertura directa y se comprueba el rechazo independiente ante pérdida de señales. Solo laboratorio aislado |
+| IMP-2026-12-16-007 | A14.02 | C | C | P1 | [Integración y dos ciclos en main](validacion-ci.md#integración-de-m13). Solo laboratorio aislado de M1.3 |
+| IMP-2026-12-16-007 | A13.02 | B | B | P1 | [Inventario de permisos y pruebas propuestas](matriz-autorizacion-m1-4.md). Faltan decisión institucional y ejecución por actor, titular y operación en interfaz, reglas y servidor |

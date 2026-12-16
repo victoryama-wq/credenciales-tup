@@ -69,4 +69,19 @@ En los dos últimos ensayos el paquete inicial de producción fue de 767,57 kB, 
 
 El [push de main](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49896890975) disparó los tres trabajos. Pasó documentación. Angular y Functions se detuvieron en la descarga de Node por rechazo de autenticación o límite de intentos de Docker Hub. Persistió hasta el [intento 5](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49896890975/attempts/5). No llegaron a pruebas. El contraste local de las 105 sobre ese mismo merge pasó. Mantener separadas ambas evidencias.
 
-En M1.3 los tres consumidores de Docker usan [configuración efímera de descarga](../scripts/ci/image.sh) sin sesión del ejecutor. Si falla el origen, el único segundo origen es `mirror.gcr.io/library/node` con idéntico digest, contrastado en ambos registros. Si falla también, se detiene el trabajo. El [primer ensayo del PR #9](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49899156466) pasó por la vía primaria. El cambio solo surtirá efecto en main en una futura integración autorizada.
+En M1.3 los tres consumidores de Docker usan [configuración efímera de descarga](../scripts/ci/image.sh) sin sesión del ejecutor. Si falla el origen, el único segundo origen es `mirror.gcr.io/library/node` con idéntico digest, contrastado en ambos registros. Si falla también, se detiene el trabajo. El [primer ensayo del PR #9](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49899156466) pasó por la vía primaria. La comprobación posterior se detalla a continuación.
+
+## Integración de M1.3
+
+[Recibo #9](https://github.com/victoryama-wq/credenciales-tup/pull/9#issuecomment-7787054844) · 16-12-2026. La [CI del PR](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49911202794) validó la combinación temporal `b92a11d147bb431459d8c5633ee72ae328505360`. El merge `f535dbc465d3db0a7f45e4fbcf993b5654c40873` tiene por padres `867ec93e39d5b2d04e37838c05a6244aecf15d2b` y `509aa19f462bd7398e13245891e1f033fcb57ba2`. Árbol idéntico al de la rama autorizada y al de la prueba previa, `912178ed7185f69cf66268ae25d177945934c891`. Rama original conservada.
+
+El [push en main](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49914271643) validó directamente el merge al primer intento, sin despliegues. **Recuperada la CI de main y cerrado M1.3.** La incidencia del push anterior permanece en el historial.
+
+| Trabajo | Resultado | Tiempo |
+| --- | --- | ---: |
+| [Documentación](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49914271643/job/153835595459) | 11 pruebas, 518 enlaces y seguimiento coherente | 5 s |
+| [Angular](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49914271643/job/153835594793) | 59 pruebas y build. Aviso de 767,57 kB frente a 750 kB. Se conserva la dependencia externa de Arvo | 68 s |
+| [Functions](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49914271643/job/153835595496) | Compilación, lint y 61 pruebas. Sigue el aviso de soporte de TypeScript 6.0.3 con typescript-eslint 5.62.0 en M11 | 48 s |
+| [Emuladores](https://github.com/victoryama-wq/credenciales-tup/actions/runs/49914271643/job/153835595289) | Dos ciclos con Auth, Firestore, Storage, Functions y correo ficticio. Rechazos antes de inicializar, solo loopback, cierre y limpieza | 113 s |
+
+234 segundos de trabajo acumulados, sin inferir facturación. Angular y Functions sin coincidencia exacta de caché npm. Los tres consumidores de Docker convencional descargaron desde Docker Hub `node@sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008` y comprobaron escritura y limpieza. No se necesitó el espejo. Diferenciar este resultado de la [prueba local Rootless](validacion-emuladores.md#docker-y-disponibilidad). La recuperación observada no garantiza disponibilidad futura del registro.

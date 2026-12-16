@@ -144,7 +144,7 @@ Son propuestas de gestión de Credenciales TUP para evaluación de Sistemas. No 
 | Cumplimiento global de al menos 90 % | Con 76 aplicables se necesitan 69 C (90,8 %). Faltan 41 acreditaciones netas. Aun acreditando los 28 P quedan 13 brechas que resolver. |
 | Obligatorios cubiertos o exceptuados | De 67 DEBE aplicables hay 26 C, 16 B y 25 P. Resolver los 41 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
 | Cero B de P0 o P1 y cero P de P1 | Partir de cinco B y seis P de prioridad alta. Resolver también cualquier brecha alta descubierta al verificar los pendientes. La mera aceptación de riesgo no satisface la meta de cero brechas. |
-| CI operativa | Evidencia favorable en PR por SHA, fallo controlado y recuperación. Falta verificar el push posterior a una integración autorizada. |
+| CI operativa | Evidencia favorable en PR por SHA, fallo controlado y recuperación. [Push recuperado con M1.3](validacion-ci.md#integración-de-m13). |
 | Protección de main | Condicionada a permisos, colaboradores disponibles y estabilidad de verificaciones. Confirmar configuración efectiva y rechazo de una propuesta no conforme en un escenario autorizado y seguro, sin alterar main para probar. |
 | Versión operativa identificada | Vincular los servicios activos a evidencia de M0. Cuando no haya trazabilidad histórica suficiente, declarar el servicio desconocido hasta recuperar la relación o identificar una liberación posterior autorizada. |
 
@@ -223,14 +223,14 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 | Actividad | Criterios relacionados | Dependencia y salida |
 | --- | --- | --- |
 | M1.1 · Entorno reproducible | A01.04, A14.01, A14.02 y A15.01 | Integrado por [PR #5](https://github.com/victoryama-wq/credenciales-tup/pull/5). [94 pruebas locales](validacion-base-m1.md#resultados) y dos compilaciones reproducibles. Sin ejecución CI |
-| M1.2 · CI sin despliegue | A15.01 y A15.03 | [PR #8 integrado](validacion-ci.md#integración-de-m12). Sistemas aceptó los resultados del PR. Distinguir la incidencia del push |
-| M1.3 · Aislamiento y Emulator Suite | A14.01, A14.02 y A14.04 | [PR #9](https://github.com/victoryama-wq/credenciales-tup/pull/9) en borrador. [Laboratorio](validacion-emuladores.md) reproducible con proyecto ficticio, cliente y Admin SDK, controles negativos y limpieza. Pendiente de revisión |
-| M1.4 · Autorización e integración | A13.02 y A14.02 | Tras M1.3, casos permitidos y denegados por rol y titular, reglas, sesión y funciones con datos ficticios |
+| M1.2 · CI sin despliegue | A15.01 y A15.03 | [PR #8 integrado](validacion-ci.md#integración-de-m12). Sistemas aceptó los resultados del PR. El fallo de descarga en main se resolvió en el push de M1.3 |
+| M1.3 · Aislamiento y Emulator Suite | A14.01, A14.02 y A14.04 | [Integrado y cerrado](validacion-ci.md#integración-de-m13). [Laboratorio](validacion-emuladores.md) reproducible con proyecto ficticio, cliente y Admin SDK, controles negativos y limpieza |
+| M1.4 · Autorización e integración | A13.02 y A14.02 | [Matriz por operación](matriz-autorizacion-m1-4.md) y [estimación](matriz-autorizacion-m1-4.md#propuesta-de-pruebas) en revisión. Resolver Q1–Q9 antes de autorizar las pruebas. A13.02 sigue B |
 | M1.5 · Playwright | A13.03 y A14.04 si aplica | Tras aislamiento y datos de prueba de M1.4, recorridos críticos, efectos comprobables y trazas saneadas. Sin canal público obligatorio |
 | M1.6 · Protección de main | A15.01, A15.02 y A15.03 | Tras estabilizar los controles que se decida exigir. Revisar permisos, bloqueo, recuperación y autorización administrativa por separado |
 | M1.7 · Auditoría visual, experiencia de usuario y rendimiento percibido | A18.03 y evidencia transversal de A02, A03, A05, A07 y A18 | [Solo planificación](#m17). Diagnóstico con autorización, aislamiento y revisión conjunta. Los cambios se asignan por separado |
 
-M1 sigue abierto con M1.1 y M1.2 integrados. M1.3 está en revisión. M1.4 a M1.7 conservan su planificación sin ejecución. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
+M1 sigue abierto con M1.1 a M1.3 integrados. M1.4 solo en preparación documental. M1.5 a M1.7 siguen sin iniciar. Las futuras pruebas de M1.4 reutilizarán el aislamiento de M1.3. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
 
 **Observaciones para revisión.** M11 evaluará la combinación del parser de ESLint 5.62.0 con TypeScript 6.0.3 fuera del rango admitido. M1.2 limita la resolución de Arvo durante la compilación. La medición en CI fue de 767,57 kB. M9 y M11 evaluarán alojamiento local con licencia, procedencia y comprobación visual. M5 medirá los 767,52 kB iniciales frente a 750 kB de aviso y el límite de error de 1,5 MB. Conservar los presupuestos. M1.3 no debe usar el bucket institucional en el ensayo.
 
