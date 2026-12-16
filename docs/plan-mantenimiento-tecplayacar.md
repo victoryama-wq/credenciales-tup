@@ -2,15 +2,17 @@
 
 **Fase 3 · Plan integrado el 14 de diciembre de 2026 · IMP-2026-12-14-003**
 
-**Ajustes de Fase 4 para revisión · 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)** · [Revisión de Sistemas](implementation-log.md#imp-2026-12-15-002) · [M0.2 y M0.3](evidencia-operativa-m0.md#conciliación-operativa) · [Desglose de M1](#subdivisiones-de-m1) · [M7.1](#m71)
+**Ajustes de Fase 4 integrados por el PR #6 · 15 de diciembre de 2026 · [IMP-2026-12-15-001](implementation-log.md#imp-2026-12-15-001)** · [Revisión de Sistemas](implementation-log.md#imp-2026-12-15-002) · [M0.2 y M0.3](evidencia-operativa-m0.md#conciliación-operativa) · [Desglose de M1](#subdivisiones-de-m1) · [M7.1](#m71)
 
-[Secuencia](#secuencia) · [Prioridades](#prioridades) · [Decisiones](#decisiones) · [Seguimiento](#seguimiento) · [Metas](#metas) · [Paquetes](#paquetes) · [Matriz de 72 criterios](matriz-seguimiento-mantenimiento.md)
+[Secuencia](#secuencia) · [Prioridades](#prioridades) · [Decisiones](#decisiones) · [Seguimiento](#seguimiento) · [Metas](#metas) · [Paquetes](#paquetes) · [M1.7](#m17) · [Matriz de seguimiento](matriz-seguimiento-mantenimiento.md)
 
 ## Decisión de entrada
 
 El inventario de M0 permitió validar M1.1 en aislamiento. La versión activa por servicio y la recuperación siguen condicionando cambios operativos. Los 13 paquetes, sus IDs y la línea base histórica se conservan. Las subdivisiones organizan el trabajo sin sumar criterios ni imponer un PR por apartado. Solo se inicia una intervención con autorización para su alcance.
 
-La aplicación se considera concluida y en mantenimiento según su responsable. Se conserva la versión declarada 1.1.0. La base del plan es el [merge de la auditoría](https://github.com/victoryama-wq/credenciales-tup/commit/40070de115cb13e72d4e80dc2de2277ead8969ec) en `40070de115cb13e72d4e80dc2de2277ead8969ec`. La [auditoría de Fase 2](auditoria-estandar-tecplayacar-0.2.0.md) sigue evaluando su propia base funcional y documental. Su texto e indicadores permanecen intactos. Referencia institucional de [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0), commit `aa81fbd97a833379107087ca81151764bc3c1cf0`.
+La aplicación se considera concluida y en mantenimiento según su responsable. Se conserva la versión declarada 1.1.0. La base del plan es el [merge de la auditoría](https://github.com/victoryama-wq/credenciales-tup/commit/40070de115cb13e72d4e80dc2de2277ead8969ec) en `40070de115cb13e72d4e80dc2de2277ead8969ec`. La [auditoría de Fase 2](auditoria-estandar-tecplayacar-0.2.0.md) sigue evaluando su propia base funcional y documental. Su texto e indicadores permanecen intactos. Referencia histórica de [Tecplayacar 0.2.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/aa81fbd97a833379107087ca81151764bc3c1cf0), commit `aa81fbd97a833379107087ca81151764bc3c1cf0`.
+
+**M0.5 · 16-12-2026.** Sistemas autoriza adoptar documentalmente [Tecplayacar 0.3.0](https://github.com/victoryama-wq/tecplayacar-webapp-standards/tree/09899b0dbc43a5dd50133fd1cba11a28d8847bac), commit `09899b0dbc43a5dd50133fd1cba11a28d8847bac`. Conservar los paquetes y aplicar el [diferencial](matriz-seguimiento-mantenimiento.md#diferencial-030) cuando se mantenga el área afectada. La selección ampliada es de TUP. Las mejoras visuales requieren decisión por módulo. [M1.7](#m17) prepara la evidencia y no ejecuta correcciones.
 
 ## Secuencia
 
@@ -19,19 +21,19 @@ La tabla muestra la precedencia y los resultados vigentes de la matriz. El [cort
 | Paquete | Prioridad | Requiere | IDs | Aplic. | C | B | P | N |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [M0](#m0) · Evidencia y versión operativa | P1 | — | 2 | 2 | 1 | 0 | 1 | 0 |
-| [M1](#m1) · Entorno, pruebas, CI y protección de main | P1 | M0 | 9 | 7 | 2 | 3 | 2 | 2 |
+| [M1](#m1) · Entorno, pruebas, CI y protección de main | P1 | M0 | 10 | 8 | 2 | 4 | 2 | 2 |
 | [M2](#m2) · Autorización, sesiones y permisos | P1 | M1 | 7 | 6 | 3 | 1 | 2 | 1 |
 | [M3](#m3) · Datos personales, QR, auditoría y exportaciones | P1 | M2 | 5 | 4 | 1 | 1 | 2 | 1 |
 | [M4](#m4) · Saeko, históricos y recuperación | P1 | M3 | 3 | 3 | 0 | 2 | 1 | 0 |
 | [M5](#m5) · Consultas, índices y rendimiento | P1 | M3 | 10 | 10 | 3 | 3 | 4 | 0 |
 | [M6](#m6) · Fotografías, comprobantes y carga | P2 | M3 | 2 | 2 | 1 | 1 | 0 | 0 |
 | [M7](#m7) · Impresión, reimpresión, entrega y avisos | P2 | M4, M5, M6 | 8 | 8 | 6 | 0 | 2 | 0 |
-| [M8](#m8) · Accesibilidad, navegación y foco | P2 | M1 | 12 | 12 | 5 | 3 | 4 | 0 |
-| [M9](#m9) · Diseño institucional y consistencia visual | P2 | M8 | 5 | 4 | 0 | 3 | 1 | 1 |
+| [M8](#m8) · Accesibilidad, navegación y foco | P2 | M1 | 14 | 14 | 3 | 3 | 8 | 0 |
+| [M9](#m9) · Diseño institucional y consistencia visual | P2 | M8 | 10 | 9 | 0 | 4 | 5 | 1 |
 | [M10](#m10) · Arquitectura y mantenibilidad | P2 | M7, M9 | 3 | 3 | 2 | 1 | 0 | 0 |
 | [M11](#m11) · Dependencias, licencias y liberaciones | P2 | M1 | 4 | 4 | 1 | 1 | 2 | 0 |
 | [M12](#m12) · Regresión, auditoría final y continuidad | P2 | M10, M11 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Total | — | — | 72 | 67 | 27 | 19 | 21 | 5 |
+| Total | — | — | 80 | 75 | 25 | 21 | 29 | 5 |
 
 1. **Establecer la referencia.** M0 entrega un inventario de lo comprobable y lo desconocido. Con este inventario, M1 puede preparar validaciones aisladas aunque falte un recibo operativo. Una laguna de versión o recuperación bloquea la intervención en el servicio afectado.
 2. **Crear condiciones para cambios seguros.** A partir de las comprobaciones reproducibles de M1, priorizar M2 y después M3. M2 aporta la tabla de permisos y la evidencia de sesión que necesita M3 para delimitar campos y descargas. M11 puede empezar en paralelo para disponer de trazabilidad antes de cualquier liberación. M8 también puede avanzar sobre las rutas actuales.
@@ -44,15 +46,15 @@ La secuencia anterior corresponde al cierre completo de cada paquete. La prepara
 
 ## Prioridades
 
-El único cambio desde la auditoría es la acreditación documental de A08.03, antes B de P2. Los siguientes totales solo cuentan B y P vigentes. Los doce asuntos P1 permanecen abiertos.
+A08.03 se acreditó en el corte anterior. El diferencial incorpora dos B y seis P en P2 y reabre dos verificaciones P3. Los siguientes totales solo cuentan B y P vigentes. Los doce asuntos P1 permanecen abiertos.
 
 | Prioridad | Brechas abiertas | Pendientes de comprobar |
 | --- | ---: | ---: |
 | P0 | 0 | 0 |
 | P1 | 5 | 7 |
-| P2 | 12 | 12 |
-| P3 | 2 | 2 |
-| Total | 19 | 21 |
+| P2 | 14 | 18 |
+| P3 | 2 | 4 |
+| Total | 21 | 29 |
 
 ### Doce asuntos P1
 
@@ -112,23 +114,23 @@ Una comprobación favorable sin cambio de producto puede pasar de planificada a 
 
 ### Indicadores reproducibles
 
-Contar cada ID de la [matriz](matriz-seguimiento-mantenimiento.md) una sola vez. Para el corte histórico usar la columna original. Para el vigente usar el último resultado de Seguimiento y, en su ausencia, el histórico. Excluir N de los aplicables. Evaluados = C + B. Redondear a un decimal al final. Con denominador cero informar «sin base».
+Contar cada ID de la [matriz](matriz-seguimiento-mantenimiento.md) una sola vez. Para el corte histórico usar la columna original. Para el segundo corte aplicar la aceptación de A08.03. Para el vigente aplicar después los cambios de A05.02 y A05.04 y sumar A18. En adelante usar el último resultado sustentado por ID de esa versión. Excluir N de los aplicables. Evaluados = C + B. Redondear a un decimal al final. Con denominador cero informar «sin base».
 
-| Indicador | Auditoría de Fase 2 | Seguimiento del 15-12-2026 |
-| --- | ---: | ---: |
-| Total / aplicables | 72 / 67 | 72 / 67 |
-| C / B / P / N | 26 / 20 / 21 / 5 | 27 / 19 / 21 / 5 |
-| DEBE · C / B / P / N | 23 / 16 / 19 / 3 | 24 / 15 / 19 / 3 |
-| Cobertura de evaluación | 46 / 67 = 68,7 % | 46 / 67 = 68,7 % |
-| Cumplimiento acreditado | 26 / 67 = 38,8 % | 27 / 67 = 40,3 % |
-| Cumplimiento entre evaluados | 26 / 46 = 56,5 % | 27 / 46 = 58,7 % |
-| Cumplimiento obligatorio | 23 / 58 = 39,7 % | 24 / 58 = 41,4 % |
-| Brechas por prioridad P0 / P1 / P2 / P3 | 0 / 5 / 13 / 2 | 0 / 5 / 12 / 2 |
-| Pendientes por prioridad P0 / P1 / P2 / P3 | 0 / 7 / 12 / 2 | 0 / 7 / 12 / 2 |
-| Cierres nuevos con evidencia desde el inicio del plan | 0 | 1 · A08.03 |
-| Excepciones documentadas / regresiones registradas | 0 / 0 | 0 / 0 |
+| Indicador | Auditoría de Fase 2 | Seguimiento del 15-12-2026 | 0.3.0 · 16-12-2026 |
+| --- | ---: | ---: | ---: |
+| Total / aplicables | 72 / 67 | 72 / 67 | 80 / 75 |
+| C / B / P / N | 26 / 20 / 21 / 5 | 27 / 19 / 21 / 5 | 25 / 21 / 29 / 5 |
+| DEBE · C / B / P / N | 23 / 16 / 19 / 3 | 24 / 15 / 19 / 3 | 23 / 17 / 26 / 3 |
+| Cobertura de evaluación | 46 / 67 = 68,7 % | 46 / 67 = 68,7 % | 46 / 75 = 61,3 % |
+| Cumplimiento acreditado | 26 / 67 = 38,8 % | 27 / 67 = 40,3 % | 25 / 75 = 33,3 % |
+| Cumplimiento entre evaluados | 26 / 46 = 56,5 % | 27 / 46 = 58,7 % | 25 / 46 = 54,3 % |
+| Cumplimiento obligatorio | 23 / 58 = 39,7 % | 24 / 58 = 41,4 % | 23 / 66 = 34,8 % |
+| Brechas por prioridad P0 / P1 / P2 / P3 | 0 / 5 / 13 / 2 | 0 / 5 / 12 / 2 | 0 / 5 / 14 / 2 |
+| Pendientes por prioridad P0 / P1 / P2 / P3 | 0 / 7 / 12 / 2 | 0 / 7 / 12 / 2 | 0 / 7 / 18 / 4 |
+| Cierres nuevos con evidencia desde el inicio del plan | 0 | 1 · A08.03 | 1 · A08.03 |
+| Excepciones documentadas / regresiones registradas | 0 / 0 | 0 / 0 | 0 / 0 |
 
-La [aceptación de Sistemas](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) cambia B a C en M0. La cobertura permanece igual porque A08.03 ya estaba evaluado. Conservar los 26 cumplimientos de origen y explicar cualquier cambio futuro de aplicabilidad frente a los 67 originales.
+La [aceptación de Sistemas](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03) cambia B a C en M0. En 0.2.0 la cobertura permaneció igual porque A08.03 ya estaba evaluado. En 0.3.0 los evaluados siguen siendo 46 al incorporar dos brechas documentales y reabrir dos comprobaciones. Cambian alcance y evidencia exigida. El descenso porcentual no prueba deterioro funcional. Conservar los 26 cumplimientos de origen y explicar cualquier cambio futuro de aplicabilidad frente a los 67 originales.
 
 ## Metas
 
@@ -136,9 +138,9 @@ Son propuestas de gestión de Credenciales TUP para evaluación de Sistemas. No 
 
 | Meta | Viabilidad y decisión de cierre |
 | --- | --- |
-| Cobertura 100 % | Requiere resolver los 21 P como C o B si se mantiene el alcance. Depende de pruebas físicas, aislamiento y constancias operativas. Comprobar un criterio y encontrar una brecha aumenta la cobertura, sin aumentar los cumplimientos. |
-| Cumplimiento global de al menos 90 % | Con 67 aplicables se necesitan al menos 61 C, equivalentes al 91,0 % redondeado. 60 de 67 sería 89,6 %. Hacen falta 34 acreditaciones netas conservando los 27 C. Aun si los 21 P resultaran favorables, sería necesario resolver al menos 13 de las 19 B. Meta exigente, condicionada a la evidencia y a los recursos acordados. |
-| Obligatorios cubiertos o exceptuados | De 58 DEBE aplicables hay 24 C, 15 B y 19 P. Resolver los 34 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
+| Cobertura 100 % | Requiere resolver los 29 P como C o B si se mantiene el alcance. Depende de pruebas físicas, aislamiento y constancias operativas. Comprobar un criterio y encontrar una brecha aumenta la cobertura, sin aumentar los cumplimientos. |
+| Cumplimiento global de al menos 90 % | Con 75 aplicables se necesitan 68 C (90,7 %). Faltan 43 acreditaciones netas conservando los 25 C. Incluso con los 29 P favorables habría que resolver 14 de las 21 B. |
+| Obligatorios cubiertos o exceptuados | De 66 DEBE aplicables hay 23 C, 17 B y 26 P. Resolver los 43 restantes con evidencia o excepción formal por criterio. Mostrar por separado los cumplimientos y las excepciones. Una excepción no sustituye una comprobación pendiente ni permite inflar el 90 %. |
 | Cero B de P0 o P1 y cero P de P1 | Partir de cinco B y siete P de prioridad alta. Resolver también cualquier brecha alta descubierta al verificar los pendientes. La mera aceptación de riesgo no satisface la meta de cero brechas. |
 | CI operativa | Viable cuando estén disponibles las dependencias exactas y los ejecutores. Evidenciar éxito, fallo controlado y recuperación sobre SHA identificable sin despliegue. |
 | Protección de main | Condicionada a permisos, colaboradores disponibles y estabilidad de verificaciones. Confirmar configuración efectiva y rechazo de una propuesta no conforme en un escenario autorizado y seguro, sin alterar main para probar. |
@@ -170,7 +172,7 @@ Cada ficha complementa los criterios de aceptación y métodos por fila de la ma
 
 ### Consolidación y recuperación
 
-M0.1 integrado. M0 sigue abierto por A14.03 y las comprobaciones operativas pendientes, con A08.03 acreditado para el inventario. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidencia-operativa-m0.md#conciliación-operativa) y los [ocho hallazgos operativos](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). Los H se vinculan a la matriz sin recalificar los 12 asuntos P1 de la auditoría. Conservar A14.03 pendiente hasta demostrar procedencia y validación de cada servicio.
+M0.1, M0.2 y M0.3 integrados. [Recibo de integración](https://github.com/victoryama-wq/credenciales-tup/pull/6#issuecomment-7778954501). M0.5 actualiza la norma y conserva la auditoría. M0 sigue abierto por A14.03 y las comprobaciones operativas pendientes, con A08.03 acreditado para el inventario. Para M0.2 y M0.3, revisar la [conciliación de Sistemas](evidencia-operativa-m0.md#conciliación-operativa) y los [ocho hallazgos operativos](evidencia-operativa-m0.md#decisiones-y-seguimiento-de-m03). Los H se vinculan a la matriz sin recalificar los 12 asuntos P1 de la auditoría. Conservar A14.03 pendiente hasta demostrar procedencia y validación de cada servicio.
 
 **M0.4 propuesto · recuperación y costes.** Priorizar H01, H02 y H08. Identificar cobertura fuera de Firebase, pérdida y tiempo admisibles, retención por servicio y dependencias entre datos y objetos. Comparar alternativas y documentar una restauración futura en entorno segregado con conciliación académica y física. El cierre exige decisión de Sistemas, presupuesto y evidencia del ensayo o una limitación explícita. No activar servicios por defecto. M4 conserva A12.03.
 
@@ -198,21 +200,21 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 
 **Entorno, pruebas, CI y protección de main** · P1 · Dependencias M0
 
-[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m1) · A01.04, A13.02, A13.03, A14.01, A14.02, A14.04, A15.01, A15.02, A15.03
+[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m1) · A01.04, A13.02, A13.03, A14.01, A14.02, A14.04, A15.01, A15.02, A15.03 y [A18.03](matriz-seguimiento-mantenimiento.md#diferencial-030)
 
 **Complejidad relativa.** Alta. Dos cadenas de compilación, emuladores y controles de repositorio requieren aislamiento y resultados repetibles.
 
 | Aspecto | Propuesta |
 | --- | --- |
 | Objetivo y justificación | Conservar la validación reproducible de M1.1 antes de tocar lógica. Se resolvió el bloqueo de caché. Falta automatizar los controles sin desplegar. |
-| Incluye y excluye | Instalación limpia, pruebas, lint, compilación, emulación, E2E y controles progresivos. Excluye actualizaciones de dependencias por conveniencia, acceso operativo y despliegues. |
+| Incluye y excluye | Instalación limpia, pruebas, lint, compilación, emulación, E2E, diagnóstico M1.7 y controles progresivos. Excluye actualizaciones de dependencias por conveniencia, acceso operativo y despliegues. |
 | Módulos y archivos previstos | Web y backend. `package.json`, bloqueos, `angular.json`, `functions/package.json`, `functions/test/`, `src/app/`, `firebase.json`. Posibles archivos futuros en `.github/workflows/` y controles de GitHub. |
 | Riesgo y evidencia inicial | Una prueba mal dirigida puede escribir en servicios reales y un check inestable puede bloquear trabajo. Recuperar scripts, pares, artefactos de caché, errores de instalación y el inventario de destinos de M0. |
 | Estrategia y división en PR | Seguir el diseño de M1. Separar PR de reproducibilidad, PR de aislamiento y permisos, PR de E2E y PR de CI. Configuración de protección solo mediante decisión independiente posterior. |
 | Pruebas y aceptación | Dos instalaciones limpias con bloqueos intactos, pruebas positivas y negativas, control de destino y fallo deliberado en entorno desechable. El SHA y la causa deben coincidir con el resultado mostrado. |
 | Recuperación y despliegue | Revertir el PR de validación defectuoso. Si una regla bloquea el flujo, corregir el check o recuperar la política previa con autorización registrada. Sin bypass ni despliegue Firebase. |
 | Decisión y autorización | Autorizar herramientas, fuentes de paquetes, pruebas y CI por separado de permisos administrativos. Sistemas define checks requeridos, revisiones, política de excepciones y necesidad de staging. |
-| Condición de cierre | Ejecución repetible registrada por SHA, red aislada, fallos detectables y revisión de permisos. Registrar por separado si la protección de main está verificada o pendiente. Reconsiderar A15.03 al habilitar Actions. |
+| Condición de cierre | Ejecución repetible registrada por SHA, red aislada, fallos detectables y revisión de permisos. Registrar por separado si la protección de main está verificada o pendiente. Reconsiderar A15.03 al habilitar Actions. Para M1.7, registro por vista y dictamen conjunto con los pendientes identificados, sin exigir su corrección en M1. |
 
 ### Subdivisiones de M1
 
@@ -224,14 +226,21 @@ La constancia de un respaldo sin ensayo deja su restauración pendiente. No conf
 | M1.4 · Autorización e integración | A13.02 y A14.02 | Tras M1.3, casos permitidos y denegados por rol y titular, reglas, sesión y funciones con datos ficticios |
 | M1.5 · Playwright | A13.03 y A14.04 si aplica | Tras aislamiento y datos de prueba de M1.4, recorridos críticos, efectos comprobables y trazas saneadas. Sin canal público obligatorio |
 | M1.6 · Protección de main | A15.01, A15.02 y A15.03 | Tras estabilizar los controles que se decida exigir. Revisar permisos, bloqueo, recuperación y autorización administrativa por separado |
+| M1.7 · Auditoría visual, experiencia de usuario y rendimiento percibido | A18.03 y evidencia transversal de A02, A03, A05, A07 y A18 | [Solo planificación](#m17). Diagnóstico con autorización, aislamiento y revisión conjunta. Los cambios se asignan por separado |
 
 M1 sigue abierto con M1.1 integrado. La siguiente intervención técnica recomendada es M1.2, CI sin despliegues, previa autorización. M1.2 y siguientes no están iniciados. Se pueden agrupar comprobaciones que compartan entorno y reversión, por ejemplo M1.3 y la primera verificación integrada de M1.4. Mantener distinguibles sus evidencias y autorizaciones. No introducir protección con un check que no se emita.
 
 **Observaciones para revisión.** M11 evaluará la combinación del parser de ESLint 5.62.0 con TypeScript 6.0.3 fuera del rango admitido. M1.2 debe contemplar la dependencia de Arvo durante la compilación. M9 y M11 evaluarán alojamiento local con licencia, procedencia y comprobación visual. M5 medirá los 767,52 kB iniciales frente a 750 kB de aviso y el límite de error de 1,5 MB. Conservar los presupuestos. M1.3 no debe usar el bucket institucional en el ensayo.
 
+### Propuesta para M1.2
+
+Conservar el diseño de CI de esta sección. En el primer PR técnico autorizado separar la validación documental de las dos cadenas de compilación. Para Markdown comprobar referencias fijadas y huellas verificables, enlaces y anclas, unicidad de IDs, cobertura del universo, fórmulas, continuidad y ausencia de datos sensibles. Distinguir enlace inaccesible de referencia inválida. No exigir acceso privado al estándar desde contribuciones externas. Comprobar en una copia de ensayo un enlace roto y un recuento erróneo, observar el fallo y la recuperación por SHA.
+
+Ante futuras modificaciones visuales verificar que el PR identifica consumidores, autorización y registro por vista según las dos listas. En M1.5 añadir selectores por rol y nombre y casos por perfil que produzcan evidencia local reproducible para M1.7. CI podrá detectar omisiones, sin otorgar dictamen visual ni subir la galería. No activar workflows, protección ni despliegues en M0.5.
+
 ### Diseño de validación para M1
 
-**Candidato a reproducir.** Node.js 24.14.1 y npm 11.11.0 son las versiones observadas en Fase 2. La [raíz](../package.json) fija npm y [Functions](../functions/package.json) exige Node 24. En el [bloqueo web](../package-lock.json), Angular, CLI y build admiten Node 24 y el constructor requiere TypeScript desde 5.9 y anterior a 6.0. Mantener TypeScript web 5.9.3 separado del 6.0.3 de [Functions](../functions/package-lock.json). La combinación es candidata por rangos, pendiente de instalación, pares y ejecución completos. No escoger automáticamente la versión más reciente.
+**Candidato a reproducir.** Node.js 24.14.1 y npm 11.11.0 son las versiones observadas en Fase 2. La [raíz](../package.json) fija npm y [Functions](../functions/package.json) exige Node 24. En el [bloqueo web](../package-lock.json), Angular, CLI y build admiten Node 24 y el constructor requiere TypeScript desde 5.9 y anterior a 6.0. Mantener TypeScript web 5.9.3 separado del 6.0.3 de [Functions](../functions/package-lock.json). M1.1 acreditó instalación y ejecución locales. A01.04 requiere revisar compatibilidad y soporte y M1.2 reproducir los resultados en CI. No escoger automáticamente la versión más reciente.
 
 | Paso futuro | Propuesta y condición de éxito |
 | --- | --- |
@@ -257,6 +266,56 @@ Para documentos, revisar enlaces, IDs, cálculos y diferencial. Para cambios fun
 | Firebase de staging separado, eventual | Verificar diferencias de infraestructura, configuración, proveedores y publicación con mayor fidelidad | Proyecto, permisos, cuotas, observabilidad, mantenimiento y consumo potencialmente facturable. Riesgo de deriva y de mezclar datos | Solo ante un caso concreto no reproducible localmente, con presupuesto y aprobación de Sistemas, identidades de prueba, datos sintéticos, correo controlado y plan de retirada |
 
 Un canal de vista previa del sitio conectado al backend operativo no resuelve el aislamiento. No se propone crear infraestructura durante esta fase.
+
+### M1.7
+
+**Auditoría visual, experiencia de usuario y rendimiento percibido. Solo planificación.** Sistemas autorizó incorporar el diagnóstico. Su ejecución requiere encargo posterior. Preparar inventario desde la [ficha](project-profile.md#identidad-y-cobertura-visual) y los 18 recorridos de origen. Antes de automatizar, exigir aislamiento preventivo de M1.3, identidades ficticias y denegaciones de M1.4 y base Playwright de M1.5. La protección de M1.6 sigue su propio trámite. No conectar servicios reales, usar credenciales operativas ni crear capturas en M0.5.
+
+**Dirección de Sistemas.** Buscar una presentación moderna, limpia y minimalista con identidad institucional, color atractivo y legible, una jerarquía inmediata y uso proporcionado del espacio. Reducir saturación, repeticiones y botones sobredimensionados preservando el área táctil, la comprensión y los verbos esenciales. Usar iconos funcionales comunes entre módulos. Las muestras de color, fuentes, densidad y radios de la norma son ilustrativas. La revisión cubre también los elementos que conviene conservar.
+
+| Actividad | Trabajo futuro y entrega verificable |
+| --- | --- |
+| M1.7.1 Inventario | Enumerar módulos, rutas y redirecciones, pestañas, paneles, menús, formularios, listados, detalles, ventanas, modales, diálogos y acciones individuales o masivas. Cruzar cada consumidor con perfil, estado y entrada. Registrar faltantes y causas |
+| M1.7.2 Capturas por perfil | Automatizar con datos ficticios y semilla estable, rutas de entrada, preparación y limpieza local. Esperar la condición observable, capturar también estados intermedios inducidos y adjuntar prueba por rol y nombre. Entregar galería local |
+| M1.7.3 Resoluciones | Aplicar las resoluciones del apartado de cobertura, medir recortes, solapamiento, objetivos, reflujo, ampliación, orientación, teclado virtual y barras fijas. Registrar combinaciones probadas y pendientes |
+| M1.7.4 Navegación y experiencia | Acceso directo, recarga, regreso con filtros y selección, menú colapsado, permisos, sesión vencida, foco, recuperación y ausencia de efectos repetidos. Contrastar con la [lista de módulo](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/09899b0dbc43a5dd50133fd1cba11a28d8847bac/checklists/module-review.md) |
+| M1.7.5 Tiempos | Aplicar el protocolo de tiempos de esta sección. Entregar resultados por operación, muestra y contexto y remitir problemas reproducibles a M5 o al dueño del flujo |
+| M1.7.6 Consistencia | Aplicar la [lista visual](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/09899b0dbc43a5dd50133fd1cba11a28d8847bac/checklists/visual-review.md) completa por vista y estado. Comparar semántica, familia, contraste, tipografía, retroalimentación, indicadores y movimiento. Documentar inaplicabilidad, decisiones pendientes y alternativas |
+| M1.7.7 Revisión conjunta | Sistemas revisa las capturas de **cada módulo** junto con las pruebas de interacción y las dependencias compartidas. Registrar dictamen por módulo, sin autorización implícita de ejecución |
+| M1.7.8 Consolidación | Conciliar inventario y evidencias, agrupar causas comunes, priorizar por impacto, frecuencia, accesibilidad y riesgo. Enlazar ID, módulo, responsable, acción, aceptación y autorización pendiente. Cerrar diagnóstico con dictamen y pendientes explícitos |
+
+#### Inventario y registro futuro
+
+- Público o sesión ausente, acceso institucional, salida, caducidad y verificación QR con resultados ficticios válidos, no vigentes, desconocidos y error. Incluir los regresos al acceso y las rutas denegadas.
+- Rol `student` para estudiante, docente y colaborador según solicitante, y `admin` en solicitud propia. Cubrir primera vez y reposición según reglas, fotografía, comprobante, validación, resumen, seguimiento, rechazo y corrección. Distinguir tipo de persona y rol.
+- Administración base y delegada, también tras retirar el permiso en una simulación. Dashboard, reportes, solicitudes y sus filtros y detalles, lotes de impresión, entrega, importaciones Saeko e histórica, diseño de credencial, auditoría y administradores. Incluir corrección de nombre, impresión individual, reimpresión, liberación, confirmaciones y avisos compartidos. Simular los efectos externos.
+- En cada superficie distinguir carga inicial, actualización, datos disponibles o desactualizados, vacío inicial, filtros sin coincidencias, validación fallida, error recuperable, denegación, confirmación, envío y éxito según corresponda. Incluir activos, deshabilitados y foco. Justificar lo que no aplique.
+
+Crear **una entrada por vista y estado relevante** y separar variantes con diferencias de perfil o distribución. Clave estable de módulo, vista, estado, perfil y variante. Registrar ruta sin parámetros reales, tarea, acción y retorno, datos sintéticos, versión y SHA, navegador y tema, resolución, entrada, icono y propósito, texto visible, nombre accesible, objetivo y contraste medidos, pasos, captura, aserción de interacción, tiempos, hallazgo, recomendación, dueño y próxima acción. Usar Cumple, Incumple, Pendiente o No aplica con motivo. Una fila aporta evidencia al criterio correspondiente. Evitar sumar filas al universo de criterios o extrapolar éxito a casos omitidos.
+
+#### Cobertura y aceptación por vista
+
+- Propuesta mínima para cada módulo y perfil autorizado, cubrir el recorrido principal a 1366 × 768, 768 × 1024 y 390 × 844. En cada vista propia y estado relevante cubrir al menos escritorio y teléfono y ampliar a tableta al cambiar el diseño. Cubrir 320 px CSS de ancho y ampliación al 200 % por vista. Contener el desplazamiento bidimensional necesario en la tabla, con acciones accesibles y sin desplazamiento horizontal global.
+- En cada módulo incluir 1920 × 1080 y 1536 × 864 para densidad y espacio, 1024 × 768 para tableta horizontal y 360 × 800 para teléfono estrecho. Repetir toda la serie en tablas densas, ventanas, carga de archivos, cambios de estructura y componentes compartidos afectados. Registrar zoom y ancho CSS efectivo, orientación, navegador, dispositivo y diferencias entre emulación y equipo físico. Conservar texto y foco con etiquetas largas, ampliación y teclado en pantalla.
+- Comparar símbolo por intención y propósito visible incluso con menú oculto. Acción principal o de riesgo con icono, verbo, objeto y consecuencia cuando corresponda. Solo compactar acciones frecuentes, inequívocas y reversibles. Como referencia, hasta dos frecuentes más menú con texto. Mostrar nombre por fila que incluya el texto visible. Ayuda al enfocar y apuntar, persistente y accesible con puntero, descartable con Escape. No depender de `title`, color ni pulsación prolongada. Mantener texto en táctil si hay duda.
+- Recorrer Tab y Mayús+Tab, botones con Enter y espacio, enlaces con Enter, menús y diálogos con Escape. Revisar lectura asistida, foco visible no oculto, retorno lógico, selección, estados `aria-pressed`, `aria-expanded` y `aria-current` según control. Probar dos filas ficticias distintas, editar una, cancelar, verificar foco y ausencia de cambios en ambas. En otra prueba activar guardar dos veces y acreditar un solo efecto simulado. Una captura no acredita estos resultados.
+- Medir objetivo interactivo real de 24 × 24 px CSS o documentar excepción aplicable de WCAG 2.2 AA (por ejemplo espaciado suficiente), geometría y ausencia de solapamiento. Preferir 44 × 44 en táctil. Como orientación, dibujos de 18 px en acciones, 20 en navegación, 24 en indicadores y 40–48 en vacío, trazo 1,75–2 y separación de 8 px. Contraste mínimo de texto normal 4,5:1, grande 3:1 y gráficos funcionales 3:1 con colores adyacentes salvo excepción aplicable. Comprobar foco en su fondo y todos los temas habilitados. Distinguir estados estáticos sin foco de acciones, también sin color.
+- Contrastar escala, legibilidad, alternativa de fuente, cifras y alineación. Revisar estados anunciables sin duplicidad, errores vinculados al campo, espera con equivalente textual y éxito solo tras confirmación. Ensayar movimiento reducido, transición de duración cero y respuesta inmediata. 150–250 ms es una sugerencia para transiciones breves. En tarjetas y barras comprobar unidad, periodo, vigencia, cero frente a dato ausente, alternativa textual o tabular y consulta sin puntero. Para cambios globales revisar al menos un formulario, listado y diálogo en ancho estrecho y escritorio además de los consumidores.
+
+#### Protocolo de tiempos y galería
+
+Medir desde inicio de navegación o activación hasta la primera respuesta visible y hasta que la información correcta sea utilizable. En guardados, hasta confirmación y reflejo en pantalla. En adjuntos ficticios separar selección, preparación, transferencia simulada y acuse. En documentos medir hasta archivo preparado o vista de impresión disponible y en QR hasta resultado útil. Registrar carga inicial, apertura de módulo y ventana, consultas, búsqueda, filtros, paginación, guardado, fotos, comprobantes, generación individual y por lote y verificación QR. Separar demora programada, red, consulta, procesamiento y presentación cuando sean observables.
+
+Fijar SHA, sistema, equipo y CPU, navegador y versión, resolución, perfil, sesión, volumen, tamaño de archivos, datos semilla, latencia y ancho de banda, método e instrumentación. Separar primera ejecución con caché fría de repeticiones calientes. Repetir el mismo guion con condiciones comparables, contar lecturas y peticiones, bytes, errores y saltos de diseño. Conservar número de intentos, descartes motivados y tiempos individuales saneados. Proponer mediana y p95 por rango más próximo con muestra suficiente (objetivo local de 100 éxitos comparables para p95). Con pocas observaciones mostrar valores y limitación. No mezclar fallos con tiempos de éxito ni ocultarlos. Acordar presupuestos en M5 a partir de la línea base. Separar laboratorio de producción. Solo con autorización posterior y población suficiente informar métricas reales LCP, INP y CLS en p75 por periodo y dispositivo según [rendimiento](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/09899b0dbc43a5dd50133fd1cba11a28d8847bac/standards/performance.md).
+
+**Entregable futuro.** Galería HTML navegable local sin recursos externos, filtrable por módulo, perfil, pantalla o ventana, resolución y estado. Vincular capturas, iconografía, pruebas de uso, tiempos de respuesta, hallazgos y recomendaciones mediante la clave del registro. Preparar comparación antes y después entre SHA autorizados con el mismo guion. Usar exclusivamente datos ficticios y marcadores neutros. Excluir fotografías, comprobantes, credenciales, QR utilizables e información personal. Custodiar localmente galería y capturas, fuera del repositorio público. En Git solo índices y conclusiones saneadas.
+
+#### Dictamen y asignación
+
+Antes de autorizar cualquier modificación visual, la Coordinación de Sistemas revisará las capturas de cada módulo. Registrar fecha, responsable, módulo, alcance, evidencia, decisión (conservar, corregir, optimizar, rediseñar o posponer), motivo y condición de revisión. Si afecta un componente compartido, identificar las vistas consumidoras y revisar el impacto en cada una. Se requiere después autorización específica para el alcance visual. Una excepción debe seguir el [procedimiento de seguimiento](#seguimiento) y enlazar su [registro](https://github.com/victoryama-wq/tecplayacar-webapp-standards/blob/09899b0dbc43a5dd50133fd1cba11a28d8847bac/templates/exception.md).
+
+Derivar tiempos y consultas a M5, carga y respuesta de fotos y comprobantes a M6, impresión, entrega y avisos a M7, accesibilidad y navegación a M8, identidad, tipografía, indicadores, familia y catálogo a M9, compatibilidad, licencias y recursos remotos a M11. Asignar cada causa a un solo paquete y vincular los demás como consumidores. Mantener [ADR 0001](adr/0001-correo-workspace.md), la alternativa propia de M7.1, el objetivo anterior al 15-03-2027 y la independencia del [Ecosistema Digital Tecplayacar](adr/0001-correo-workspace.md#ecosistema-digital-tecplayacar). M1.7 no condiciona la autorización independiente del correo.
+
 
 ## M2
 
@@ -392,7 +451,7 @@ Un canal de vista previa del sitio conectado al backend operativo no resuelve el
 
 **Accesibilidad, navegación y foco** · P2 · Dependencias M1
 
-[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m8) · A03.01, A03.02, A03.03, A03.04, A04.01, A04.02, A04.05, A05.01, A05.02, A05.03, A05.04, A05.05
+[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m8) · A03.01, A03.02, A03.03, A03.04, A04.01, A04.02, A04.05, A05.01, A05.02, A05.03, A05.04, A05.05 y [A18.04–05](matriz-seguimiento-mantenimiento.md#diferencial-030)
 
 **Complejidad relativa.** Media. Varios recorridos comparten controles, pero los cambios pueden aislarse por pantalla.
 
@@ -412,7 +471,7 @@ Un canal de vista previa del sitio conectado al backend operativo no resuelve el
 
 **Diseño institucional y consistencia visual** · P2 · Dependencias M8
 
-[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m9) · A02.01, A02.02, A02.03, A02.04, A02.05
+[Detalle en la matriz](matriz-seguimiento-mantenimiento.md#m9) · A02.01, A02.02, A02.03, A02.04, A02.05 y [A18.01–02 y A18.06–08](matriz-seguimiento-mantenimiento.md#diferencial-030)
 
 **Complejidad relativa.** Media. Las variantes compartidas amplifican el efecto de cambios pequeños.
 
@@ -479,7 +538,7 @@ Un canal de vista previa del sitio conectado al backend operativo no resuelve el
 | Aspecto | Propuesta |
 | --- | --- |
 | Objetivo y justificación | Cerrar el ciclo con una evaluación reproducible y brechas residuales visibles. Evitar que un cierre administrativo o una excepción simulen cumplimiento. |
-| Incluye y excluye | Revisión de los 72 IDs, recorridos críticos, controles de entrega, documentación y riesgos residuales. Excluye recalificar la historia, corregir durante el cierre o publicar servicios. |
+| Incluye y excluye | Revisión de los 80 IDs (72 de origen y ocho altas), recorridos críticos, controles de entrega, documentación y riesgos residuales. Excluye recalificar la historia, corregir durante el cierre o publicar servicios. |
 | Módulos y archivos previstos | `PROJECT_STATUS.md`, `README.md`, `docs/implementation-log.md`, matriz, ficha y guías afectadas. Auditoría de Fase 2 de solo lectura. |
 | Riesgo y evidencia inicial | Una acreditación sin evidencia ocultaría regresiones. Reunir recibos por paquete, cambios de aplicabilidad, excepciones vigentes y pruebas del SHA candidato. |
 | Estrategia y división en PR | PR de reevaluación con corte fechado y PR de cierre si hace falta registrar decisiones posteriores. Cada hallazgo vuelve al paquete dueño en una nueva entrega, sin alterar el grafo de este ciclo. |
