@@ -5,6 +5,7 @@ export NG_CLI_ANALYTICS=false npm_config_offline=true FIREBASE_EMULATORS_PATH=/t
 export FIREBASE_CLI_DISABLE_USAGE=1 FIREBASE_CLI_DISABLE_MOTD=1
 mkdir -p "$HOME"
 node scripts/ci/network.mjs
+bash scripts/lab/test-image.sh
 [[ $(node -v) == v24.14.1 && $(npm -v) == 11.11.0 ]]
 java -version
 [[ $(firebase --version) == 15.38.1 ]]

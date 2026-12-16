@@ -10,17 +10,25 @@ import { ref, uploadBytes, getMetadata } from 'firebase/storage';
 import { httpsCallable } from 'firebase/functions';
 
 const backend = createRequire(new URL('../../functions/package.json', import.meta.url));
-const { requiredDemo, demoOptions, adminOptions } = backend('./lib/firebase-target.js');
+const { requiredDemo, adminOptions } = backend('./lib/firebase-target.js');
 const { projectId, storageBucket } = environment.firebase;
 const endpoints = { hub: 4400, ui: 4000, auth: 9099, firestore: 8080, storage: 9199, functions: 5001 };
 const config = JSON.parse(readFileSync('firebase.json'));
 const local = port => fetch(`http://127.0.0.1:${port}/` + (port === 4400 ? 'emulators' : ''),
   { redirect: 'error', signal: AbortSignal.timeout(4000) });
 
+// El laboratorio exige el destino demo incluso si el selector no ve señales
+// y devuelve las opciones ordinarias. No invocar demoOptions antes del selector.
+function requireLab(env) {
+  const selected = adminOptions(env);
+  if (selected.projectId !== projectId || selected.storageBucket !== storageBucket) {
+    throw new Error('El laboratorio requiere opciones de demostración');
+  }
+}
+
 async function start(client, env, probe, initialize) {
   validateDemo(client);
-  assert.deepEqual(demoOptions(env), { projectId, storageBucket });
-  assert.deepEqual(adminOptions(env), demoOptions(env));
+  requireLab(env);
   assert.deepEqual(Object.keys(config).sort(), ['emulators', 'firestore', 'functions', 'storage']);
   for (const [name, port] of Object.entries(endpoints)) {
     assert.equal(config.emulators[name].host, '127.0.0.1');
@@ -63,6 +71,12 @@ async function negatives() {
   }
   for (const key of ['GOOGLE_APPLICATION_CREDENTIALS', 'FIREBASE_TOKEN', 'HTTPS_PROXY']) {
     await deny(environment, { ...process.env, [key]: 'ficticio' });
+  }
+  // Al perder todas las señales, un proceso ordinario sí puede arrancar.
+  // El lanzador explícito debe rechazar esas mismas opciones antes del Hub.
+  for (const env of [{}, { GCLOUD_PROJECT: 'ordinary-fixture' }]) {
+    await assert.rejects(start(environment, env, () => requests++, () => initialized++),
+      /requiere opciones de demostración/);
   }
   const missing = structuredClone(config.emulators);
   delete missing.storage;
@@ -125,7 +139,7 @@ async function exercise() {
   console.log('Correo · solo documento sintético sin extensión ni transporte');
   await signOut(auth);
   await terminate(db);
-  demoOptions(process.env);
+  requireLab(process.env);
   for (const file of files) await bucket.file(file).delete();
   for (const item of [mail, request, profile]) await item.delete();
   await admin.deleteUser(uid);
@@ -134,9 +148,32 @@ async function exercise() {
   console.log('Limpieza comprobada');
 }
 
+// Antes de emulators:exec solo faltan los cinco destinos que suministra la CLI.
+// No reconstruir ni sobrescribir las variables propias del lanzador.
+function beforeCli(env) {
+  const prepared = { ...env };
+  for (const key of ['FIREBASE_EMULATOR_HUB', 'FIRESTORE_EMULATOR_HOST',
+    'FIREBASE_AUTH_EMULATOR_HOST', 'FIREBASE_STORAGE_EMULATOR_HOST', 'STORAGE_EMULATOR_HOST']) {
+    prepared[key] ??= requiredDemo[key];
+  }
+  requireLab(prepared);
+  assert.equal(env.GOOGLE_CLOUD_PROJECT, projectId);
+  assert.equal(env.DATABASE_URL, 'http://127.0.0.1:9000');
+  return prepared;
+}
+
 if (process.argv[2] === '--stopped') {
-  // La configuración debe pasar y el Hub real debe estar cerrado entre ciclos.
-  const isolated = { ...process.env, ...requiredDemo };
+  const isolated = beforeCli(process.env);
+  assert.throws(() => beforeCli({}));
+  assert.throws(() => beforeCli({ FIREBASE_CONFIG: process.env.FIREBASE_CONFIG }));
+  for (const key of ['GCLOUD_PROJECT', 'GOOGLE_CLOUD_PROJECT', 'FUNCTIONS_EMULATOR',
+    'LAB_FUNCTIONS_HOST', 'DATABASE_URL', 'FIREBASE_CONFIG']) {
+    const partial = { ...process.env };
+    delete partial[key];
+    assert.throws(() => beforeCli(partial), key);
+  }
+  assert.throws(() => beforeCli({ ...process.env, FIRESTORE_EMULATOR_HOST: 'other.invalid:8080' }));
+  console.log('Arranque explícito · pérdida de señales y contradicciones rechazadas');
   await assert.rejects(start(environment, isolated, local, exercise),
     error => error.cause?.code === 'ECONNREFUSED');
   console.log('Hub detenido · conexión local rechazada antes de inicializar');
