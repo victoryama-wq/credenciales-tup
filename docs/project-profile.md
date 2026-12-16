@@ -53,13 +53,13 @@ La raíz declara npm 11.11.0. Functions fija Node 24. No se encontró una fijaci
 
 ## Entornos y controles disponibles
 
-[Angular](../angular.json) sirve desarrollo por defecto y compila producción por defecto. [Desarrollo](../src/environments/environment.ts) y [producción](../src/environments/environment.prod.ts) comparten el identificador `credencial-tup` de [.firebaserc](../.firebaserc). Desarrollo activa emuladores en la interfaz local para Auth (9099), Firestore (8080), Storage (9199) y Functions (5001). Producción los desactiva. Confirmar conexiones antes de probar. No se identificó un proyecto de preproducción separado.
+[Angular](../angular.json) sirve desarrollo y compila producción por defecto. [Producción](../src/environments/environment.prod.ts) utiliza el proyecto institucional de [.firebaserc](../.firebaserc) sin emuladores. [Desarrollo](../src/environments/environment.ts) valida `demo-credenciales-tup` y conecta Auth (9099), Firestore (8080), Storage (9199) y Functions (5001) por loopback. El [selector Admin](../functions/src/firebase-target.ts) exige destinos explícitos en emulación. La separación de red requiere el [laboratorio](validacion-emuladores.md). No se identificó un proyecto de preproducción.
 
 [Firebase](../firebase.json) declara Firestore `(default)` y Functions en `us-central1` según la configuración y el código. Hosting sirve `dist/credenciales-escolares/browser` con reescritura SPA a `index.html`. La extensión declarada es `firebase/firestore-send-email@0.2.10`. Sistemas reporta Blaze, base principal STANDARD y secundaria `credencial` ENTERPRISE, ambas nativas en us-central1. La secundaria no aparece como destino actual del cliente. Sin respaldo nativo regional observado ni restauración acreditada. Consulte [servicios y límites](evidencia-operativa-m0.md#matriz-de-contraste-por-servicio) y el [ADR de correo](adr/0001-correo-workspace.md). La extensión permanece instalada según el corte. Una exportación paginada carece de garantía de instantánea transaccional.
 
 | Uso | Comandos disponibles |
 | --- | --- |
-| Desarrollo en terminales separadas | `firebase emulators:start` y `npm start`. Para compilación continua, `npm run watch`. |
+| Laboratorio | `bash scripts/lab/run.sh test` desde el índice y `bash scripts/lab/run.sh up` para servidor dentro del aislamiento. Sin acceso a la sesión institucional de CLI |
 | Web | `npm test -- --watch=false` y `npm run build`. Hay 12 archivos de pruebas Angular. Presupuestos iniciales de aviso y error de 750 kB y 1.5 MB. Por estilo de componente, 4 kB y 8 kB. |
 | Functions | `npm --prefix functions test` compila y usa el ejecutor de Node sobre [cinco archivos](../functions/test). También existen `npm --prefix functions run lint` y `npm --prefix functions run build`. |
 
