@@ -47,12 +47,6 @@ jobs:
           node-version: '24.14.1'
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Preparar aislamiento en el ejecutor
-        run: |
-          if ! command -v bwrap; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends bubblewrap
-          fi
       - name: Validar cliente y compilar producción
         env:
           CACHE_HIT: ${{ steps.node.outputs.cache-hit }}
@@ -75,12 +69,6 @@ jobs:
           node-version: '24.14.1'
           cache: npm
           cache-dependency-path: functions/package-lock.json
-      - name: Preparar aislamiento en el ejecutor
-        run: |
-          if ! command -v bwrap; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends bubblewrap
-          fi
       - name: Validar backend, lint y pruebas
         env:
           CACHE_HIT: ${{ steps.node.outputs.cache-hit }}

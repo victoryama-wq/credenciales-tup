@@ -49,7 +49,7 @@ def validate_links(docs, tracked):
     count = 0
     for name, text in docs.items():
         # Enlaces Markdown en línea, incluidas imágenes. No abrir URLs externas.
-        content = re.sub(r"^```.*?^```[ \t]*$", "", text, flags=re.M | re.S)
+        content = re.sub(r"^```.*?^```[ \t]*$", lambda m: "\n" * m[0].count("\n"), text, flags=re.M | re.S)
         for match in re.finditer(r"\[[^\]\n]*\]\(([^)\n]*)\)", content):
             link = urlsplit(match[1].strip())
             if link.scheme in ("https", "http", "mailto") or link.netloc:
