@@ -1,4 +1,4 @@
-import '../../scripts/ci/network.mjs';
+import '../ci/network.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
@@ -134,5 +134,13 @@ async function exercise() {
   console.log('Limpieza comprobada');
 }
 
-await negatives();
-await start(environment, process.env, local, exercise);
+if (process.argv[2] === '--stopped') {
+  // La configuración debe pasar y el Hub real debe estar cerrado entre ciclos.
+  const isolated = { ...process.env, ...requiredDemo };
+  await assert.rejects(start(environment, isolated, local, exercise),
+    error => error.cause?.code === 'ECONNREFUSED');
+  console.log('Hub detenido · conexión local rechazada antes de inicializar');
+} else {
+  await negatives();
+  await start(environment, process.env, local, exercise);
+}

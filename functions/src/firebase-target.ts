@@ -20,6 +20,9 @@ export function demoOptions(env: NodeJS.ProcessEnv): AppOptions {
   }
   const config = JSON.parse(env.FIREBASE_CONFIG || "{}");
   if ((env.GOOGLE_CLOUD_PROJECT && env.GOOGLE_CLOUD_PROJECT !== projectId) ||
+      (env.FIREBASE_FIRESTORE_EMULATOR_ADDRESS &&
+        env.FIREBASE_FIRESTORE_EMULATOR_ADDRESS !== requiredDemo.FIRESTORE_EMULATOR_HOST) ||
+      env.__FIREBASE_DEFAULTS__ || env.GOOGLE_APPLICATION_CREDENTIALS_JSON ||
       config.projectId !== projectId || config.storageBucket !== storageBucket ||
       config.databaseURL !== "http://127.0.0.1:9000" ||
       env.GOOGLE_APPLICATION_CREDENTIALS || env.FIREBASE_TOKEN ||

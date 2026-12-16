@@ -17,11 +17,13 @@ echo "LAB_FUNCTIONS_HOST=$LAB_FUNCTIONS_HOST" > functions/.env.local
 export FIREBASE_CONFIG='{"projectId":"demo-credenciales-tup","storageBucket":"demo-credenciales-tup.appspot.com","databaseURL":"http://127.0.0.1:9000"}'
 export FUNCTIONS_EMULATOR=true
 args=(--project demo-credenciales-tup --only auth,firestore,storage,functions --ui)
+node scripts/lab/test.mjs --stopped
 if [[ $1 == up ]]; then
-  exec firebase emulators:exec "npm start -- --host 127.0.0.1" "${args[@]}"
+  exec firebase emulators:exec "node scripts/lab/test.mjs && npm start -- --host 127.0.0.1" "${args[@]}"
 fi
 npm run build -- --configuration development
 for cycle in 1 2; do
   echo "Ciclo $cycle"
   timeout 120 firebase emulators:exec "node scripts/lab/test.mjs" "${args[@]}"
+  node scripts/lab/test.mjs --stopped
 done
