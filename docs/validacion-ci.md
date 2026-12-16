@@ -47,3 +47,5 @@ Para M1.7 enlazar desde la evidencia del movimiento el registro saneado con clav
 ## Evidencia de ejecuciones
 
 Pendiente de publicación y ensayo de fallo controlado del índice documental. Para recuperar la versión anterior de CI, revisar y revertir solamente el diferencial de M1.2 mediante PR autorizado, preservando bitácora, evidencias y aplicación.
+
+Ensayo reversible de M1.2 para detectar un [ancla inexistente](#prueba-negativa-m12).
