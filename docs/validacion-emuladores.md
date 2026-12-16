@@ -11,8 +11,6 @@ git status --short --branch
 git diff --cached --stat
 node -v
 npm -v
-docker compose version
-docker info >/dev/null
 bash scripts/lab/run.sh test
 ```
 
@@ -35,7 +33,7 @@ bash scripts/lab/run.sh test
 
 1. El [lanzador](../scripts/lab/run.sh) descarta en la copia la selección de CLI y el entorno de producción. Rechaza archivos de entorno y secretos locales. El [abastecimiento](../scripts/lab/provision.sh) usa un hogar temporal, entorno mínimo, npm sin scripts y `npm ci` con ambos locks. No requiere login. Se verifican las cuatro huellas de manifiestos y locks antes y después.
 2. El script registra los orígenes y huellas de [Temurin 21.0.13.1+2](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2), Firebase CLI 15.38.1 y los binarios oficiales Firestore 1.22.0, Storage 1.1.3 y UI 1.15.0 según el [manifiesto de Firebase](https://github.com/firebase/firebase-tools/blob/v15.38.1/src/emulator/downloadableEmulatorInfo.json). Se instalan solo en la copia temporal. Se valida la integridad de la CLI directa. Su árbol transitivo se resuelve al abastecer y puede variar. No se redistribuyen binarios ni se altera la licencia de la aplicación. Conservar los avisos de cada herramienta y revisar fuentes y huellas antes de actualizar.
-3. [Compose](../scripts/lab/compose.yaml) usa [Node oficial por digest](../scripts/ci/image.sh), UID y GID del operador, sistema de archivos raíz de solo lectura, herramientas de solo lectura, copia desechable de escritura y /tmp efímero. Sin privilegios, capacidades, socket, credenciales ni red externa. Bubblewrap separa espacios de nombres y monta herramientas de lectura y la copia. Ninguna vía comparte la sesión de Firebase ni directorios personales. El SDK Admin conserva su mecanismo interno de descubrimiento pero carece de archivos de cuenta, variables de acceso y ruta a metadatos externos.
+3. [Compose](../scripts/lab/compose.yaml) usa [Node oficial por digest](../scripts/ci/image.sh), [identidad según el motor](#selección-del-motor-e-identidad), sistema de archivos raíz de solo lectura, herramientas de solo lectura, copia desechable de escritura y /tmp efímero. Sin privilegios, capacidades, socket, credenciales ni red externa. Bubblewrap separa espacios de nombres y monta herramientas de lectura y la copia. Ninguna vía comparte la sesión de Firebase ni directorios personales. El SDK Admin conserva su mecanismo interno de descubrimiento pero carece de archivos de cuenta, variables de acceso y ruta a metadatos externos.
 4. [Dentro del aislamiento](../scripts/lab/inside.sh) la [sonda](../scripts/ci/network.mjs) exige solo `lo`, sin ruta a direcciones IPv4 e IPv6 de documentación y con TCP local. No envía datagramas de prueba. Compila y ejecuta en el mismo espacio de red. Se verifica el Hub antes de importar los inicializadores de la prueba. Sin servicios o ante discrepancia no se intenta una alternativa remota.
 5. No se activó caché de binarios. El primer trabajo de laboratorio duró 78 s incluyendo descargas. Si varía el coste, evaluar una clave por plataforma y hash de `provision.sh` que incluya todas las versiones, y verificar SHA-256 aun con acierto. Excluir sesiones, datos y logs.
 
@@ -66,14 +64,45 @@ bash scripts/lab/run.sh test
 
 [Descarga](../scripts/ci/image.sh) de Node 24.14.1 bookworm-slim para Linux amd64. El digest `sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008` coincide con la entrada de [Docker Hub](https://hub.docker.com/v2/repositories/library/node/tags/24.14.1-bookworm-slim) y con el SHA-256 del [manifiesto del espejo](https://mirror.gcr.io/v2/library/node/manifests/sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008). El nombre de versión sirve para cotejar el origen. Las descargas usan solo el digest, con `--config` en un directorio vacío de la copia temporal. Compose conserva `pull_policy: never`.
 
-La [simulación Bash](../scripts/lab/test-image.sh) se ejecuta dentro del aislamiento con un doble del comando Docker. Comprueba argumentos y orden. Un éxito inicial evita el segundo origen. Un fallo lleva al mismo digest en el espejo. Si ambos fallan, el subproceso termina con error antes de consumir la imagen. Estas son simulaciones de la descarga, independientes de la ejecución real de Compose.
+### Selección del motor e identidad
 
-| Contexto | Evidencia del 16-12-2026 |
+[Resolución compartida](../scripts/ci/docker.sh) por el laboratorio y los trabajos Node de CI.
+
+1. Antes de aislar la configuración del cliente se consulta el destino local del contexto seleccionado con `docker context inspect`. Se respeta `DOCKER_CONTEXT`. Si solo se especifica `DOCKER_HOST` se usa su valor. Si ambas variables tienen valor deben señalar exactamente al mismo destino. Ante conflicto se interrumpe la ejecución. Solo se admite una ruta absoluta `unix:///` que sea un socket. Se rechazan SSH, TCP y rutas inválidas antes de contactar con un motor.
+2. Con el destino ya determinado se usan `--host` explícito, `--config` temporal inicialmente vacío y un hogar temporal para las consultas al motor, descargas y ejecución. No se copia la configuración personal. El entorno queda limitado al subproceso. La selección se pierde si se cambia primero el directorio de configuración, como ocurrió en la revisión anterior. El identificador de motor y sus `SecurityOptions` deben coincidir antes y después de la descarga y antes de ejecutar. Si el motor no responde, deniega acceso o cambia, detener el ensayo.
+3. `name=rootless` en las opciones de seguridad selecciona `0:0` dentro del espacio de nombres. En el equipo comprobado corresponde al operador normal en el anfitrión. El nombre del contexto no decide la identidad. En Docker convencional se usa el UID y GID reales del operador y se rechaza el operador con UID cero. Compose recibe la identidad resuelta en `LAB_USER`. Tanto Compose como `docker run` tienen desactivada la descarga implícita.
+4. Antes de usar la copia, un contenedor desechable escribe un testigo en un montaje privado. El anfitrión verifica propietario y grupo y elimina el testigo y su directorio. Si falla se detiene la ejecución sin cambiar identidad, permisos o propietarios. No se necesita modificar el socket. Los motores con otros mapeos de usuarios o sistemas de archivos incompatibles pueden fallar en esta comprobación.
+
+### Diagnóstico y reproducción
+
+Desde la raíz, con el índice revisado, el siguiente diagnóstico limita los cambios al subproceso. Si el contexto está mal configurado, detenerse y verificar la selección local. No publicar rutas personales ni configuración del cliente.
+
+```bash
+(
+  set -euo pipefail
+  docker context show
+  source scripts/ci/docker.sh
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  select_docker "$tmp/docker"
+  checked_docker info --format '{{.ServerVersion}} {{json .SecurityOptions}}'
+  checked_docker compose version
+)
+```
+
+Para la prueba completa, ejecutar `bash scripts/lab/run.sh test`. Para comprobar las dos cadenas Node con Docker usar `CI_DOCKER=1 bash scripts/ci/node.sh functions` y `CI_DOCKER=1 bash scripts/ci/node.sh angular`. La alternativa explícita `LAB_ENGINE=bwrap bash scripts/lab/run.sh test` no requiere daemon. El modo de pruebas detiene cada instancia, elimina los datos ficticios y descarta la copia temporal. La imagen puede permanecer en la caché local del motor. No borrar recursos compartidos.
+
+### Evidencia del 16 de diciembre de 2026
+
+| Contexto | Resultado |
 | --- | --- |
-| Equipo Ubuntu | Docker 29.10.2 y Compose 5.8.1 instalados |
-| Terminal del usuario | Acceso al daemon sin verificar desde esa sesión. `docker info` permite comprobarlo sin cambiar permisos |
-| Sesión de Codex | El socket rechazó `docker info`. Se usó Bubblewrap 0.11.1, sin elevar permisos |
-| GitHub Actions | Compose sobre Ubuntu estándar. Consultar el [PR #9](https://github.com/victoryama-wq/credenciales-tup/pull/9) para la evidencia por SHA. El acceso al daemon del ejecutor es independiente del equipo local |
+| Equipo de Sistemas | Ubuntu 26.04.1 LTS, Engine 29.10.2, Compose 5.8.1, RootlessKit 3.4.0, slirp4netns 1.3.3, cgroups v2 y systemd de usuario. Sin variables de selección Docker en la sesión inicial |
+| Terminal de Sistemas | En Rootless, repetir la identidad numérica del anfitrión dentro del contenedor impidió escribir. Con `0:0` interno se conservó el propietario anfitrión. Sistemas comprobó además Engine, 16 CPU, Node 24.14.1, red desactivada y limpieza con socket dinámico, configuración vacía e imagen ya disponible |
+| Codex, antes de Rootless | Acceso denegado al socket convencional. Se comprobó Bubblewrap 0.11.1 |
+| Codex, después de Rootless | Se reprodujeron la pérdida de contexto con configuración vacía y las dos escrituras. Descarga anónima real desde Docker Hub con digest verificado. Compose con red `none`, raíz y herramientas de solo lectura, copia de escritura, sin capacidades ni privilegios adicionales. Dos ciclos completos tanto con Docker Rootless como con Bubblewrap. También pasaron los trabajos Node mediante Docker Rootless |
+| GitHub Actions | Comprobación independiente con Docker convencional del ejecutor Ubuntu. Consultar SHA, controles y resultados en el [PR #9](https://github.com/victoryama-wq/credenciales-tup/pull/9) |
+
+La [simulación Bash](../scripts/lab/test-image.sh) se ejecuta en ambas vías aisladas. Usa un socket local de prueba y un doble del cliente, sin daemon. Verifica argumentos, identidad, configuración vacía, orden y salida. Cubre ambos tipos de motor, contexto y host, conflicto, socket ausente o inválido, acceso denegado, destinos remotos, cambio de motor, descarga principal, recuperación por espejo y fallo de ambos orígenes. El espejo y los fallos de registro son simulados. La escritura, el propietario, la limpieza y el laboratorio corresponden a ejecuciones reales.
 
 ## Límites
 
