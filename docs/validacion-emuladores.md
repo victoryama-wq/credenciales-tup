@@ -53,6 +53,28 @@ bash scripts/lab/run.sh test
 | 12 | Se crea y relee una entrada ficticia en `mail`. No existe procesador de correo en esta configuración ni ruta exterior. Se comprueba el contrato mínimo de persistencia, sin probar envío ni generación por flujos de negocio. |
 | 13 y 14 | Se eliminan solo las dos rutas y tres documentos conocidos y la identidad de la muestra. Se comprueba ausencia, se detiene la suite y se repite desde cero. Si el ensayo falla se descarta la instancia. |
 
+## Revisión del selector y del arranque
+
+[IMP-2026-12-16-005](implementation-log.md#imp-2026-12-16-005) complementa el corte `2dbf08f`. En aquel ensayo, ante proyecto incorrecto o JSON inválido, `demoOptions` rechazaba la entrada antes de que se ejecutara `adminOptions`. La prueba negativa por sí sola no demostraba la selección del backend. Además, al comprobar el Hub detenido se reponían variables que correspondía validar.
+
+- **Selector y arranque de Functions.** Ejecutar `bash scripts/ci/node.sh functions` desde el índice revisado. Las [pruebas del selector](../functions/test/firebase-target.test.mjs) tienen un contrato sintético propio y llaman directamente a `adminOptions`. Repiten los casos sobre el punto de entrada compilado con un conjunto cerrado de dobles en memoria. No se importa el SDK real ni se ejecutan manejadores. Se prueban configuración válida, descubrimiento, cada variable ausente o contradictoria, proyecto y bucket incorrectos, JSON parcial o inválido, marcadores aislados, alias en conflicto, credenciales y proxies ficticios. En los rechazos se exige que no se llame a inicialización ni servicios.
+- **Ejecución ordinaria simulada.** Sin señales de emulación, tanto con un entorno vacío como con el proyecto sintético ordinario, el selector entrega únicamente el bucket original. Se comprueban una inicialización predeterminada, la región `us-central1` y los accesores predeterminados de Firestore, Auth y Storage. No se exige una bandera de laboratorio en producción. Se contrasta comportamiento, sin exigir binarios idénticos de Functions.
+- **Arranque explícito.** Con `bash scripts/lab/run.sh test`, el [lanzador interior](../scripts/lab/inside.sh) ejecuta [la comprobación](../scripts/lab/test.mjs) antes de la CLI en ambos modos y tras cada ciclo de prueba. Se completan únicamente las cinco direcciones aún no suministradas por la CLI, sin sobrescribir valores presentes. Cada variable propia del lanzador se prueba por omisión. Ante pérdida simultánea se rechaza el arranque. Durante el ciclo, incluso si `adminOptions` devuelve opciones ordinarias, se exige por separado el proyecto y bucket ficticios antes de consultar el Hub, inicializar o limpiar. Los contadores de los casos rechazados deben quedar a cero. Se mantiene el aislamiento de red también durante los arranques de Functions.
+- **A14.02.** La evidencia directa y el rechazo del laboratorio complementan las operaciones entre SDK y la ausencia de ruta externa. La acreditación se limita al lanzador comprobado. Arrancar Functions directamente fuera del laboratorio no proporciona esta garantía.
+
+## Docker y disponibilidad
+
+[Descarga](../scripts/ci/image.sh) de Node 24.14.1 bookworm-slim para Linux amd64. El digest `sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008` coincide con la entrada de [Docker Hub](https://hub.docker.com/v2/repositories/library/node/tags/24.14.1-bookworm-slim) y con el SHA-256 del [manifiesto del espejo](https://mirror.gcr.io/v2/library/node/manifests/sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008). El nombre de versión sirve para cotejar el origen. Las descargas usan solo el digest, con `--config` en un directorio vacío de la copia temporal. Compose conserva `pull_policy: never`.
+
+La [simulación Bash](../scripts/lab/test-image.sh) se ejecuta dentro del aislamiento con un doble del comando Docker. Comprueba argumentos y orden. Un éxito inicial evita el segundo origen. Un fallo lleva al mismo digest en el espejo. Si ambos fallan, el subproceso termina con error antes de consumir la imagen. Estas son simulaciones de la descarga, independientes de la ejecución real de Compose.
+
+| Contexto | Evidencia del 16-12-2026 |
+| --- | --- |
+| Equipo Ubuntu | Docker 29.10.2 y Compose 5.8.1 instalados |
+| Terminal del usuario | Acceso al daemon sin verificar desde esa sesión. `docker info` permite comprobarlo sin cambiar permisos |
+| Sesión de Codex | El socket rechazó `docker info`. Se usó Bubblewrap 0.11.1, sin elevar permisos |
+| GitHub Actions | Compose sobre Ubuntu estándar. Consultar el [PR #9](https://github.com/victoryama-wq/credenciales-tup/pull/9) para la evidencia por SHA. El acceso al daemon del ejecutor es independiente del equipo local |
+
 ## Límites
 
 El laboratorio prueba inicialización y operaciones de SDK. No certifica navegación, roles, IAM, OAuth, paridad de índices, flujos de correo ni despliegues. No se compartió canal de Hosting. El control de red cubre la ejecución aislada, sin extenderse al abastecimiento ni al build productivo de M1.2. No se inspeccionó producción. Los logs brutos permanecen en la copia temporal. El aviso DEP0169 de dependencias de la CLI queda para evaluación en M11.

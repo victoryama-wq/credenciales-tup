@@ -259,3 +259,4 @@ La Coordinación de Sistemas aceptó el corte M0.5 y los ocho IDs A18. El [recib
 | IMP-2026-12-16-004 | A14.01 | C | C | P3 | [Selección de destinos](validacion-emuladores.md#destinos) de desarrollo y laboratorio frente a producción. Sin modificar la configuración operativa |
 | IMP-2026-12-16-004 | A14.02 | P | C | P1 | [Dos ciclos aislados](validacion-emuladores.md#evidencia) con SDK cliente y Admin, rechazos previos a inicialización y sin ruta externa. Alcance del laboratorio de M1.3 |
 | IMP-2026-12-16-004 | A14.04 | N | N | — | [Sin canal de Hosting](validacion-emuladores.md#límites). Reevaluar antes de compartir cualquier vista previa |
+| IMP-2026-12-16-005 | A14.02 | C | C | P1 | [Contraste directo del selector y del arranque](validacion-emuladores.md#revisión-del-selector-y-del-arranque). Se subsana la falta de cobertura directa y se comprueba el rechazo independiente ante pérdida de señales. Solo laboratorio aislado |
