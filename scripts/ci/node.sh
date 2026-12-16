@@ -36,9 +36,9 @@ echo '::endgroup::'
 
 # CI usa Docker del ejecutor. La reproducción local sin daemon usa Bubblewrap.
 if [[ ${GITHUB_ACTIONS:-} == true || ${CI_DOCKER:-} == 1 ]]; then
-  # Imagen oficial node:24.14.1-bookworm-slim para linux/amd64.
-  image=node@sha256:e484ae3f1e3c378021c967fd42254f343c302a9263e412280eac32bf5bca7008
-  docker pull "$image"
+  source "$tmp/src/scripts/ci/image.sh"
+  pull_node "$tmp/docker"
+  image=$LAB_IMAGE
   sandbox() {
     local mode=$1
     shift
